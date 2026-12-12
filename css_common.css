@@ -613,6 +613,8 @@ a:active {
     backdrop-filter: blur(var(--glass-blur));
     padding: 20px;
     max-width: 1200px;
+    flex: 1 1 auto;
+    min-width: 0; /* let wide children (logo strip, tables) scroll inside instead of pushing past the viewport */
     box-sizing: border-box;
     justify-self: center;
     border-left: 1px solid var(--border-color);
@@ -757,6 +759,7 @@ a:active {
    ========================================================= */
 .side-nav {
     width: 250px;
+    flex-shrink: 0;
     height: 100vh;
     position: sticky;
     top: 0;
@@ -2465,4 +2468,222 @@ tr:has(td[rowspan])+tr:not(:has(td[rowspan])) td {
 .cta-button--primary:hover,
 .cta-button--primary:focus-visible {
     opacity: 0.9;
+}
+
+/* =========================================================
+   EXPERIENCE: year-marker spine timeline (concept 7)
+   Big year numerals split the page into chapters; each role
+   hangs off a vertical line with a dot. Theme-token driven.
+   ========================================================= */
+.tl-spine {
+    margin-top: 8px;
+}
+
+.tl-year {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 16px;
+}
+
+.tl-spine > .tl-year:first-child {
+    margin-top: 16px;
+}
+
+.tl-year b {
+    font: 700 2.75rem/1 "Outfit", "Inter", sans-serif;
+    color: var(--secondary-color);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.tl-year i {
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.tl-group {
+    border-left: 2px solid var(--border-color);
+    margin-left: 22px;
+    padding-left: 30px;
+    display: grid;
+    gap: 28px;
+}
+
+.tl-entry {
+    position: relative;
+    min-width: 0;
+}
+
+.tl-entry::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 16px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    box-shadow: 0 0 0 4px var(--card-color);
+}
+
+.tl-entry--early::before {
+    background: var(--muted-color);
+}
+
+.tl-entry > .experience-container:first-child {
+    margin-top: 0;
+}
+
+.tl-group > .tl-entry + .tl-entry {
+    border-top: 1px dashed var(--border-color);
+    padding-top: 28px;
+}
+
+.tl-group > .tl-entry + .tl-entry::before {
+    top: 44px;
+}
+
+@media (max-width: 600px) {
+    .tl-year b { font-size: 2rem; }
+    .tl-group { margin-left: 6px; padding-left: 18px; }
+    .tl-entry::before { left: -27px; }
+}
+
+/* =========================================================
+   HOME HERO (concept 1, tidied): photo | name, title, pitch,
+   Contact + GitHub; stats row underneath; logo carousel follows.
+   ========================================================= */
+.header-grid--home {
+    grid-template-columns: auto 1fr;
+    gap: 12px 28px;
+}
+
+.header-grid--home .hero-text {
+    min-width: 0;
+}
+
+.header-grid--home .gif-title,
+.header-grid--home .mini-title {
+    margin-left: 0;
+}
+
+.hero-pitch {
+    margin: 14px 0 18px;
+    max-width: 62ch;
+    color: var(--muted-color);
+    font-size: var(--project-font-size-large);
+    line-height: 1.55;
+}
+
+.header-content .profile-stats {
+    margin: 8px 10px 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 768px) {
+    .header-grid--home { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .header-grid--home .gif-title, .header-grid--home .mini-title { text-align: center; }
+    .header-grid--home .profile-cta { justify-content: center; }
+    .header-content .profile-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =========================================================
+   SIDEBAR: glass navy (nav concept 7)
+   Translucent navy over the circuit canvas, light text,
+   white pill for the active page. Same markup and ids.
+   ========================================================= */
+.side-nav {
+    background: rgba(19, 39, 68, 0.96);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 4px 0 18px -6px rgba(10, 22, 40, 0.45);
+}
+
+.side-nav .logo {
+    width: 150px;
+    height: 150px;
+    margin-top: 14px;
+    background-color: #ffffff;
+}
+
+.side-nav .version {
+    color: #a9c0dc;
+}
+
+.side-nav .version i {
+    color: #d6e3f3;
+}
+
+.side-nav .version-divider {
+    border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.side-nav li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.side-nav li:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #7fa2cf;
+}
+
+.side-nav a,
+.side-nav a:hover {
+    color: #d6e3f3;
+}
+
+.side-nav a::before {
+    background: #ffffff;
+}
+
+.side-nav a.active {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1B365D;
+    border-left: 4px solid #7fa2cf;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.side-nav a i {
+    color: inherit;
+}
+
+.side-nav #navSearch {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.30);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.side-nav #navSearch::placeholder {
+    color: #a9c0dc;
+}
+
+.side-nav #navSearch:focus {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.side-nav .search-count {
+    color: #d6e3f3;
+}
+
+/* =========================================================
+   LOGO CAROUSEL: compact (about 76px tall instead of 130px)
+   ========================================================= */
+.scrolling-images {
+    height: 76px;
+    margin: 4px 0 8px;
+}
+
+.scrolling-container {
+    padding: 0 16px;
+}
+
+.scrolling-container img {
+    max-width: 58px;
+    margin: 8px 10px;
+    box-shadow: 0 1px 3px var(--shadow-strong);
 }

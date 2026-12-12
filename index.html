@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=5.6">
+    <link rel="stylesheet" href="css_common.css?v=5.9">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -31,15 +31,14 @@
         integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=5.6"></script>
-    <script src="javascripts/common_script.js?v=5.6" defer></script>
-    <script src="javascripts/spa_router.js?v=5.6" defer></script>
-    <!-- <script src="javascripts/troll_script.js?v=5.6" defer></script> -->
-    <script src="javascripts/circuitry_background.js?v=5.6" defer></script>
+    <script src="javascripts/theme_toggle.js?v=5.9"></script>
+    <script src="javascripts/common_script.js?v=5.9" defer></script>
+    <script src="javascripts/spa_router.js?v=5.9" defer></script>
+    <!-- <script src="javascripts/troll_script.js?v=5.9" defer></script> -->
+    <script src="javascripts/circuitry_background.js?v=5.9" defer></script>
 </head>
 
 <body>
-    <div id="topbar"></div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Theme Toggle Button -->
     <button id="themeToggle" class="theme-toggle">
@@ -57,13 +56,43 @@
             <!-- Header Section -->
             <div>
                 <div class="header-content">
-                    <div class="header-grid">
+                    <div class="header-grid header-grid--home">
                         <div class="profile-image">
                             <img src="media/profile/sohail.webp" alt="Salman Omar Sohail" width="612" height="642" fetchpriority="high">
                         </div>
-                        <div class="text-center">
+                        <div class="hero-text">
                             <h1 class="gif-title">Salman Omar Sohail</h1>
                             <h2 class="mini-title">Robotics Systems Engineer</h2>
+                            <p class="hero-pitch">I bring up humanoids, quadrupeds and mobile manipulators and get them
+                                working for real customers. Senior Robotics Engineer at Grid Dynamics, leading a team of six.</p>
+                            <div class="profile-cta">
+                                <a class="cta-button cta-button--primary" href="https://www.linkedin.com/in/salman-omar-sohail/" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i> Contact
+                                </a>
+                                <a class="cta-button" href="https://github.com/SOHAIL1996" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- At-a-glance stats -->
+                    <div class="profile-stats" aria-label="At a glance">
+                        <div class="stat">
+                            <span class="stat-value"><span data-years-since="2021-07">5</span>+</span>
+                            <span class="stat-label">Years in industrial robotics</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">30+</span>
+                            <span class="stat-label">Robot platforms</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">60+</span>
+                            <span class="stat-label">Sensors integrated</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">6</span>
+                            <span class="stat-label">Engineers in my team</span>
                         </div>
                     </div>
                 </div>
@@ -104,35 +133,6 @@
                     Committed to advancing innovation and ensuring the seamless integration of cutting-edge
                     technologies.
                 </p>
-
-                <!-- At-a-glance stats + calls to action -->
-                <div class="profile-stats" aria-label="At a glance">
-                    <div class="stat">
-                        <span class="stat-value"><span data-years-since="2021-07">5</span>+</span>
-                        <span class="stat-label">Years in industrial robotics</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">30+</span>
-                        <span class="stat-label">Robot platforms</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">60+</span>
-                        <span class="stat-label">Sensors integrated</span>
-                    </div>
-                    <div class="stat stat--role">
-                        <span class="stat-value">Senior Robotics Engineer</span>
-                        <span class="stat-label">Now at <a href="experience.html">Grid Dynamics</a> · Zug, CH</span>
-                    </div>
-                </div>
-                <div class="profile-cta">
-                    <!-- CV button: add once a CV PDF is in pdf/ -->
-                    <a class="cta-button cta-button--primary" href="https://www.linkedin.com/in/salman-omar-sohail/" target="_blank" rel="noopener">
-                        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact
-                    </a>
-                    <a class="cta-button" href="https://github.com/SOHAIL1996" target="_blank" rel="noopener">
-                        <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
-                    </a>
-                </div>
 
                 <!-- Moving robot disabled (kept for reference)
                 <div id="robot-container">

@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=5.6">
+    <link rel="stylesheet" href="css_common.css?v=5.9">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -39,16 +39,15 @@
         </script>
 
     <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=5.6"></script>
-    <script src="javascripts/common_script.js?v=5.6" defer></script>
-    <script src="javascripts/spa_router.js?v=5.6" defer></script>
-    <script src="javascripts/gps_points.js?v=5.6" defer></script>
-    <script src="javascripts/circuitry_background.js?v=5.6" defer></script>
-    <script src="javascripts/experience_duration.js?v=5.6" defer></script>
+    <script src="javascripts/theme_toggle.js?v=5.9"></script>
+    <script src="javascripts/common_script.js?v=5.9" defer></script>
+    <script src="javascripts/spa_router.js?v=5.9" defer></script>
+    <script src="javascripts/gps_points.js?v=5.9" defer></script>
+    <script src="javascripts/circuitry_background.js?v=5.9" defer></script>
+    <script src="javascripts/experience_duration.js?v=5.9" defer></script>
 </head>
 
 <body>
-    <div id="topbar"></div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Theme Toggle Button -->
     <button id="themeToggle" class="theme-toggle">
@@ -71,13 +70,43 @@
             <!-- Header Section -->
             <div>
                 <div class="header-content">
-                    <div class="header-grid">
+                    <div class="header-grid header-grid--home">
                         <div class="profile-image">
                             <img src="media/profile/sohail.webp" alt="Salman Omar Sohail" width="612" height="642" fetchpriority="high">
                         </div>
-                        <div class="text-center">
+                        <div class="hero-text">
                             <h1 class="gif-title">Salman Omar Sohail</h1>
                             <h2 class="mini-title">Robotics Systems Engineer</h2>
+                            <p class="hero-pitch">I bring up humanoids, quadrupeds and mobile manipulators and get them
+                                working for real customers. Senior Robotics Engineer at Grid Dynamics, leading a team of six.</p>
+                            <div class="profile-cta">
+                                <a class="cta-button cta-button--primary" href="https://www.linkedin.com/in/salman-omar-sohail/" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i> Contact
+                                </a>
+                                <a class="cta-button" href="https://github.com/SOHAIL1996" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- At-a-glance stats -->
+                    <div class="profile-stats" aria-label="At a glance">
+                        <div class="stat">
+                            <span class="stat-value"><span data-years-since="2021-07">5</span>+</span>
+                            <span class="stat-label">Years in industrial robotics</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">30+</span>
+                            <span class="stat-label">Robot platforms</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">60+</span>
+                            <span class="stat-label">Sensors integrated</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">6</span>
+                            <span class="stat-label">Engineers in my team</span>
                         </div>
                     </div>
                 </div>
@@ -90,847 +119,860 @@
                 <h1 class="section-heading">INDUSTRIAL EXPERIENCE</h1>
                 <hr class="horizontal-line">
 
-                <div class="experience-container">
-                    <img src="media/logos/griddynamics_logo.drawio.webp" alt="Grid Dynamics Logo" loading="lazy">
-                    <h4>
-                        <a href="https://www.griddynamics.com/">Grid Dynamics Switzerland GmbH</a>
-                        <span class="role-tag">Senior Robotics Engineer</span>
-                        <span class="company-note"><i class="fa-solid fa-users" aria-hidden="true"></i> Leading a team of 6 engineers</span>
-                    </h4>
-                    <div class="experience-meta" data-start="2026-08">
-                        <span class="exp-range">AUG 2026 — Present</span> <span class="exp-duration"></span><br>
-                        <span class="work-mode">Hybrid</span> Zug, Switzerland <img src="https://flagcdn.com/w20/ch.png" width="20" loading="lazy" alt="CH flag">
+                <div class="tl-spine">
+                <div class="tl-year" aria-hidden="true"><b>2026</b><i></i></div>
+                <div class="tl-group">
+                    <article class="tl-entry">
+                    <div class="experience-container">
+                        <img src="media/logos/griddynamics_logo.drawio.webp" alt="Grid Dynamics Logo" loading="lazy">
+                        <h4>
+                            <a href="https://www.griddynamics.com/">Grid Dynamics Switzerland GmbH</a>
+                            <span class="role-tag">Senior Robotics Engineer</span>
+                            <span class="company-note"><i class="fa-solid fa-users" aria-hidden="true"></i> Leading a team of 6 engineers</span>
+                        </h4>
+                        <div class="experience-meta" data-start="2026-08">
+                            <span class="exp-range">AUG 2026 — Present</span> <span class="exp-duration"></span><br>
+                            <span class="work-mode">Hybrid</span> Zug, Switzerland <img src="https://flagcdn.com/w20/ch.png" width="20" loading="lazy" alt="CH flag">
+                        </div>
                     </div>
-                </div>
-                <div>
-                    <h6>Development and Integration of Software</h6>
-                </div>
-                <div>
-                    Specializing in the development and integration of control and autonomy software for humanoid
-                    robots, principally the AgiBot G2 bimanual platform (16-DoF, dual 7-DoF arms). Expertise in
-                    building real-time manipulation stacks, teleoperation pipelines, hardware drivers and automated
-                    testing frameworks across ROS 2, Python, Rust and C++.
-                </div>
-                <div>
-                    <h6>Humanoid Platform Integration and Bring-Up</h6>
-                </div>
-                <div>
-                    Full mechanical, electrical and software commissioning of dual-arm humanoid systems — arm and
-                    gripper bring-up, end-effector changeovers between AgiBot OmniPicker and Robotiq 2F-85 units,
-                    kinematic modelling and URDF development, and keeping the robot's digital model consistent with
-                    its physical configuration as hardware evolves.
-                </div>
-                <div>
-                    <h6>Sensor and Hardware Integration</h6>
-                </div>
-                <div>
-                    Proficient in integrating and interfacing multi-camera rigs (head colour/depth, stereo and
-                    fisheye, wrist-mounted colour/depth), industrial grippers over Modbus RTU with full device
-                    telemetry (position, motor current, object detection, fault state), VR headsets (Pico 4 Ultra)
-                    for teleoperation, and embedded compute platforms (NVIDIA Jetson AGX Thor) including Linux
-                    real-time tuning, CPU core partitioning and CUDA runtime configuration.
-                </div>
-                <div>
-                    <h6>Embodied AI — VLA Training and Deployment</h6>
-                </div>
-                <div>
-                    Training and on-robot deployment of XVLA (Extended Vision-Language-Action) models for autonomous
-                    manipulation. Ownership of the full data path: VR-teleoperated demonstration capture,
-                    LeRobot-format dataset generation, dataset integrity evaluation and versioning, through to live
-                    policy execution translating model predictions into smooth, physically safe motion on hardware.
-                </div>
-                <div>
-                    <h6>Robot Safety Systems</h6>
-                </div>
-                <div>
-                    Design of the layered safeguards required for a humanoid operating around people — motion and
-                    joint-range limiting, emergency-stop interlocks, watchdogs on autonomous behaviour, and automated
-                    startup verification confirming the robot is correctly wired and calibrated before executing any
-                    large movement.
-                </div>
-
-                <br>
-                <hr class="horizontal-line-dashed">
-
-                <div class="experience-container">
-                    <img src="media/logos/mybotshop_logo.drawio.webp" alt="MyBotShop Logo" loading="lazy">
-                    <h4>
-                        <a href="https://www.mybotshop.de/">MyBotShop GmbH</a>
-                        <span class="role-tag">Team Lead – Robotic Software Engineer</span>
-                        <span class="company-note"><i class="fa-solid fa-users" aria-hidden="true"></i> Led a team of 4–6 engineers</span>
-                    </h4>
-                    <div class="experience-meta" data-start="2021-07" data-end="2026-07">
-                        <span class="exp-range">JUL 2021 — JUL 2026</span> <span class="exp-duration"></span><br>
-                        <span class="work-mode">Onsite</span> Bergheim, Germany <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag">
+                    <div>
+                        <h6>Development and Integration of Software</h6>
                     </div>
-                </div>
-                <div>
-                    <h6>Robotic Software Development</h6>
-                </div>
-                <div>
-                    Specializing in the development and integration of software for a variety of robots including:
-                    <br>
-                    <br>
-                    <table border="0" cellpadding="8" style="width: 100%; border-collapse: collapse;">
-                        <thead style="background-color: var(--table-header-bg);">
-                            <tr>
-                                <th scope="col" style="color: var(--secondary-color);">Robot Category</th>
-                                <th scope="col" style="color: var(--secondary-color);">Manufacturer</th>
-                                <th scope="col" style="color: var(--secondary-color);">Models</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            <!-- Quadruped -->
-                            <td rowspan="2"> Quadruped
-                            </td>
-                            <tr>
-                                <td>Boston Dynamics </td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Spot</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <!-- Tracked Robots -->
-                            <td rowspan="2"> Tracked Robots</td>
-                            <tr>
-                                <td>Mattro</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>MBS ROVO2</li>
-                                        <li>MBS ROVO3</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <!-- Bipedal -->
-                            <td rowspan="4"> Bi-pedal Robots</td>
-                            <tr>
-                                <td>Ascento Research</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Ascento Research</li>
-                                        <li>Ascento Guard</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Direct Drive Tech</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Diablo</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>AgiBot</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>A2</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <!-- Wheeled Robots -->
-                            <td rowspan="6"> Wheeled Robots</td>
-                            <tr>
-                                <td>AgileX</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Hunter 2.0</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>Clearpath</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Boxer</li>
-                                        <li>Husky A200</li>
-                                        <li>Husky A300</li>
-                                        <li>Jackal J100</li>
-                                        <li>Warthog W200</li>
-                                        <li>Dingo-d DD100</li>
-                                        <li>Dingo-o DO100</li>
-                                        <li>Ridgeback R100</li>
-                                        <li>Turtlebot 4</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Segway Robotics</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>E1</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Robotnik</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Summit XL</li>
-                                        <li>Turtlebot 3</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>DALU Robotech</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>ANDI</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-
-                            <!-- Robotic Manipulators -->
-                            <td rowspan="7"> Robotic
-                                Manipulators</td>
-                            <tr>
-                                <td>Agile X</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>PiPER</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Ufactory</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>xARM5</li>
-                                        <li>xARM6</li>
-                                        <li>xARM7</li>
-                                        <li>UF850</li>
-                                        <li>xARM6 Lite</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Universal Robots</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>UR5</li>
-                                        <li>UR5e</li>
-                                        <li>UR10e</li>
-                                        <li>UR20</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Kinova</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Gen 3</li>
-                                        <li>Gen 3 Lite</li>
-                                        <li>Link 6</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Franka Emika </td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Panda</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Robotis</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Open Manipulator X</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <!-- Grippers & Hands -->
-                            <td rowspan="3"> Grippers & Hands</td>
-                            <tr>
-                                <td>Robotiq</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>2F-85</li>
-                                        <li>2F-140</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Inspire Robotics</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Dexterous Hand (6-DOF)</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <!-- Misc -->
-                            <td rowspan="6">
-                                Miscellaneous
-                            </td>
-                            <tr>
-                                <td>Stanford University</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Aloha</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <br>
-                    Expertise in creating <strong>custom</strong> navigation, manipulation, and perception stacks,
-                    sensor
-                    interfaces,
-                    low-level drivers, and automated testing frameworks for multi-robot systems. Development mainly in
-                    C++,
-                    Python, and ROS|ROS2 (All distros.). Interface development with web gui via fullstack web
-                    development.
-                </div>
-                <div>
-                    <h6>Sensor Integration</h6>
-                </div>
-                <div>
-                    Proficient in integrating a range of sensors such as:
-                    <br>
-                    <br>
-                    <table border="0" cellpadding="10" style="width: 100%;">
-                        <thead style="background-color: var(--table-header-bg);">
-                            <tr>
-                                <th scope="col" style="color: var(--secondary-color);">Sensor Category</th>
-                                <th></th>
-                                <th scope="col" style="color: var(--secondary-color);">Models</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Lidars -->
-                            <tr>
-                                <td>Lidars</td>
-                                <td></td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Livox Series</li>
-                                        <li>Ouster Series</li>
-                                        <li>Hokuyo Series</li>
-                                        <li>Blickfeld Series</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <!-- Depth-Cameras -->
-                            <tr>
-                                <td>Depth-Cameras</td>
-                                <td></td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>ZEDX</li>
-                                        <li>ZED2</li>
-                                        <li>ZED2i</li>
-                                        <li>Intel Realsense D435</li>
-                                        <li>Intel Realsense D435i</li>
-                                        <li>Intel Realsense D455</li>
-                                        <li>Intel Realsense D405</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <!-- Inertial Measurement Units (IMUs) -->
-                            <tr>
-                                <td>Inertial
-                                    Measurement
-                                    Units (IMUs)</td>
-                                <td></td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>UM7</li>
-                                        <li>Phidgets</li>
-                                        <li>Lord Microstrain</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <!-- Routers -->
-                            <tr>
-                                <td>Routers</td>
-                                <td></td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Tenda</li>
-                                        <li>Linksys</li>
-                                        <li>Netgear</li>
-                                        <li>TP-Link</li>
-                                        <li>Telefonica</li>
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            <!-- Global Positioning Systems (GPS) -->
-                            <tr>
-                                <td>Global Positioning Systems (GPS)</td>
-                                <td></td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Drotek</li>
-                                        <li>EMLID M2</li>
-                                        <li>EMLID RS2</li>
-                                        <li>Fixposition</li>
-                                    </ul>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    Skilled in installation, interfacing, and server integration. Furthermore, expertise in Linux kernel
-                    augmentation ensuring efficient utilization and management of these sensors.
-                </div>
-
-                <div>
-                    <h6>Technical Documentation</h6>
-                </div>
-                <br>
-                <div>
-                    Experienced in developing user guides,
-                    blogs, manuals, and technical documentation. Provision of clear instructions and best
-                    practices for integrating and operating robots, sensors, and software components. Helps
-                    users understand and leverage the capabilities of the systems effectively. Example below:
-                </div>
-                <!--
-                <figure>
-                    <iframe src="https://docs.mybotshop.de" width="100%" height="600"
-                        style="border: 1px solid hsl(0, 0%, 50%, 0.3); border-radius: 8px;">
-                    </iframe>
-                    <figcaption>
-                        <a href="https://docs.mybotshop.de" target="_blank">MyBotShop Documentation</a>
-                    </figcaption>
-                </figure>
-                -->
-                <div>
-                    <h6>Robotic Trainer</h6>
-                </div>
-                <div>
-                    Adept in providing comprehensive training for robotic teams and specialists in the utilization of
-                    ROS | ROS2 (All distros.), including advanced supervision of graduate theses focused on robotic
-                    applications.
-                </div>
-
-                <br>
-
-                <table border="0" cellspacing="0" cellpadding="6"
-                    style="border-collapse: collapse; width: 100%; text-align: left;">
-                    <thead style="background-color: var(--table-header-bg); color: var(--secondary-color);">
-                        <tr>
-                            <th>Module</th>
-                            <th>Focus</th>
-                            <th>Key Components</th>
-                            <th>Duration</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><b>ROS1 → ROS2 Transition</b></td>
-                            <td>Concise course for moving from ROS1 to ROS2</td>
-                            <td>
-                                <ul>
-                                    <li>ROS2 Architecture & DDS</li>
-                                    <li>Nodes, Topics, Parameters</li>
-                                    <li>ROS Bridge & Simulation</li>
-                                    <li>ROS2 Navstack, MoveIt, Perception</li>
-                                </ul>
-                            </td>
-                            <td>2–3 Days</td>
-                        </tr>
-                        <tr>
-                            <td><b>ROS2 – Jazzy</b></td>
-                            <td>Latest ROS2 LTS implementation & deployment</td>
-                            <td>
-                                <ul>
-                                    <li>Environment Setup & Colcon Build</li>
-                                    <li>URDF, TF2, ros2_control</li>
-                                    <li>Nodes, Lifecycle, Actions, Services</li>
-                                    <li>Nav2, MoveIt2, Perception Pipelines</li>
-                                </ul>
-                            </td>
-                            <td>2–3 Days</td>
-                        </tr>
-                        <tr>
-                            <td><b>ROS2 – Humble</b></td>
-                            <td>General ROS2 implementation & deployment</td>
-                            <td>
-                                <ul>
-                                    <li>Environment Setup</li>
-                                    <li>URDF, TF, Time</li>
-                                    <li>Nodes, Lifecycle, Actions</li>
-                                    <li>Navstack, MoveIt, Perception</li>
-                                </ul>
-                            </td>
-                            <td>2–3 Days</td>
-                        </tr>
-                        <tr>
-                            <td><b>ROS2 – Foxy</b></td>
-                            <td>ROS2 Foxy for legacy system support</td>
-                            <td>
-                                <ul>
-                                    <li>Environment Setup & Migration</li>
-                                    <li>URDF, TF2, Launch Files</li>
-                                    <li>Nodes, Topics, Services</li>
-                                    <li>Nav2, MoveIt2, Sensor Integration</li>
-                                </ul>
-                            </td>
-                            <td>2–3 Days</td>
-                        </tr>
-                        <tr>
-                            <td><b>ROS1 – Noetic</b></td>
-                            <td>ROS1 practical training for implementation</td>
-                            <td>
-                                <ul>
-                                    <li>ROS Control & Package Build</li>
-                                    <li>Nodes, Launch files</li>
-                                    <li>Simulation & Sensor Fusion</li>
-                                    <li>Navstack, Perception, MoveIt</li>
-                                </ul>
-                            </td>
-                            <td>2–3 Days</td>
-                        </tr>
-                        <tr>
-                            <td><b>Robot Hands-on Training</b></td>
-                            <td>Robot-specific ROS training</td>
-                            <td>
-                                <ul>
-                                    <li>Clearpath (MMP Husky, MMP Warthog, MMP Ridgeback, Jackal, Dingo)</li>
-                                    <li>Unitree (G1, B2, B2-W, Go2, H1, A1)</li>
-                                    <li>Universal Robots (UR5e, UR20, UR10)</li>
-                                    <li>UFactory (xARM5, xARM6, xARM7, UF850)</li>
-                                    <li>MBS ROVO2, MBS ROVO3, Ascento</li>
-                                    <li>Outdoor/Indoor Waypoint Navigation</li>
-                                </ul>
-                            </td>
-                            <td>Custom</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div>
-                    <h6> Thesis Supervisor</h6>
-                </div>
-
-                <table cellpadding="8" style="width: 100%;">
-                    <thead style="background-color: var(--table-header-bg);">
-                        <tr>
-                            <th
-                                style="text-align: left; color: var(--secondary-color);padding: 8px; border-bottom: 1px solid hsl(0, 0%, 50%, 0.2);">
-                                Thesis Title</th>
-                            <th
-                                style="text-align: left; color: var(--secondary-color);padding: 8px; border-bottom: 1px solid hsl(0, 0%, 50%, 0.2);">
-                                Institution</th>
-                            <th
-                                style="text-align: left; color: var(--secondary-color);padding: 8px; border-bottom: 1px solid hsl(0, 0%, 50%, 0.2);">
-                                Completion</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Surface Tracking Last Mile Delivery
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Hochschule Bonn Rhein Sieg
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Q3 2025
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Entwicklung und Implementierung eines kostengünstigen autonomen Roboters für die
-                                Warentransportlogistik im Einzelhandel
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                FH Aachen
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Q1 2025
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Digital Twin-Driven Safety Protocol Development for HRI in German Retail Stores
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Hochschule Bonn Rhein Sieg
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Q1 2025
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                System Transparency Specification for Assistive Robots
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Hochschule Bonn Rhein Sieg
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Q3 2024
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Examination and Testing of an Image-Based Robotic Gripping Approach for Fruit Harvesting
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Rheinisch-Westfälische Technische Hochschule Aachen
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Q1 2024
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Development of a Strategy of Mobile Robot for Tunnel Exploration: Navigation and
-                                Gathering
-                                Data
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Ostbayerische Technische Hochschule Regensburg
-                            </td>
-                            <td style="padding: 8px; border-bottom: 0px ;">
-                                Q4 2023
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <br>
-                <hr class="horizontal-line-dashed">
-
-                <div class="experience-container">
-                    <img src="media/logos/quadruped_logo.drawio.webp" alt="Quadruped Logo" loading="lazy">
-                    <h4>
-                        <a href="https://www.quadruped.de/">QUADRUPED GmbH</a>
-                        <span class="role-tag">Team Lead – Robotic Software Engineer</span>
-                        <span class="company-note">Sister company of MyBotShop GmbH</span>
-                    </h4>
-                    <div class="experience-meta" data-start="2021-07" data-end="2026-07">
-                        <span class="exp-range">JUL 2021 — JUL 2026</span> <span class="exp-duration"></span><br>
-                        <span class="work-mode">Onsite</span> Bergheim, Germany <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag">
+                    <div>
+                        Specializing in the development and integration of control and autonomy software for humanoid
+                        robots, principally the AgiBot G2 bimanual platform (16-DoF, dual 7-DoF arms). Expertise in
+                        building real-time manipulation stacks, teleoperation pipelines, hardware drivers and automated
+                        testing frameworks across ROS 2, Python, Rust and C++.
                     </div>
+                    <div>
+                        <h6>Humanoid Platform Integration and Bring-Up</h6>
+                    </div>
+                    <div>
+                        Full mechanical, electrical and software commissioning of dual-arm humanoid systems — arm and
+                        gripper bring-up, end-effector changeovers between AgiBot OmniPicker and Robotiq 2F-85 units,
+                        kinematic modelling and URDF development, and keeping the robot's digital model consistent with
+                        its physical configuration as hardware evolves.
+                    </div>
+                    <div>
+                        <h6>Sensor and Hardware Integration</h6>
+                    </div>
+                    <div>
+                        Proficient in integrating and interfacing multi-camera rigs (head colour/depth, stereo and
+                        fisheye, wrist-mounted colour/depth), industrial grippers over Modbus RTU with full device
+                        telemetry (position, motor current, object detection, fault state), VR headsets (Pico 4 Ultra)
+                        for teleoperation, and embedded compute platforms (NVIDIA Jetson AGX Thor) including Linux
+                        real-time tuning, CPU core partitioning and CUDA runtime configuration.
+                    </div>
+                    <div>
+                        <h6>Embodied AI — VLA Training and Deployment</h6>
+                    </div>
+                    <div>
+                        Training and on-robot deployment of XVLA (Extended Vision-Language-Action) models for autonomous
+                        manipulation. Ownership of the full data path: VR-teleoperated demonstration capture,
+                        LeRobot-format dataset generation, dataset integrity evaluation and versioning, through to live
+                        policy execution translating model predictions into smooth, physically safe motion on hardware.
+                    </div>
+                    <div>
+                        <h6>Robot Safety Systems</h6>
+                    </div>
+                    <div>
+                        Design of the layered safeguards required for a humanoid operating around people — motion and
+                        joint-range limiting, emergency-stop interlocks, watchdogs on autonomous behaviour, and automated
+                        startup verification confirming the robot is correctly wired and calibrated before executing any
+                        large movement.
+                    </div>
+                    </article>
                 </div>
-
-                <div>
-                    <h6>Robotic Software Development</h6>
+                <div class="tl-year" aria-hidden="true"><b>2022</b><i></i></div>
+                <div class="tl-group">
+                    <article class="tl-entry">
+                        <div class="experience-container">
+                            <i class="fa-solid fa-briefcase experience-fallback-icon" aria-hidden="true"></i>
+                            <h4>
+                                <span class="company-name">Freelance Robotics Engineer</span>
+                                <span class="role-tag">Contract Integration &amp; Deployment</span>
+                            </h4>
+                            <div class="experience-meta" data-start="2022-03" data-end="2026-07">
+                                <span class="exp-range">MAR 2022 — JUL 2026</span> <span class="exp-duration"></span><br>
+                                <span class="work-mode">Remote</span> Worldwide <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag"> <img src="https://flagcdn.com/w20/ch.png" width="20" loading="lazy" alt="CH flag"> <img src="https://flagcdn.com/w20/au.png" width="20" loading="lazy" alt="AU flag"> <img src="https://flagcdn.com/w20/us.png" width="20" loading="lazy" alt="US flag">
+                            </div>
+                        </div>
+                        <div>
+                            Delivered tailored robotic solutions to clients in <strong>Australia, USA, and Europe</strong>, including projects in agricultural automation, retail navigation, and industrial inspection systems. Worked with <a href="https://illeon.de/">Illeon</a> and <a href="https://www.bipedal.de/">Bipedal Robotics</a>.
+                        </div>
+                        <br>
+                        <div>
+                            <h6>Robotic Software Development</h6>
+                        </div>
+                        <div>
+                            Specializing in the development and integration of software for a variety of robots including
+                            <br><br>
+                            <table border="0" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+                                <thead style="background-color: var(--table-header-bg);">
+                                    <tr>
+                                        <th style="color: var(--secondary-color);">Robot Category</th>
+                                        <th style="color: var(--secondary-color);">Manufacturer</th>
+                                        <th style="color: var(--secondary-color);">Models</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <td rowspan="2"> Bi-pedal Robots</td>
+                                    <tr>
+                                        <td>AgiBot</td>
+                                        <td>
+                                            <ul class="custom-bullets">
+                                                <li>A2</li>
+                                                <li>X2</li>
+                                                <li>G2</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
                 </div>
-                <div>
-                    Specializing in the development and integration of software for a variety of robots including
-                    <br>
-                    <br>
-                    <table border="0" cellpadding="10" style="width: 100%; border-collapse: collapse;">
-                        <thead style="background-color: var(--table-header-bg);">
-                            <tr>
-                                <th scope="col" style="color: var(--secondary-color);">Robot Category</th>
-                                <th scope="col" style="color: var(--secondary-color);">Manufacturer</th>
-                                <th scope="col" style="color: var(--secondary-color);">Models</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                <div class="tl-year" aria-hidden="true"><b>2021</b><i></i></div>
+                <div class="tl-group">
+                    <article class="tl-entry">
+                    <div class="experience-container">
+                        <img src="media/logos/mybotshop_logo.drawio.webp" alt="MyBotShop Logo" loading="lazy">
+                        <h4>
+                            <a href="https://www.mybotshop.de/">MyBotShop GmbH</a>
+                            <span class="role-tag">Team Lead – Robotic Software Engineer</span>
+                            <span class="company-note"><i class="fa-solid fa-users" aria-hidden="true"></i> Led a team of 4–6 engineers</span>
+                        </h4>
+                        <div class="experience-meta" data-start="2021-07" data-end="2026-07">
+                            <span class="exp-range">JUL 2021 — JUL 2026</span> <span class="exp-duration"></span><br>
+                            <span class="work-mode">Onsite</span> Bergheim, Germany <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag">
+                        </div>
+                    </div>
+                    <div>
+                        <h6>Robotic Software Development</h6>
+                    </div>
+                    <div>
+                        Specializing in the development and integration of software for a variety of robots including:
+                        <br>
+                        <br>
+                        <table border="0" cellpadding="8" style="width: 100%; border-collapse: collapse;">
+                            <thead style="background-color: var(--table-header-bg);">
+                                <tr>
+                                    <th scope="col" style="color: var(--secondary-color);">Robot Category</th>
+                                    <th scope="col" style="color: var(--secondary-color);">Manufacturer</th>
+                                    <th scope="col" style="color: var(--secondary-color);">Models</th>
+                                </tr>
+                            </thead>
+                            <tbody>
 
-                            <!-- Quadruped -->
-                            <td rowspan="2"> Quadruped
-                            </td>
-                            <tr>
-                                <td>Unitree </td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Aliengo</li>
-                                        <li>A1</li>
-                                        <li>A2</li>
-                                        <li>GO1</li>
-                                        <li>Go2</li>
-                                        <li>B1</li>
-                                        <li>B2</li>
-                                    </ul>
+                                <!-- Quadruped -->
+                                <td rowspan="2"> Quadruped
                                 </td>
-                            </tr>
+                                <tr>
+                                    <td>Boston Dynamics </td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Spot</li>
+                                        </ul>
+                                    </td>
+                                </tr>
 
-                            <!-- Bipedal -->
-                            <td rowspan="2"> Bi-pedal
-                                Robots</td>
-                            <tr>
-                                <td>Unitree</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>H1</li>
-                                        <li>H1-2</li>
-                                        <li>H:180</li>
-                                        <li>H2</li>
-                                        <li>G1</li>
-                                        <li>R1</li>
-                                    </ul>
-                                </td>
-                            </tr>
+                                <!-- Tracked Robots -->
+                                <td rowspan="2"> Tracked Robots</td>
+                                <tr>
+                                    <td>Mattro</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>MBS ROVO2</li>
+                                            <li>MBS ROVO3</li>
+                                        </ul>
+                                    </td>
+                                </tr>
 
-                            <!-- Wheeled Robots -->
-                            <td rowspan="2"> Wheeled
-                                Robots</td>
-                            <tr>
-                                <td>Unitree</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>B2 W</li>
-                                        <li>Go2 W</li>
-                                    </ul>
-                                </td>
-                            </tr>
+                                <!-- Bipedal -->
+                                <td rowspan="4"> Bi-pedal Robots</td>
+                                <tr>
+                                    <td>Ascento Research</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Ascento Research</li>
+                                            <li>Ascento Guard</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Direct Drive Tech</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Diablo</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>AgiBot</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>A2</li>
+                                        </ul>
+                                    </td>
+                                </tr>
 
-                            <!-- Robotic Manipulators -->
-                            <td rowspan="3"> Robotic
-                                Manipulators</td>
-                            <tr>
-                                <td>Unitree</td>
-                                <td>
-                                    <ul class="custom-bullets">
-                                        <li>Z1</li>
-                                        <li>D1-T</li>
-                                    </ul>
+                                <!-- Wheeled Robots -->
+                                <td rowspan="6"> Wheeled Robots</td>
+                                <tr>
+                                    <td>AgileX</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Hunter 2.0</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Clearpath</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Boxer</li>
+                                            <li>Husky A200</li>
+                                            <li>Husky A300</li>
+                                            <li>Jackal J100</li>
+                                            <li>Warthog W200</li>
+                                            <li>Dingo-d DD100</li>
+                                            <li>Dingo-o DO100</li>
+                                            <li>Ridgeback R100</li>
+                                            <li>Turtlebot 4</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Segway Robotics</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>E1</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Robotnik</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Summit XL</li>
+                                            <li>Turtlebot 3</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>DALU Robotech</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>ANDI</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+
+                                <!-- Robotic Manipulators -->
+                                <td rowspan="7"> Robotic
+                                    Manipulators</td>
+                                <tr>
+                                    <td>Agile X</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>PiPER</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Ufactory</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>xARM5</li>
+                                            <li>xARM6</li>
+                                            <li>xARM7</li>
+                                            <li>UF850</li>
+                                            <li>xARM6 Lite</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Universal Robots</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>UR5</li>
+                                            <li>UR5e</li>
+                                            <li>UR10e</li>
+                                            <li>UR20</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Kinova</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Gen 3</li>
+                                            <li>Gen 3 Lite</li>
+                                            <li>Link 6</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Franka Emika </td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Panda</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Robotis</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Open Manipulator X</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- Grippers & Hands -->
+                                <td rowspan="3"> Grippers & Hands</td>
+                                <tr>
+                                    <td>Robotiq</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>2F-85</li>
+                                            <li>2F-140</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Inspire Robotics</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Dexterous Hand (6-DOF)</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- Misc -->
+                                <td rowspan="6">
+                                    Miscellaneous
                                 </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                                <tr>
+                                    <td>Stanford University</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Aloha</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br>
+                        Expertise in creating <strong>custom</strong> navigation, manipulation, and perception stacks,
+                        sensor
+                        interfaces,
+                        low-level drivers, and automated testing frameworks for multi-robot systems. Development mainly in
+                        C++,
+                        Python, and ROS|ROS2 (All distros.). Interface development with web gui via fullstack web
+                        development.
+                    </div>
                     <div>
                         <h6>Sensor Integration</h6>
                     </div>
                     <div>
-                        Proficient in integrating a range of sensors as mentioned in the MyBotShop GmbH section. Skilled
-                        in
-                        installation, interfacing, and server integration.
-                        Furthermore, expertise in Linux kernel augmentation ensuring efficient utilization and
-                        management of
-                        these sensors.
+                        Proficient in integrating a range of sensors such as:
+                        <br>
+                        <br>
+                        <table border="0" cellpadding="10" style="width: 100%;">
+                            <thead style="background-color: var(--table-header-bg);">
+                                <tr>
+                                    <th scope="col" style="color: var(--secondary-color);">Sensor Category</th>
+                                    <th></th>
+                                    <th scope="col" style="color: var(--secondary-color);">Models</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Lidars -->
+                                <tr>
+                                    <td>Lidars</td>
+                                    <td></td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Livox Series</li>
+                                            <li>Ouster Series</li>
+                                            <li>Hokuyo Series</li>
+                                            <li>Blickfeld Series</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- Depth-Cameras -->
+                                <tr>
+                                    <td>Depth-Cameras</td>
+                                    <td></td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>ZEDX</li>
+                                            <li>ZED2</li>
+                                            <li>ZED2i</li>
+                                            <li>Intel Realsense D435</li>
+                                            <li>Intel Realsense D435i</li>
+                                            <li>Intel Realsense D455</li>
+                                            <li>Intel Realsense D405</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- Inertial Measurement Units (IMUs) -->
+                                <tr>
+                                    <td>Inertial
+                                        Measurement
+                                        Units (IMUs)</td>
+                                    <td></td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>UM7</li>
+                                            <li>Phidgets</li>
+                                            <li>Lord Microstrain</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- Routers -->
+                                <tr>
+                                    <td>Routers</td>
+                                    <td></td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Tenda</li>
+                                            <li>Linksys</li>
+                                            <li>Netgear</li>
+                                            <li>TP-Link</li>
+                                            <li>Telefonica</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- Global Positioning Systems (GPS) -->
+                                <tr>
+                                    <td>Global Positioning Systems (GPS)</td>
+                                    <td></td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Drotek</li>
+                                            <li>EMLID M2</li>
+                                            <li>EMLID RS2</li>
+                                            <li>Fixposition</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        Skilled in installation, interfacing, and server integration. Furthermore, expertise in Linux kernel
+                        augmentation ensuring efficient utilization and management of these sensors.
                     </div>
 
                     <div>
                         <h6>Technical Documentation</h6>
                     </div>
+                    <br>
                     <div>
                         Experienced in developing user guides,
                         blogs, manuals, and technical documentation. Provision of clear instructions and best
                         practices for integrating and operating robots, sensors, and software components. Helps
                         users understand and leverage the capabilities of the systems effectively. Example below:
                     </div>
+                    <!--
                     <figure>
-                        <iframe src="https://docs.quadruped.de" width="100%" height="600"
+                        <iframe src="https://docs.mybotshop.de" width="100%" height="600"
                             style="border: 1px solid hsl(0, 0%, 50%, 0.3); border-radius: 8px;">
                         </iframe>
                         <figcaption>
-                            <a href="https://docs.quadruped.de" target="_blank">QUADRUPED Documentation</a>
+                            <a href="https://docs.mybotshop.de" target="_blank">MyBotShop Documentation</a>
                         </figcaption>
                     </figure>
-
+                    -->
                     <div>
                         <h6>Robotic Trainer</h6>
                     </div>
                     <div>
-                        Adept in providing comprehensive training for
-                        robotic teams and specialists in the utilization of ROS|ROS2, including advanced supervision
-                        of graduate theses focused on robotic applications.
+                        Adept in providing comprehensive training for robotic teams and specialists in the utilization of
+                        ROS | ROS2 (All distros.), including advanced supervision of graduate theses focused on robotic
+                        applications.
                     </div>
+
                     <br>
 
-                    <hr class="horizontal-line-dashed">
+                    <table border="0" cellspacing="0" cellpadding="6"
+                        style="border-collapse: collapse; width: 100%; text-align: left;">
+                        <thead style="background-color: var(--table-header-bg); color: var(--secondary-color);">
+                            <tr>
+                                <th>Module</th>
+                                <th>Focus</th>
+                                <th>Key Components</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>ROS1 → ROS2 Transition</b></td>
+                                <td>Concise course for moving from ROS1 to ROS2</td>
+                                <td>
+                                    <ul>
+                                        <li>ROS2 Architecture & DDS</li>
+                                        <li>Nodes, Topics, Parameters</li>
+                                        <li>ROS Bridge & Simulation</li>
+                                        <li>ROS2 Navstack, MoveIt, Perception</li>
+                                    </ul>
+                                </td>
+                                <td>2–3 Days</td>
+                            </tr>
+                            <tr>
+                                <td><b>ROS2 – Jazzy</b></td>
+                                <td>Latest ROS2 LTS implementation & deployment</td>
+                                <td>
+                                    <ul>
+                                        <li>Environment Setup & Colcon Build</li>
+                                        <li>URDF, TF2, ros2_control</li>
+                                        <li>Nodes, Lifecycle, Actions, Services</li>
+                                        <li>Nav2, MoveIt2, Perception Pipelines</li>
+                                    </ul>
+                                </td>
+                                <td>2–3 Days</td>
+                            </tr>
+                            <tr>
+                                <td><b>ROS2 – Humble</b></td>
+                                <td>General ROS2 implementation & deployment</td>
+                                <td>
+                                    <ul>
+                                        <li>Environment Setup</li>
+                                        <li>URDF, TF, Time</li>
+                                        <li>Nodes, Lifecycle, Actions</li>
+                                        <li>Navstack, MoveIt, Perception</li>
+                                    </ul>
+                                </td>
+                                <td>2–3 Days</td>
+                            </tr>
+                            <tr>
+                                <td><b>ROS2 – Foxy</b></td>
+                                <td>ROS2 Foxy for legacy system support</td>
+                                <td>
+                                    <ul>
+                                        <li>Environment Setup & Migration</li>
+                                        <li>URDF, TF2, Launch Files</li>
+                                        <li>Nodes, Topics, Services</li>
+                                        <li>Nav2, MoveIt2, Sensor Integration</li>
+                                    </ul>
+                                </td>
+                                <td>2–3 Days</td>
+                            </tr>
+                            <tr>
+                                <td><b>ROS1 – Noetic</b></td>
+                                <td>ROS1 practical training for implementation</td>
+                                <td>
+                                    <ul>
+                                        <li>ROS Control & Package Build</li>
+                                        <li>Nodes, Launch files</li>
+                                        <li>Simulation & Sensor Fusion</li>
+                                        <li>Navstack, Perception, MoveIt</li>
+                                    </ul>
+                                </td>
+                                <td>2–3 Days</td>
+                            </tr>
+                            <tr>
+                                <td><b>Robot Hands-on Training</b></td>
+                                <td>Robot-specific ROS training</td>
+                                <td>
+                                    <ul>
+                                        <li>Clearpath (MMP Husky, MMP Warthog, MMP Ridgeback, Jackal, Dingo)</li>
+                                        <li>Unitree (G1, B2, B2-W, Go2, H1, A1)</li>
+                                        <li>Universal Robots (UR5e, UR20, UR10)</li>
+                                        <li>UFactory (xARM5, xARM6, xARM7, UF850)</li>
+                                        <li>MBS ROVO2, MBS ROVO3, Ascento</li>
+                                        <li>Outdoor/Indoor Waypoint Navigation</li>
+                                    </ul>
+                                </td>
+                                <td>Custom</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div>
+                        <h6> Thesis Supervisor</h6>
+                    </div>
+
+                    <table cellpadding="8" style="width: 100%;">
+                        <thead style="background-color: var(--table-header-bg);">
+                            <tr>
+                                <th
+                                    style="text-align: left; color: var(--secondary-color);padding: 8px; border-bottom: 1px solid hsl(0, 0%, 50%, 0.2);">
+                                    Thesis Title</th>
+                                <th
+                                    style="text-align: left; color: var(--secondary-color);padding: 8px; border-bottom: 1px solid hsl(0, 0%, 50%, 0.2);">
+                                    Institution</th>
+                                <th
+                                    style="text-align: left; color: var(--secondary-color);padding: 8px; border-bottom: 1px solid hsl(0, 0%, 50%, 0.2);">
+                                    Completion</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Surface Tracking Last Mile Delivery
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Hochschule Bonn Rhein Sieg
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Q3 2025
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Entwicklung und Implementierung eines kostengünstigen autonomen Roboters für die
+                                    Warentransportlogistik im Einzelhandel
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    FH Aachen
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Q1 2025
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Digital Twin-Driven Safety Protocol Development for HRI in German Retail Stores
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Hochschule Bonn Rhein Sieg
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Q1 2025
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    System Transparency Specification for Assistive Robots
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Hochschule Bonn Rhein Sieg
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Q3 2024
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Examination and Testing of an Image-Based Robotic Gripping Approach for Fruit Harvesting
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Rheinisch-Westfälische Technische Hochschule Aachen
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Q1 2024
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Development of a Strategy of Mobile Robot for Tunnel Exploration: Navigation and
+                                    Gathering
+                                    Data
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Ostbayerische Technische Hochschule Regensburg
+                                </td>
+                                <td style="padding: 8px; border-bottom: 0px ;">
+                                    Q4 2023
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </article>
+                    <article class="tl-entry">
                     <div class="experience-container">
-                        <i class="fa-solid fa-briefcase experience-fallback-icon" aria-hidden="true"></i>
+                        <img src="media/logos/quadruped_logo.drawio.webp" alt="Quadruped Logo" loading="lazy">
                         <h4>
-                            <span class="company-name">Freelance Robotics Engineer</span>
-                            <span class="role-tag">Contract Integration &amp; Deployment</span>
+                            <a href="https://www.quadruped.de/">QUADRUPED GmbH</a>
+                            <span class="role-tag">Team Lead – Robotic Software Engineer</span>
+                            <span class="company-note">Sister company of MyBotShop GmbH</span>
                         </h4>
-                        <div class="experience-meta" data-start="2022-03" data-end="2026-07">
-                            <span class="exp-range">MAR 2022 — JUL 2026</span> <span class="exp-duration"></span><br>
-                            <span class="work-mode">Remote</span> Worldwide <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag"> <img src="https://flagcdn.com/w20/ch.png" width="20" loading="lazy" alt="CH flag"> <img src="https://flagcdn.com/w20/au.png" width="20" loading="lazy" alt="AU flag"> <img src="https://flagcdn.com/w20/us.png" width="20" loading="lazy" alt="US flag">
+                        <div class="experience-meta" data-start="2021-07" data-end="2026-07">
+                            <span class="exp-range">JUL 2021 — JUL 2026</span> <span class="exp-duration"></span><br>
+                            <span class="work-mode">Onsite</span> Bergheim, Germany <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag">
                         </div>
                     </div>
-                    <div>
-                        Delivered tailored robotic solutions to clients in <strong>Australia, USA, and Europe</strong>, including projects in agricultural automation, retail navigation, and industrial inspection systems. Worked with <a href="https://illeon.de/">Illeon</a> and <a href="https://www.bipedal.de/">Bipedal Robotics</a>.
-                    </div>
-                    <br>
+
                     <div>
                         <h6>Robotic Software Development</h6>
                     </div>
                     <div>
                         Specializing in the development and integration of software for a variety of robots including
-                        <br><br>
+                        <br>
+                        <br>
                         <table border="0" cellpadding="10" style="width: 100%; border-collapse: collapse;">
                             <thead style="background-color: var(--table-header-bg);">
                                 <tr>
-                                    <th style="color: var(--secondary-color);">Robot Category</th>
-                                    <th style="color: var(--secondary-color);">Manufacturer</th>
-                                    <th style="color: var(--secondary-color);">Models</th>
+                                    <th scope="col" style="color: var(--secondary-color);">Robot Category</th>
+                                    <th scope="col" style="color: var(--secondary-color);">Manufacturer</th>
+                                    <th scope="col" style="color: var(--secondary-color);">Models</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <td rowspan="2"> Bi-pedal Robots</td>
+
+                                <!-- Quadruped -->
+                                <td rowspan="2"> Quadruped
+                                </td>
                                 <tr>
-                                    <td>AgiBot</td>
+                                    <td>Unitree </td>
                                     <td>
                                         <ul class="custom-bullets">
+                                            <li>Aliengo</li>
+                                            <li>A1</li>
                                             <li>A2</li>
-                                            <li>X2</li>
-                                            <li>G2</li>
+                                            <li>GO1</li>
+                                            <li>Go2</li>
+                                            <li>B1</li>
+                                            <li>B2</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- Bipedal -->
+                                <td rowspan="2"> Bi-pedal
+                                    Robots</td>
+                                <tr>
+                                    <td>Unitree</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>H1</li>
+                                            <li>H1-2</li>
+                                            <li>H:180</li>
+                                            <li>H2</li>
+                                            <li>G1</li>
+                                            <li>R1</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- Wheeled Robots -->
+                                <td rowspan="2"> Wheeled
+                                    Robots</td>
+                                <tr>
+                                    <td>Unitree</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>B2 W</li>
+                                            <li>Go2 W</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- Robotic Manipulators -->
+                                <td rowspan="3"> Robotic
+                                    Manipulators</td>
+                                <tr>
+                                    <td>Unitree</td>
+                                    <td>
+                                        <ul class="custom-bullets">
+                                            <li>Z1</li>
+                                            <li>D1-T</li>
                                         </ul>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
-                    </div>
-                    <br>
-
-                    <hr class="horizontal-line-dashed">
-                    <div class="experience-container">
-                        <img src="media/logos/pakistanrailway_logo.drawio.webp" alt="PAK RAILWAYS Logo" loading="lazy">
-                        <h4>
-                            <a href="https://www.railways.gov.pk/Detail/OTg0NzM1YzAtOWFhOC00MGIzLWFlMzEtNzY1MjZhOGFiZTMw">Pakistan Railways</a>
-                            <span class="role-tag">Mechanical Engineer Trainee</span>
-                        </h4>
-                        <div class="experience-meta" data-start="2017-08" data-end="2017-09">
-                            <span class="exp-range">AUG 2017 — SEP 2017</span> <span class="exp-duration"></span><br>
-                            <span class="work-mode">Onsite</span> Lahore, Pakistan <img src="https://flagcdn.com/w20/pk.png" width="20" loading="lazy" alt="PK flag">
+                        <div>
+                            <h6>Sensor Integration</h6>
                         </div>
-                    </div>
-                    <br>
-                    <div>
-                        Tasks included:
-                        <ul class="custom-bullets">
-                            <li>Research in the development and repair of locomotives, bogeys, and
-                                carriages as well as all their auxiliary components.</li>
-                            <li>Procedures documentation of railway workshops e.g. turbocharger
-                                dept., forge dept., rewinding dept., and diesel dept.</li>
-                        </ul>
-                    </div>
-                    <br>
-
-                    <hr class="horizontal-line-dashed">
-                    <div class="experience-container">
-                        <img src="media/logos/cottonweb_logo.drawio.webp" alt="Cotton Web Logo" loading="lazy">
-                        <h4>
-                            <a href="https://www.cottonweb.net/">Cotton Web</a>
-                            <span class="role-tag">Mechanical Engineer Intern</span>
-                        </h4>
-                        <div class="experience-meta" data-start="2016-08" data-end="2016-09">
-                            <span class="exp-range">AUG 2016 — SEP 2016</span> <span class="exp-duration"></span><br>
-                            <span class="work-mode">Onsite</span> Lahore, Pakistan <img src="https://flagcdn.com/w20/pk.png" width="20" loading="lazy" alt="PK flag">
+                        <div>
+                            Proficient in integrating a range of sensors as mentioned in the MyBotShop GmbH section. Skilled
+                            in
+                            installation, interfacing, and server integration.
+                            Furthermore, expertise in Linux kernel augmentation ensuring efficient utilization and
+                            management of
+                            these sensors.
                         </div>
-                    </div>
-                    <br>
-                    <div>
-                        Tasks included:
-                        <ul class="custom-bullets">
-                            <li>Installation and maintenance of machinery and equipment.</li>
-                            <li>Organization's strategic resource allocation review and auditing of
-                                machinery and layout of the manufactory.</li>
-                        </ul>
-                    </div>
+
+                        <div>
+                            <h6>Technical Documentation</h6>
+                        </div>
+                        <div>
+                            Experienced in developing user guides,
+                            blogs, manuals, and technical documentation. Provision of clear instructions and best
+                            practices for integrating and operating robots, sensors, and software components. Helps
+                            users understand and leverage the capabilities of the systems effectively. Example below:
+                        </div>
+                        <figure>
+                            <iframe src="https://docs.quadruped.de" width="100%" height="600"
+                                style="border: 1px solid hsl(0, 0%, 50%, 0.3); border-radius: 8px;">
+                            </iframe>
+                            <figcaption>
+                                <a href="https://docs.quadruped.de" target="_blank">QUADRUPED Documentation</a>
+                            </figcaption>
+                        </figure>
+
+                        <div>
+                            <h6>Robotic Trainer</h6>
+                        </div>
+                        <div>
+                            Adept in providing comprehensive training for
+                            robotic teams and specialists in the utilization of ROS|ROS2, including advanced supervision
+                            of graduate theses focused on robotic applications.
+                        </div>
+                        <br>
+                    </div> <!-- closes the inner wrapper this block opened -->
+                    </article>
+                </div>
+                <div class="tl-year" aria-hidden="true"><b>2017</b><i></i></div>
+                <div class="tl-group">
+                    <article class="tl-entry tl-entry--early">
+                        <div class="experience-container">
+                            <img src="media/logos/pakistanrailway_logo.drawio.webp" alt="PAK RAILWAYS Logo" loading="lazy">
+                            <h4>
+                                <a href="https://www.railways.gov.pk/Detail/OTg0NzM1YzAtOWFhOC00MGIzLWFlMzEtNzY1MjZhOGFiZTMw">Pakistan Railways</a>
+                                <span class="role-tag">Mechanical Engineer Trainee</span>
+                            </h4>
+                            <div class="experience-meta" data-start="2017-08" data-end="2017-09">
+                                <span class="exp-range">AUG 2017 — SEP 2017</span> <span class="exp-duration"></span><br>
+                                <span class="work-mode">Onsite</span> Lahore, Pakistan <img src="https://flagcdn.com/w20/pk.png" width="20" loading="lazy" alt="PK flag">
+                            </div>
+                        </div>
+                        <br>
+                        <div>
+                            Tasks included:
+                            <ul class="custom-bullets">
+                                <li>Research in the development and repair of locomotives, bogeys, and
+                                    carriages as well as all their auxiliary components.</li>
+                                <li>Procedures documentation of railway workshops e.g. turbocharger
+                                    dept., forge dept., rewinding dept., and diesel dept.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+                <div class="tl-year" aria-hidden="true"><b>2016</b><i></i></div>
+                <div class="tl-group">
+                    <article class="tl-entry tl-entry--early">
+                        <div class="experience-container">
+                            <img src="media/logos/cottonweb_logo.drawio.webp" alt="Cotton Web Logo" loading="lazy">
+                            <h4>
+                                <a href="https://www.cottonweb.net/">Cotton Web</a>
+                                <span class="role-tag">Mechanical Engineer Intern</span>
+                            </h4>
+                            <div class="experience-meta" data-start="2016-08" data-end="2016-09">
+                                <span class="exp-range">AUG 2016 — SEP 2016</span> <span class="exp-duration"></span><br>
+                                <span class="work-mode">Onsite</span> Lahore, Pakistan <img src="https://flagcdn.com/w20/pk.png" width="20" loading="lazy" alt="PK flag">
+                            </div>
+                        </div>
+                        <br>
+                        <div>
+                            Tasks included:
+                            <ul class="custom-bullets">
+                                <li>Installation and maintenance of machinery and equipment.</li>
+                                <li>Organization's strategic resource allocation review and auditing of
+                                    machinery and layout of the manufactory.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
                 </div>
             </div>
 
