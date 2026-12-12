@@ -47,7 +47,7 @@ window.addEventListener("spa:navigated", function () {
 (function () {
   // ------- Utilities -------
   const fmtDate = (d) =>
-    d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+    d.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })
     ;
 
   // Unwrap all <mark data-nav-search>
@@ -71,6 +71,8 @@ window.addEventListener("spa:navigated", function () {
         if (!p) return NodeFilter.FILTER_REJECT;
         if (skip.has(p.tagName)) return NodeFilter.FILTER_REJECT;
         if (p.closest("#sideNav")) return NodeFilter.FILTER_REJECT; // exclude navbar itself
+        if (p.closest(".topbar")) return NodeFilter.FILTER_REJECT; // exclude date/time pill
+        if (!p.getClientRects().length) return NodeFilter.FILTER_REJECT; // skip hidden text (can't scroll to it)
         return NodeFilter.FILTER_ACCEPT;
       },
     });
@@ -84,11 +86,13 @@ window.addEventListener("spa:navigated", function () {
     if (!term || term.length < 2) return [];
 
     const marks = [];
-    const rex = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const rex = new RegExp(escaped, "gi");
+    const probe = new RegExp(escaped, "i"); // non-global: .test() keeps no lastIndex state between nodes
 
     for (const tn of textNodesUnder(document.body)) {
       const text = tn.nodeValue;
-      if (!rex.test(text)) continue;
+      if (!probe.test(text)) continue;
 
       const frag = document.createDocumentFragment();
       let lastIdx = 0;
@@ -126,12 +130,14 @@ window.addEventListener("spa:navigated", function () {
   function updateSearchCount() {
     const badge = document.getElementById("searchCount");
     if (!badge) return;
-    if (!matches.length) {
+    const input = document.getElementById("navSearch");
+    const hasTerm = input && input.value.trim().length >= 2;
+    if (!hasTerm) {
       badge.textContent = "";
-      badge.style.display = "none";
+      badge.hidden = true;
     } else {
-      badge.textContent = `${matchIndex + 1}/${matches.length}`;
-      badge.style.display = "";
+      badge.textContent = matches.length ? `${matchIndex + 1}/${matches.length}` : "No matches";
+      badge.hidden = false;
     }
   }
 
@@ -144,6 +150,16 @@ window.addEventListener("spa:navigated", function () {
     smartScroll(cur);
     updateSearchCount();
   }
+
+  // Page content is swapped by the SPA router: drop stale highlights and reset the box.
+  window.addEventListener("spa:navigated", function () {
+    const input = document.getElementById("navSearch");
+    if (input) input.value = "";
+    matches = [];
+    matchIndex = -1;
+    clearHighlights(document.body);
+    updateSearchCount();
+  });
 
   // ------- DOM Ready & Fetches -------
   document.addEventListener("DOMContentLoaded", () => {
@@ -159,7 +175,7 @@ window.addEventListener("spa:navigated", function () {
 
           const bd = document.getElementById("buildDate");
           if (bd) {
-            const d = new Date(document.lastModified);
+            const d = new Date();
             bd.textContent = fmtDate(d);
           }
 

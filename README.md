@@ -9,12 +9,6 @@
 
 ---
 
-## MYBOTSHOP GmbH Github
-
-[MBS GitHub Profile](https://github.com/SOHAILMBS)
-
----
-
 ## Research Paper Repositories
 
 1. [Automated Testing of Standard Conformance for Robots](https://github.com/SOHAIL1996/property_based_tester)

@@ -71,14 +71,14 @@ const models = [
     },
     {
         src: "assets/mbs_rovo2.glb",
-        title: "MYBOTSHOP ROVO2",
+        title: "MyBotShop ROVO2",
         robot_type: "Tracked",
         lidars: "Ouster OS1-64",
         gps: "Emlid RS2",
     },
     {
         src: "assets/go2.glb",
-        title: "Unitree GO2",
+        title: "Unitree Go2",
         robot_type: "Quadruped",
         robot_arm: "Open Manipulator - X (Custom)",
         Lidar: "Ouster OS1-64",

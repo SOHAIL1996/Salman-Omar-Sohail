@@ -2382,3 +2382,12 @@ tr:has(td[rowspan])+tr:not(:has(td[rowspan])) td {
 .skip-link:focus {
     left: 0;
 }
+/* Small muted note under a company name (e.g. sister-company relationship) */
+.experience-container h4 .company-note {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted-color);
+    font-weight: 400;
+    font-size: var(--project-font-size-mini);
+    letter-spacing: 0.01em;
+}
