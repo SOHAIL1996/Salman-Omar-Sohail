@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot gallery concepts — animated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Site navy tokens. Every concept is a live demo; motion respects prefers-reduced-motion. */
+:root { --navy:#1B365D; --primary:#2C5282; --text:#1F2937; --muted:#4A5568; --line:#DFE5EC; --soft:#E6ECF4; --bg:#EEF1F5; --pick:#1E7F4F; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 Outfit, system-ui, sans-serif; }
+header { max-width: 1320px; margin: 0 auto; padding: 26px 32px 6px; }
+header small { font: 500 12px "IBM Plex Mono", monospace; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+header h1 { font: 700 30px/1.1 "Space Grotesk", sans-serif; color: var(--navy); margin: 6px 0; }
+header p { margin: 0; color: var(--muted); max-width: 92ch; }
+main { max-width: 1320px; margin: 0 auto; padding: 20px 32px 90px; display: grid; gap: 22px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.card.on { outline: 3px solid var(--pick); }
+.hd { display: flex; gap: 10px; align-items: baseline; padding: 14px 18px 0; }
+.no { font: 700 22px "Space Grotesk"; color: var(--navy); }
+.nm { font-weight: 600; font-size: 17px; }
+.why { padding: 2px 18px 12px; color: var(--muted); margin: 0; font-size: 14.5px; }
+.stage { border-top: 1px solid var(--line); padding: 22px; background: #f6f8fb; position: relative; overflow: hidden; }
+.stage h2 { font: 600 14px Outfit; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); border-bottom: 2px solid var(--navy); padding-bottom: 6px; margin: 0 0 16px; }
+.pk { margin: 12px 18px 14px; font: 600 13px Outfit; border: 1.5px solid var(--pick); color: var(--pick); background: #fff; border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+.card.on .pk { background: var(--pick); color: #fff; }
+.pickbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); padding: 10px 32px; font: 500 14px "IBM Plex Mono", monospace; }
+.pickbar b { color: var(--pick); }
+.cap { font-size: 13px; }
+.tag { font: 600 10.5px "IBM Plex Mono"; letter-spacing: .06em; text-transform: uppercase; }
+img { display: block; }
+button.ctl { font: 600 13px Outfit; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; color: var(--navy); }
+
+/* 1 accordion */
+.c1 { display: flex; gap: 8px; height: 360px; }
+.c1 > div { flex: 1; position: relative; border-radius: 14px; overflow: hidden; transition: flex .55s cubic-bezier(.2,.8,.2,1); cursor: pointer; min-width: 0; }
+.c1 > div:hover { flex: 6; }
+.c1 img { width: 100%; height: 100%; object-fit: cover; }
+.c1 .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(10,20,35,.85)); color: #fff; opacity: 0; transform: translateY(12px); transition: .35s .15s; white-space: nowrap; }
+.c1 > div:hover .t { opacity: 1; transform: none; }
+.c1 .t b { display: block; font-size: 18px; }
+
+/* 2 tilt + glare */
+.c2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; perspective: 900px; }
+.c2 .tc { position: relative; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(27,54,93,.12); transform-style: preserve-3d; transition: transform .15s ease-out, box-shadow .2s; }
+.c2 .tc:hover { box-shadow: 0 18px 36px rgba(27,54,93,.25); }
+.c2 img { width: 100%; height: 170px; object-fit: cover; }
+.c2 .gl { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.45), transparent 45%); opacity: 0; transition: opacity .2s; }
+.c2 .tc:hover .gl { opacity: 1; }
+.c2 .cap { padding: 10px 12px; transform: translateZ(30px); }
+
+/* 3 flip */
+.c3 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.c3 .fc { perspective: 800px; height: 210px; cursor: pointer; }
+.c3 .in { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+.c3 .fc:hover .in, .c3 .fc.f .in { transform: rotateY(180deg); }
+.c3 .fa, .c3 .ba { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; overflow: hidden; }
+.c3 .fa img { width: 100%; height: 100%; object-fit: cover; }
+.c3 .fa span { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 10px 8px; color: #fff; font-weight: 600; background: linear-gradient(transparent, rgba(10,20,35,.8)); }
+.c3 .ba { transform: rotateY(180deg); background: linear-gradient(150deg, #1B365D, #2C5282); color: #fff; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.c3 .ba b { font-size: 17px; }
+.c3 .ba .tag { color: #a9c6ec; }
+
+/* 4 marquee */
+.c4 { display: grid; gap: 14px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.c4 .row { display: flex; gap: 14px; width: max-content; animation: mq 60s linear infinite; }
+.c4 .row.r { animation-direction: reverse; animation-duration: 75s; }
+.c4:hover .row { animation-play-state: paused; }
+.c4 figure { margin: 0; width: 220px; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); transition: transform .3s; }
+.c4 figure:hover { transform: scale(1.06); }
+.c4 img { width: 100%; height: 150px; object-fit: contain; background: #f1f4f8; padding: 6px; }
+.c4 figcaption { padding: 6px 10px; font-size: 13px; }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* 5 spinning gradient border */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.c5 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.c5 .gb { position: relative; border-radius: 16px; padding: 3px; background: #dfe5ec; transition: transform .3s; }
+.c5 .gb:hover { background: conic-gradient(from var(--ang), #1B365D, #5aa2ff, #a6e3ff, #2C5282, #1B365D); animation: spin 2.4s linear infinite; transform: translateY(-4px); }
+.c5 .gb > div { background: #fff; border-radius: 13px; overflow: hidden; }
+.c5 img { width: 100%; height: 160px; object-fit: cover; }
+.c5 .cap { padding: 9px 12px; display: flex; justify-content: space-between; }
+@keyframes spin { to { --ang: 360deg; } }
+
+/* 6 fanned deck */
+.c6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; height: 330px; align-items: center; }
+.c6 .deck { position: relative; height: 260px; cursor: pointer; }
+.c6 .deck figure { position: absolute; left: 50%; top: 10px; width: 190px; margin: 0 0 0 -95px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.15); transition: transform .5s cubic-bezier(.2,.8,.2,1); transform-origin: 50% 120%; }
+.c6 .deck figure img { width: 100%; height: 150px; object-fit: cover; }
+.c6 .deck figure figcaption { padding: 7px 10px; font-size: 13px; }
+.c6 .deck:hover figure:nth-child(1) { transform: rotate(-24deg) translateX(-30px); }
+.c6 .deck:hover figure:nth-child(2) { transform: rotate(-12deg) translateX(-12px); }
+.c6 .deck:hover figure:nth-child(3) { transform: rotate(0deg) translateY(-14px); }
+.c6 .deck:hover figure:nth-child(4) { transform: rotate(12deg) translateX(12px); }
+.c6 .deck:hover figure:nth-child(5) { transform: rotate(24deg) translateX(30px); }
+.c6 .lbl { position: absolute; bottom: -6px; left: 0; right: 0; text-align: center; font: 600 15px Outfit; color: var(--navy); }
+
+/* 7 3D ring */
+.c7 { height: 360px; perspective: 1200px; display: grid; place-items: center; }
+.c7 .ring { position: relative; width: 180px; height: 140px; transform-style: preserve-3d; animation: ring 40s linear infinite; }
+.c7:hover .ring { animation-play-state: paused; }
+.c7 .ring figure { position: absolute; inset: 0; margin: 0; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.18); backface-visibility: hidden; }
+.c7 .ring img { width: 100%; height: 110px; object-fit: cover; }
+.c7 .ring figcaption { font-size: 12px; padding: 4px 8px; }
+@keyframes ring { to { transform: rotateY(-360deg); } }
+
+/* 8 focus grid */
+.c8 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.c8 figure { margin: 0; position: relative; border-radius: 12px; overflow: hidden; transition: filter .35s, opacity .35s, transform .35s; }
+.c8:hover figure { filter: blur(2px) grayscale(.6); opacity: .55; }
+.c8 figure:hover { filter: none; opacity: 1; transform: scale(1.12); z-index: 2; box-shadow: 0 14px 30px rgba(0,0,0,.3); }
+.c8 img { width: 100%; height: 120px; object-fit: cover; }
+.c8 figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(27,54,93,.9); color: #fff; font-size: 12.5px; padding: 6px 8px; transform: translateY(100%); transition: transform .3s; }
+.c8 figure:hover figcaption { transform: none; }
+
+/* 9 glass over blobs */
+.c9 { position: relative; border-radius: 18px; padding: 26px; overflow: hidden; background: #0e1f36; }
+.c9 .blob { position: absolute; width: 360px; height: 360px; border-radius: 50%; filter: blur(70px); opacity: .7; animation: drift 14s ease-in-out infinite alternate; }
+.c9 .b1 { background: #2C5282; left: -60px; top: -80px; }
+.c9 .b2 { background: #4f8fd8; right: -80px; top: 40px; animation-delay: -5s; }
+.c9 .b3 { background: #7fb3e8; left: 35%; bottom: -160px; animation-delay: -9s; }
+@keyframes drift { to { transform: translate(80px, 50px) scale(1.15); } }
+.c9 .gg { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.c9 figure { margin: 0; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(14px); border-radius: 14px; overflow: hidden; color: #fff; transition: transform .3s, background .3s; }
+.c9 figure:hover { transform: translateY(-6px); background: rgba(255,255,255,.2); }
+.c9 img { width: 100%; height: 120px; object-fit: cover; }
+.c9 figcaption { padding: 8px 10px; font-size: 13px; }
+
+/* 10 reveal on scroll */
+.c10 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.c10 figure { margin: 0; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); opacity: 0; transform: translateY(26px) scale(.96); transition: opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.c10.go figure { opacity: 1; transform: none; }
+.c10 img { width: 100%; height: 110px; object-fit: cover; }
+.c10 figcaption { padding: 6px 9px; font-size: 12.5px; }
+
+/* 11 coverflow */
+.c11 { height: 340px; perspective: 1000px; position: relative; display: flex; align-items: center; justify-content: center; }
+.c11 figure { position: absolute; width: 300px; margin: 0; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.25); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s, filter .6s; cursor: pointer; }
+.c11 img { width: 100%; height: 200px; object-fit: cover; }
+.c11 figcaption { padding: 9px 12px; font-weight: 600; }
+.c11 .nav { position: absolute; bottom: 4px; display: flex; gap: 8px; }
+
+/* 12 spotlight */
+.c12 { position: relative; border-radius: 16px; background: #070d16; padding: 18px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; --mx: 50%; --my: 50%; }
+.c12 figure { margin: 0; position: relative; border-radius: 12px; overflow: hidden; background: #0f1a28; }
+.c12 figure::before { content: ""; position: absolute; inset: 0; border-radius: 12px; padding: 1px; background: radial-gradient(220px circle at var(--x) var(--y), rgba(120,180,255,.9), transparent 60%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: 2; pointer-events: none; }
+.c12 img { width: 100%; height: 110px; object-fit: cover; filter: brightness(.25) grayscale(1); transition: filter .4s; }
+.c12 figure.lit img { filter: none; }
+.c12 figcaption { position: absolute; left: 8px; bottom: 6px; color: #cfe0f7; font-size: 12px; }
+.c12 .shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(260px circle at var(--mx) var(--my), transparent, rgba(7,13,22,.55) 70%); border-radius: 16px; }
+
+/* 13 FLIP filter */
+.c13 .chips { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.c13 .chips button { font: 500 14px Outfit; padding: 6px 14px; border-radius: 30px; border: 1px solid #cbd5e0; background: #fff; cursor: pointer; color: #34465c; }
+.c13 .chips button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.c13 .g { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.c13 figure { margin: 0; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.c13 figure[hidden] { display: none; }
+.c13 img { width: 100%; height: 110px; object-fit: cover; }
+.c13 figcaption { padding: 6px 9px; font-size: 12.5px; display: flex; justify-content: space-between; gap: 6px; }
+
+/* 14 honeycomb */
+.c14 { display: flex; flex-wrap: wrap; width: 980px; margin: 0 auto; padding-bottom: 30px; }
+.c14 .hx { width: 140px; height: 160px; margin: 0 2px -36px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); position: relative; transition: transform .3s; cursor: pointer; }
+.c14 .hx:nth-child(12n+7) { margin-left: 73px; }
+.c14 .hx img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.c14 .hx:hover { transform: scale(1.12); z-index: 3; }
+.c14 .hx:hover img { transform: scale(1.1); }
+.c14 .hx span { position: absolute; inset: auto 0 34px; text-align: center; color: #fff; font-size: 12px; font-weight: 600; text-shadow: 0 1px 5px #000; opacity: 0; transition: .3s; }
+.c14 .hx:hover span { opacity: 1; }
+
+/* 15 polaroid shuffle */
+.c15 { position: relative; height: 420px; }
+.c15 figure { position: absolute; width: 170px; margin: 0; background: #fff; padding: 8px 8px 30px; box-shadow: 0 6px 16px rgba(0,0,0,.18); transition: transform .8s cubic-bezier(.2,.9,.3,1.2), box-shadow .3s; cursor: grab; }
+.c15 figure:hover { box-shadow: 0 16px 34px rgba(0,0,0,.3); z-index: 20 !important; }
+.c15 img { width: 154px; height: 120px; object-fit: cover; }
+.c15 figcaption { position: absolute; left: 10px; bottom: 7px; font: italic 13px Georgia, serif; color: #34465c; }
+.c15 .ctl { position: absolute; right: 0; top: 0; z-index: 30; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c4 .row, .c7 .ring, .c9 .blob, .c5 .gb:hover { animation: none !important; }
+  * { transition-duration: 0s !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <small>robo_generic skill-ui-design · design_concepts/gallery.html · inspired by uiverse.io patterns</small>
+  <h1>Robot gallery: one gallery, animated (15 concepts)</h1>
+  <p>Clips and photos merged into a single gallery (25 clips + 39 photos). Every concept is live: hover, click and move the mouse. Clips play on hover so the page stays light. Motion turns off for visitors who prefer reduced motion. Pick by number, e.g. "gallery 7".</p>
+</header>
+<main id="list"></main>
+<div class="pickbar">Pick: <b id="picks">none yet</b></div>
+
+<script src="home_data.js"></script>
+<script>
+const ALL = [...VIDS.map(v => ({ ...v, kind: "clip" })), ...IMGS.map(v => ({ ...v, kind: "photo" }))];
+const mix = (n, off = 0) => { const out = []; for (let i = 0; out.length < n && i < ALL.length * 2; i++) { const a = i % 2 ? IMGS : VIDS; const k = Math.floor(i / 2) + off; const v = a[k % a.length]; out.push({ ...v, kind: a === VIDS ? "clip" : "photo" }); } return out; };
+const im = (v, extra = "") => `<img src="${v.src}" ${v.anim ? `data-anim="${v.anim}"` : ""} alt="${v.cap}" loading="lazy" ${extra}>`;
+const C = [];
+
+C.push(["Expanding strips", "Eight tall strips side by side; hovering one widens it and slides in the caption. Very uiverse, compact on the page.",
+  `<div class="c1">${mix(8).map(v => `<div>${im(v)}<div class="t"><span class="tag" style="color:#a9c6ec">${v.fam} · ${v.kind}</span><b>${v.cap}</b></div></div>`).join("")}</div>`]);
+C.push(["3D tilt with glare", "Cards tilt toward the mouse with a light glare, like holding a photo. Subtle and premium.",
+  `<div class="c2">${mix(8, 3).map(v => `<div class="tc">${im(v)}<div class="cap"><span class="tag" style="color:#2C5282">${v.fam}</span><br>${v.cap}</div><div class="gl"></div></div>`).join("")}</div>`]);
+C.push(["Flip cards", "Front shows the robot; hover (or tap on phones) flips it to a navy back with family, media type and a note.",
+  `<div class="c3">${mix(10, 5).map(v => `<div class="fc"><div class="in"><div class="fa">${im(v)}<span>${v.cap}</span></div><div class="ba"><span class="tag">${v.fam}</span><b>${v.cap}</b><span style="font-size:13.5px;color:#d6e3f3">${v.kind === "clip" ? "Video clip from a real deployment or test." : "Photo of the platform I worked on."}</span><span style="margin-top:auto;font:600 12px IBM Plex Mono;color:#a9c6ec">${v.kind === "clip" ? "▶ hover front to play" : "◉ photo"}</span></div></div></div>`).join("")}</div>`]);
+C.push(["Two-way marquee", "Two endless rows sliding in opposite directions; hover pauses and enlarges a card. Shows all 64 items without taking space.",
+  `<div class="c4"><div class="row">${[...ALL.slice(0, 32), ...ALL.slice(0, 32)].map(v => `<figure>${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}</div><div class="row r">${[...ALL.slice(32), ...ALL.slice(32)].map(v => `<figure>${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}</div></div>`]);
+C.push(["Spinning gradient border", "Plain cards at rest; on hover a navy-to-sky gradient border spins around the card and the clip plays.",
+  `<div class="c5">${mix(8, 1).map(v => `<div class="gb"><div>${im(v)}<div class="cap"><span>${v.cap}</span><span class="tag" style="color:#2C5282">${v.kind}</span></div></div></div>`).join("")}</div>`]);
+C.push(["Fanned decks per family", "One stacked deck per robot family; hover fans the cards out like a hand of cards. Click opens that family.",
+  `<div class="c6">${["Humanoid", "Quadruped", "Arm"].map(f => `<div class="deck">${ALL.filter(x => x.fam === f).slice(0, 5).map(v => `<figure>${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}<div class="lbl">${f}s · ${ALL.filter(x => x.fam === f).length}</div></div>`).join("")}</div>`]);
+C.push(["3D carousel ring", "Twelve robots on a slowly rotating 3D ring; hover pauses it. A showpiece for the top of the section.",
+  `<div class="c7"><div class="ring">${mix(12, 2).map((v, i) => `<figure style="transform:rotateY(${i * 30}deg) translateZ(360px)">${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}</div></div>`]);
+C.push(["Focus mode grid", "Hovering one card blurs and dims the rest while the card zooms and its caption slides up.",
+  `<div class="c8">${mix(18, 4).map(v => `<figure>${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}</div>`]);
+C.push(["Glass over moving light", "Frosted glass cards over slow drifting navy light blobs. Matches the site's glass look.",
+  `<div class="c9"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="gg">${mix(10, 6).map(v => `<figure>${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}</div></div>`]);
+C.push(["Staggered reveal", "Cards rise in one after another as the section scrolls into view. Press replay to see it again.",
+  `<div style="display:flex;justify-content:flex-end;margin:-6px 0 10px"><button class="ctl" data-replay>↻ Replay</button></div><div class="c10">${mix(18, 8).map((v, i) => `<figure style="transition-delay:${i * 45}ms">${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}</div>`]);
+C.push(["Coverflow", "One large robot in the centre, neighbours angled away in 3D. Arrows, click or auto-advance to browse.",
+  `<div class="c11" data-cf>${mix(9, 3).map(v => `<figure>${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}<div class="nav"><button class="ctl" data-prev>‹ Prev</button><button class="ctl" data-next>Next ›</button></div></div>`]);
+C.push(["Spotlight", "A dark wall of robots; a soft spotlight follows the mouse, lighting up nearby cards and their edges.",
+  `<div class="c12">${mix(18, 9).map(v => `<figure>${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}<div class="shade"></div></div>`]);
+C.push(["Animated filters", "Filter chips by family; cards glide to their new places instead of jumping (FLIP animation).",
+  `<div class="c13"><div class="chips">${["All", "Humanoid", "Quadruped", "Wheeled & tracked", "Arm"].map((f, i) => `<button class="${i ? "" : "on"}" data-f="${f}">${f} ${f === "All" ? ALL.length : ALL.filter(x => x.fam === f).length}</button>`).join("")}</div><div class="g">${ALL.slice(0, 36).map(v => `<figure data-fam="${v.fam}">${im(v)}<figcaption><span>${v.cap}</span><span class="tag" style="color:#7b8794">${v.kind === "clip" ? "▶" : ""}</span></figcaption></figure>`).join("")}</div></div>`]);
+C.push(["Honeycomb", "Hexagon tiles in a honeycomb; hover pops a tile forward with its name. Distinctive and very 'robotics lab'.",
+  `<div class="c14">${mix(26, 0).map(v => `<div class="hx">${im(v)}<span>${v.cap}</span></div>`).join("")}</div>`]);
+C.push(["Polaroid shuffle", "Polaroids scattered on a table; press Shuffle and they fly to new spots. Playful and personal.",
+  `<div class="c15" data-pol><button class="ctl" data-shuffle>⤨ Shuffle</button>${mix(14, 7).map(v => `<figure>${im(v)}<figcaption>${v.cap}</figcaption></figure>`).join("")}</div>`]);
+
+const list = document.getElementById("list");
+C.forEach((c, i) => list.insertAdjacentHTML("beforeend", `<article class="card" data-id="gallery ${i + 1}"><div class="hd"><span class="no">${i + 1}</span><span class="nm">${c[0]}</span></div><p class="why">${c[1]}</p><div class="stage"><h2>Robotic hands-on experience</h2>${c[2]}</div><button class="pk">Pick gallery ${i + 1}</button></article>`));
+
+/* hover-to-play clips */
+document.addEventListener("mouseover", e => { const m = e.target.closest("[data-anim]") || e.target.closest("figure, .tc, .fc, .gb, .hx, .c1 > div")?.querySelector("img[data-anim]"); if (m && !m.dataset.still) { m.dataset.still = m.src; m.src = m.dataset.anim; } });
+document.addEventListener("mouseout", e => { const box = e.target.closest("figure, .tc, .fc, .gb, .hx, .c1 > div"); if (!box || box.contains(e.relatedTarget)) return; box.querySelectorAll("img[data-still]").forEach(m => { m.src = m.dataset.still; delete m.dataset.still; }); });
+
+/* 2 tilt */
+document.querySelectorAll(".c2 .tc").forEach(c => {
+  c.addEventListener("mousemove", e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.transform = `rotateY(${(x - .5) * 16}deg) rotateX(${(.5 - y) * 16}deg) scale(1.03)`; c.style.setProperty("--gx", x * 100 + "%"); c.style.setProperty("--gy", y * 100 + "%"); });
+  c.addEventListener("mouseleave", () => { c.style.transform = ""; });
+});
+/* 3 tap to flip on touch */
+document.querySelectorAll(".c3 .fc").forEach(f => f.addEventListener("click", () => f.classList.toggle("f")));
+/* 10 reveal */
+const rv = document.querySelector(".c10");
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting && rv.classList.add("go")), { threshold: .25 }).observe(rv);
+document.querySelector("[data-replay]").addEventListener("click", () => { rv.classList.remove("go"); void rv.offsetWidth; requestAnimationFrame(() => rv.classList.add("go")); });
+/* 11 coverflow */
+const cf = document.querySelector("[data-cf]"), cfs = [...cf.querySelectorAll("figure")]; let ci = 4;
+function cfDraw() { cfs.forEach((f, i) => { const d = i - ci, a = Math.abs(d); f.style.transform = `translateX(${d * 170}px) translateZ(${-a * 140}px) rotateY(${d === 0 ? 0 : d < 0 ? 45 : -45}deg)`; f.style.zIndex = 20 - a; f.style.opacity = a > 3 ? 0 : 1; f.style.filter = a ? "brightness(.75)" : "none"; }); }
+cf.querySelector("[data-prev]").onclick = () => { ci = (ci - 1 + cfs.length) % cfs.length; cfDraw(); };
+cf.querySelector("[data-next]").onclick = () => { ci = (ci + 1) % cfs.length; cfDraw(); };
+cfs.forEach((f, i) => f.addEventListener("click", () => { ci = i; cfDraw(); }));
+cfDraw(); let cfT = setInterval(() => { ci = (ci + 1) % cfs.length; cfDraw(); }, 3200); cf.addEventListener("mouseenter", () => clearInterval(cfT));
+/* 12 spotlight */
+const sp = document.querySelector(".c12");
+sp.addEventListener("mousemove", e => { const r = sp.getBoundingClientRect(); sp.style.setProperty("--mx", e.clientX - r.left + "px"); sp.style.setProperty("--my", e.clientY - r.top + "px");
+  sp.querySelectorAll("figure").forEach(f => { const fr = f.getBoundingClientRect(); f.style.setProperty("--x", e.clientX - fr.left + "px"); f.style.setProperty("--y", e.clientY - fr.top + "px"); const dx = e.clientX - (fr.left + fr.width / 2), dy = e.clientY - (fr.top + fr.height / 2); f.classList.toggle("lit", Math.hypot(dx, dy) < 190); }); });
+/* 13 FLIP filter */
+const g13 = document.querySelector(".c13 .g");
+document.querySelectorAll(".c13 .chips button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".c13 .chips button").forEach(x => x.classList.toggle("on", x === b));
+  const figs = [...g13.children], first = new Map(figs.map(f => [f, f.getBoundingClientRect()]));
+  figs.forEach(f => f.hidden = !(b.dataset.f === "All" || f.dataset.fam === b.dataset.f));
+  figs.forEach(f => { if (f.hidden) return; const a = first.get(f), z = f.getBoundingClientRect(); if (!a.width) { f.animate([{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], { duration: 350 }); return; } f.animate([{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px)` }, { transform: "none" }], { duration: 450, easing: "cubic-bezier(.2,.8,.2,1)" }); });
+}));
+/* 15 polaroids */
+const pol = document.querySelector("[data-pol]"), pf = [...pol.querySelectorAll("figure")];
+function scatter() { const W = pol.clientWidth - 190, H = pol.clientHeight - 170; pf.forEach((f, i) => { f.style.left = "0"; f.style.top = "0"; f.style.zIndex = i; f.style.transform = `translate(${Math.random() * W}px,${Math.random() * H}px) rotate(${(Math.random() - .5) * 24}deg)`; }); }
+scatter(); pol.querySelector("[data-shuffle]").addEventListener("click", scatter);
+
+/* picks */
+document.querySelectorAll(".card").forEach(c => c.querySelector(".pk").addEventListener("click", () => {
+  const was = c.classList.contains("on"); document.querySelectorAll(".card").forEach(x => x.classList.remove("on")); if (!was) c.classList.add("on");
+  document.getElementById("picks").textContent = was ? "none yet" : c.dataset.id;
+}));
+</script>
+</body>
+</html>
