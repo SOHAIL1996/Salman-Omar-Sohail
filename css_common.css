@@ -3348,3 +3348,15 @@ tr:has(td[rowspan])+tr:not(:has(td[rowspan])) td {
 .sk-key { display: inline-block; padding: 1px 8px; border-radius: 10px; border: 1px solid; font-size: 0.7rem; }
 .sk-key-sw { background: #eef3fa; border-color: #cbd8ea; color: #2c4a72; }
 .sk-key-hw { background: #f7f1e9; border-color: #e4d4bf; color: #7a5532; }
+
+/* Academia spine: publications use a document icon and a lighter accent dot */
+.tl-entry--pub::before {
+    background: #7f9cc4;
+}
+
+.pub-venue {
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted-color);
+    font-style: italic;
+}

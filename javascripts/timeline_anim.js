@@ -54,7 +54,10 @@ Skipped entirely for prefers-reduced-motion (the static spine is shown instead).
 
   function teardown() { if (state) { state.dispose(); state = null; } }
 
-  if (window.SPA && window.SPA.register) window.SPA.register("experience.html", { init, teardown });
+  if (window.SPA && window.SPA.register) {
+    window.SPA.register("experience.html", { init, teardown });
+    window.SPA.register("academia.html", { init, teardown });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

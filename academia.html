@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=6.5">
+    <link rel="stylesheet" href="css_common.css?v=6.6">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -31,13 +31,14 @@
         integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=6.5"></script>
-    <script src="javascripts/common_script.js?v=6.5" defer></script>
-    <script src="javascripts/spa_router.js?v=6.5" defer></script>
-    <script src="javascripts/circuitry_background.js?v=6.5" defer></script>
+    <script src="javascripts/theme_toggle.js?v=6.6"></script>
+    <script src="javascripts/common_script.js?v=6.6" defer></script>
+    <script src="javascripts/spa_router.js?v=6.6" defer></script>
+    <script src="javascripts/timeline_anim.js?v=6.6" defer></script>
+    <script src="javascripts/circuitry_background.js?v=6.6" defer></script>
 
     <!-- PDF -->
-    <script src="javascripts/pdf/pdf.min.js?v=6.5" defer></script>
+    <script src="javascripts/pdf/pdf.min.js?v=6.6" defer></script>
     <script defer>
         window.addEventListener('DOMContentLoaded', function () {
             if (window.pdfjsLib) {
@@ -45,7 +46,7 @@
             }
         });
     </script>
-    <script src="javascripts/pdf/pdf_viewer.js?v=6.5" defer></script>
+    <script src="javascripts/pdf/pdf_viewer.js?v=6.6" defer></script>
 </head>
 
 <body>
@@ -116,12 +117,49 @@
             <!-- Scrolling Section -->
             <div id="scrollingImages"></div>
 
-            <!-- Education and Publications side by side -->
-            <div class="acad-split">
-                <div class="text-spec acad-col">
-                <h1 class="section-heading">EDUCATION</h1>
+            <!-- Education and Publications on one spine (newest first) -->
+            <div class="text-spec">
+                <h1 class="section-heading">EDUCATION AND PUBLICATIONS</h1>
                 <hr class="horizontal-line">
-                <div class="experience-container">
+                <div class="tl-spine">
+                <div class="tl-year" aria-hidden="true"><b>2023</b><i></i></div>
+                <div class="tl-group">
+                    <article class="tl-entry tl-entry--pub">
+                        <div class="experience-container">
+                            <i class="fa-solid fa-file-lines experience-fallback-icon" aria-hidden="true"></i>
+                            <h4>
+                                <a href="https://ieeexplore.ieee.org/document/10260447">Automated Testing of Standard Conformance for Robots</a>
+                                <span class="role-tag">Publication</span>
+                            </h4>
+                            <div class="experience-meta">
+                                <span class="exp-range">2023</span><br>
+                                New Zealand, Auckland <img src="https://flagcdn.com/w20/nz.png" width="20" loading="lazy" alt="NZ flag">
+                            </div>
+                        </div>
+                        <p class="pub-venue">IEEE, Conference on Automation Science and Engineering (CASE), 2023</p>
+                    </article>
+                </div>
+                <div class="tl-year" aria-hidden="true"><b>2021</b><i></i></div>
+                <div class="tl-group">
+                    <article class="tl-entry tl-entry--pub">
+                        <div class="experience-container">
+                            <i class="fa-solid fa-file-lines experience-fallback-icon" aria-hidden="true"></i>
+                            <h4>
+                                <a href="https://ieeexplore.ieee.org/document/9568837">Property-Based Testing in Simulation for Verifying Robot Action Execution in Tabletop Manipulation</a>
+                                <span class="role-tag">Publication</span>
+                            </h4>
+                            <div class="experience-meta">
+                                <span class="exp-range">2021</span><br>
+                                Germany, Bonn <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag">
+                            </div>
+                        </div>
+                        <p class="pub-venue">IEEE, European Conference on Mobile Robots (ECMR), 2021</p>
+                    </article>
+                </div>
+                <div class="tl-year" aria-hidden="true"><b>2019</b><i></i></div>
+                <div class="tl-group">
+                    <article class="tl-entry">
+                        <div class="experience-container">
                     <img src="media/logos/hbrs_logo.drawio.webp" alt="HBRS Logo" loading="lazy">
                     <h4>
                         <a href="https://www.h-brs.de/de">MSc. in Autonomous Systems</a>
@@ -144,11 +182,12 @@
                         <li>Natural Language Processing </li>
                     </ul>
                 </div>
-                <br>
-
-                <hr class="horizontal-line-dashed">
-
-                <div class="experience-container">
+                    </article>
+                </div>
+                <div class="tl-year" aria-hidden="true"><b>2014</b><i></i></div>
+                <div class="tl-group">
+                    <article class="tl-entry tl-entry--early">
+                        <div class="experience-container">
                     <img src="media/logos/uol_logo.drawio.webp" alt="UOL Logo" loading="lazy">
                     <h4>
                         <a href="https://uol.edu.pk/">BSc. in Mechanical Engineering</a>
@@ -170,26 +209,7 @@
                         <li>Mechanical design and fabrication</li>
                     </ul>
                 </div>
-                </div>
-
-                <div class="text-spec acad-col">
-                <h1 class="section-heading">PUBLICATIONS</h1>
-                <hr class="horizontal-line">
-                <h4 class="publication-title">Automated Testing of Standard Conformance for Robots
-                    <img src="https://flagcdn.com/w20/nz.png" width="20" loading="lazy" alt="NZ flag">
-                </h4>
-                <div class="publication-meta">
-                    <a href="https://ieeexplore.ieee.org/document/10260447">IEEE, Conference on Automation Science and
-                        Engineering (CASE), 2023 — New Zealand, Auckland</a>
-                </div>
-
-                <h4 class="publication-title">Property-Based Testing in Simulation for Verifying Robot Action Execution in Tabletop
-                    Manipulation
-                    <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag">
-                </h4>
-                <div class="publication-meta">
-                    <a href="https://ieeexplore.ieee.org/document/9568837">IEEE, European Conference on Mobile Robots
-                        (ECMR), 2021 — Germany, Bonn</a>
+                    </article>
                 </div>
                 </div>
             </div>

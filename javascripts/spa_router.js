@@ -15,7 +15,7 @@ page still works as a standalone document (progressive enhancement).
     (this.pages[route] = this.pages[route] || []).push(mod);
   };
 
-  const VER = "6.5";
+  const VER = "6.6";
   const L_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
   const L_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
   const THREE_JS = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
@@ -25,7 +25,7 @@ page still works as a standalone document (progressive enhancement).
     "index.html": { css: [], js: ["javascripts/skills_script.js", THREE_JS, "javascripts/handson_gallery.js"] },
     "experience.html": { css: [L_CSS], js: [L_JS, "javascripts/gps_points.js", "javascripts/experience_duration.js", "javascripts/timeline_anim.js"] },
     "robot_deployment.html": { css: [L_CSS], js: [L_JS, "javascripts/gps_points.js", "javascripts/rubric_script.js"] },
-    "academia.html": { css: [], js: ["javascripts/pdf/pdf.min.js", "javascripts/pdf/pdf_viewer.js"] },
+    "academia.html": { css: [], js: ["javascripts/pdf/pdf.min.js", "javascripts/pdf/pdf_viewer.js", "javascripts/timeline_anim.js"] },
     "projects.html": { css: [], js: [{ src: "javascripts/model_scripts.js", module: true }, "javascripts/3d_assets_script.js"] },
   };
 
