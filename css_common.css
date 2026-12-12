@@ -3124,3 +3124,194 @@ tr:has(td[rowspan])+tr:not(:has(td[rowspan])) td {
     letter-spacing: 0.06em;
     min-height: 2.5em;
 }
+
+/* =========================================================
+   SKILLS: compact layout (concept 13) — top skills + "more"
+   ========================================================= */
+.skills-grid.skills-compact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 24px;
+}
+
+.sk-group {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    min-width: 0;
+}
+
+.sk-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.sk-head small {
+    font-size: 0.62rem;
+    font-weight: 500;
+    color: var(--muted-color);
+}
+
+.sk-chip {
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+    padding: 3px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--card-color);
+    color: var(--secondary-color);
+    font-size: 0.82rem;
+    cursor: default;
+}
+
+.sk-chip.sk-l5 {
+    border-color: var(--secondary-color);
+}
+
+.sk-group .sk-more {
+    display: none;
+}
+
+.sk-group.open .sk-more {
+    display: inline-block;
+}
+
+.sk-toggle {
+    border: 0;
+    background: none;
+    padding: 3px 4px;
+    font: inherit;
+    font-size: 0.78rem;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.sk-toggle:hover,
+.sk-toggle:focus-visible {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .skills-grid.skills-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .skills-grid.skills-compact { grid-template-columns: 1fr; }
+}
+
+/* Skill rating dots inside the compact chips */
+.sk-dots {
+    font-style: normal;
+    margin-left: 6px;
+    font-size: 0.55rem;
+    letter-spacing: 1px;
+    color: var(--secondary-color);
+    vertical-align: 1px;
+}
+
+.sk-dots b {
+    font-weight: inherit;
+    color: var(--border-color);
+}
+
+.sk-legend {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    font-size: 0.75rem;
+    color: var(--muted-color);
+}
+
+.sk-legend .sk-dots {
+    margin: 0 2px 0 0;
+}
+
+.sk-dots { font-size: 0.66rem; letter-spacing: 0.5px; }
+.sk-dots b { color: #b3c0cf; }
+
+/* =========================================================
+   EXPERIENCE spine animation (javascripts/timeline_anim.js)
+   ========================================================= */
+.tl-anim .tl-group {
+    position: relative;
+}
+
+.tl-anim .tl-group::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 2px;
+    height: calc(var(--tl-fill, 0) * 100%);
+    background: var(--primary-color);
+    pointer-events: none;
+}
+
+.tl-anim .tl-year b {
+    display: inline-block;
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tl-anim .tl-year i {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s;
+}
+
+.tl-anim .tl-year.tl-in b {
+    opacity: 1;
+    transform: none;
+}
+
+.tl-anim .tl-year.tl-in i {
+    transform: none;
+}
+
+.tl-anim .tl-entry {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tl-anim .tl-entry.tl-in {
+    opacity: 1;
+    transform: none;
+}
+
+.tl-anim .tl-entry::before {
+    transform: scale(0.3);
+    transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s, box-shadow 0.6s ease;
+}
+
+.tl-anim .tl-entry.tl-in::before {
+    transform: scale(1);
+    box-shadow: 0 0 0 4px var(--card-color), 0 0 0 9px color-mix(in srgb, var(--primary-color) 18%, transparent);
+}
+
+/* Academia: Education and Publications side by side */
+.acad-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0 36px;
+    align-items: start;
+}
+
+.acad-split .acad-col {
+    min-width: 0;
+}
+
+.acad-split .publication-title {
+    margin-top: 1.4rem;
+}
+
+@media (max-width: 900px) {
+    .acad-split { grid-template-columns: 1fr; }
+}

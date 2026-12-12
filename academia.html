@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=6.3.2">
+    <link rel="stylesheet" href="css_common.css?v=6.5">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -31,13 +31,13 @@
         integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=6.3"></script>
-    <script src="javascripts/common_script.js?v=6.3" defer></script>
-    <script src="javascripts/spa_router.js?v=6.3" defer></script>
-    <script src="javascripts/circuitry_background.js?v=6.3" defer></script>
+    <script src="javascripts/theme_toggle.js?v=6.5"></script>
+    <script src="javascripts/common_script.js?v=6.5" defer></script>
+    <script src="javascripts/spa_router.js?v=6.5" defer></script>
+    <script src="javascripts/circuitry_background.js?v=6.5" defer></script>
 
     <!-- PDF -->
-    <script src="javascripts/pdf/pdf.min.js?v=6.3" defer></script>
+    <script src="javascripts/pdf/pdf.min.js?v=6.5" defer></script>
     <script defer>
         window.addEventListener('DOMContentLoaded', function () {
             if (window.pdfjsLib) {
@@ -45,7 +45,7 @@
             }
         });
     </script>
-    <script src="javascripts/pdf/pdf_viewer.js?v=6.3" defer></script>
+    <script src="javascripts/pdf/pdf_viewer.js?v=6.5" defer></script>
 </head>
 
 <body>
@@ -116,58 +116,9 @@
             <!-- Scrolling Section -->
             <div id="scrollingImages"></div>
 
-            <!-- Publications Section -->
-            <div class="text-spec">
-                <h1 class="section-heading">PUBLICATIONS</h1>
-                <hr class="horizontal-line">
-                <h4 class="publication-title">Automated Testing of Standard Conformance for Robots
-                    <img src="https://flagcdn.com/w20/nz.png" width="20" loading="lazy" alt="NZ flag">
-                </h4>
-                <div class="publication-meta">
-                    <a href="https://ieeexplore.ieee.org/document/10260447">IEEE, Conference on Automation Science and
-                        Engineering (CASE), 2023 — New Zealand, Auckland</a>
-                </div>
-
-                <h4 class="publication-title">Property-Based Testing in Simulation for Verifying Robot Action Execution in Tabletop
-                    Manipulation
-                    <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag">
-                </h4>
-                <div class="publication-meta">
-                    <a href="https://ieeexplore.ieee.org/document/9568837">IEEE, European Conference on Mobile Robots
-                        (ECMR), 2021 — Germany, Bonn</a>
-                </div>
-
-                <!-- PDF Viewer -->
-                <section class="pdfv" id="pdfv">
-                    <div class="pdfv-controls">
-                        <label class="pdfv-label" for="pdfv-select">Publications</label>
-                        <select id="pdfv-select" class="pdfv-select" aria-label="Choose a PDF"></select>
-
-                        <label class="pdfv-label" for="pdfv-zoom">Zoom</label>
-                        <select id="pdfv-zoom" class="pdfv-select" aria-label="Zoom">
-                            <option value="fit-page" selected>Fit page</option>
-                            <option value="fit-width">Fit width</option>
-                            <option value="1.50">150%</option>
-                            <option value="1.25">125%</option>
-                            <option value="1.00">100%</option>
-                            <option value="0.75">75%</option>
-                        </select>
-
-                        <a id="pdfv-download" class="pdfv-btn" href="#" download title="Download this PDF">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-
-                    <div class="pdfv-viewport">
-                        <div id="pdfv-pages" class="pdfv-pages" aria-live="polite"></div>
-                    </div>
-                </section>
-                <!-- End PDF Viewer -->
-
-            </div>
-
-            <!-- Academic Section -->
-            <div class="text-spec">
+            <!-- Education and Publications side by side -->
+            <div class="acad-split">
+                <div class="text-spec acad-col">
                 <h1 class="section-heading">EDUCATION</h1>
                 <hr class="horizontal-line">
                 <div class="experience-container">
@@ -219,8 +170,59 @@
                         <li>Mechanical design and fabrication</li>
                     </ul>
                 </div>
+                </div>
+
+                <div class="text-spec acad-col">
+                <h1 class="section-heading">PUBLICATIONS</h1>
+                <hr class="horizontal-line">
+                <h4 class="publication-title">Automated Testing of Standard Conformance for Robots
+                    <img src="https://flagcdn.com/w20/nz.png" width="20" loading="lazy" alt="NZ flag">
+                </h4>
+                <div class="publication-meta">
+                    <a href="https://ieeexplore.ieee.org/document/10260447">IEEE, Conference on Automation Science and
+                        Engineering (CASE), 2023 — New Zealand, Auckland</a>
+                </div>
+
+                <h4 class="publication-title">Property-Based Testing in Simulation for Verifying Robot Action Execution in Tabletop
+                    Manipulation
+                    <img src="https://flagcdn.com/w20/de.png" width="20" loading="lazy" alt="DE flag">
+                </h4>
+                <div class="publication-meta">
+                    <a href="https://ieeexplore.ieee.org/document/9568837">IEEE, European Conference on Mobile Robots
+                        (ECMR), 2021 — Germany, Bonn</a>
+                </div>
+                </div>
             </div>
-            <!-- /Academic Section -->
+
+            <!-- Papers (PDF viewer, full width) -->
+            <div class="text-spec">
+                <!-- PDF Viewer -->
+                <section class="pdfv" id="pdfv">
+                    <div class="pdfv-controls">
+                        <label class="pdfv-label" for="pdfv-select">Publications</label>
+                        <select id="pdfv-select" class="pdfv-select" aria-label="Choose a PDF"></select>
+
+                        <label class="pdfv-label" for="pdfv-zoom">Zoom</label>
+                        <select id="pdfv-zoom" class="pdfv-select" aria-label="Zoom">
+                            <option value="fit-page" selected>Fit page</option>
+                            <option value="fit-width">Fit width</option>
+                            <option value="1.50">150%</option>
+                            <option value="1.25">125%</option>
+                            <option value="1.00">100%</option>
+                            <option value="0.75">75%</option>
+                        </select>
+
+                        <a id="pdfv-download" class="pdfv-btn" href="#" download title="Download this PDF">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+
+                    <div class="pdfv-viewport">
+                        <div id="pdfv-pages" class="pdfv-pages" aria-live="polite"></div>
+                    </div>
+                </section>
+                <!-- End PDF Viewer -->
+            </div>
 
             <!-- Academic Projects -->
             <div class="text-spec">

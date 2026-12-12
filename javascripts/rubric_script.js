@@ -59,7 +59,7 @@
     }
 
     if (window.SPA && window.SPA.register) {
-        window.SPA.register('rubric.html', { init, teardown });
+        window.SPA.register('robot_deployment.html', { init, teardown });
     }
     if (document.getElementById('rubricTable')) init();
 })();
