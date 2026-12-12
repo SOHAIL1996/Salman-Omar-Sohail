@@ -15,13 +15,14 @@ page still works as a standalone document (progressive enhancement).
     (this.pages[route] = this.pages[route] || []).push(mod);
   };
 
-  const VER = "6.2";
+  const VER = "6.3";
   const L_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
   const L_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  const THREE_JS = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
 
   // Per-route assets to lazy-load (in order). Local scripts get the cache-bust query.
   const ROUTES = {
-    "index.html": { css: [], js: ["javascripts/skills_script.js"] },
+    "index.html": { css: [], js: ["javascripts/skills_script.js", THREE_JS, "javascripts/handson_gallery.js"] },
     "rubric.html": { css: [], js: ["javascripts/rubric_script.js"] },
     "experience.html": { css: [L_CSS], js: [L_JS, "javascripts/gps_points.js", "javascripts/experience_duration.js"] },
     "robot_deployment.html": { css: [L_CSS], js: [L_JS, "javascripts/gps_points.js"] },

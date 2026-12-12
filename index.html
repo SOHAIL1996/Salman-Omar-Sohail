@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=6.2">
+    <link rel="stylesheet" href="css_common.css?v=6.3.5">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -31,12 +31,14 @@
         integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=6.2"></script>
-    <script src="javascripts/common_script.js?v=6.2" defer></script>
-    <script src="javascripts/spa_router.js?v=6.2" defer></script>
-    <script src="javascripts/skills_script.js?v=6.2" defer></script>
-    <!-- <script src="javascripts/troll_script.js?v=6.2" defer></script> -->
-    <script src="javascripts/circuitry_background.js?v=6.2" defer></script>
+    <script src="javascripts/theme_toggle.js?v=6.3"></script>
+    <script src="javascripts/common_script.js?v=6.3" defer></script>
+    <script src="javascripts/spa_router.js?v=6.3" defer></script>
+    <script src="javascripts/skills_script.js?v=6.3" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="javascripts/handson_gallery.js?v=6.3.4" defer></script>
+    <!-- <script src="javascripts/troll_script.js?v=6.3" defer></script> -->
+    <script src="javascripts/circuitry_background.js?v=6.3" defer></script>
 </head>
 
 <body>
@@ -159,414 +161,205 @@
             </section>
 
 
-            <!-- Robotics Experience -->
-            <div class="text-spec">
+            <!-- Robotics Experience: 3x3 liquid-transition sliders (javascripts/handson_gallery.js) -->
+            <div class="text-spec" id="hands-on">
                 <h1 class="section-heading">ROBOTIC HANDS ON EXPERIENCE</h1>
                 <hr class="horizontal-line">
+                <p class="ho-intro">64 clips and photos from robots I have brought up, in eighteen sets. Click any card to open it.</p>
+                <div class="ho-grid">
+                    <article class="ho-tile" data-set="Unitree humanoids" tabindex="0" role="button" aria-label="Unitree humanoids: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/h1.webp" data-cap="Unitree H1"></li>
+                            <li data-src="media/practical_experience/g1.webp" data-cap="Unitree G1"></li>
+                            <li data-src="media/robots/h2.webp" data-cap="Unitree H2"></li>
+                            <li data-src="media/practical_experience/r1.webp" data-cap="Unitree R1"></li>
+                            <li data-src="media/gifs/posters/g1_demo.webp" data-anim="media/gifs/g1_demo.webp" data-cap="G1 Humanoid Teleop"></li>
+                            <li data-src="media/gifs/posters/h1.webp" data-anim="media/gifs/h1.webp" data-cap="H1 Logistics Test"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Unitree humanoids</span><span class="ho-count"><b>01</b> / 06</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/h1.webp" alt="Unitree H1" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Unitree H1</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="AgiBot and Booster humanoids" tabindex="0" role="button" aria-label="AgiBot and Booster humanoids: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/agibot_a2.webp" data-cap="AgiBot A2"></li>
+                            <li data-src="media/robots/x2.png" data-cap="AgiBot X2"></li>
+                            <li data-src="media/robots/g2.png" data-cap="AgiBot G2"></li>
+                            <li data-src="media/practical_experience/t1.webp" data-cap="Booster T1"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">AgiBot and Booster humanoids</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/agibot_a2.webp" alt="AgiBot A2" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">AgiBot A2</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Hands and bimanual" tabindex="0" role="button" aria-label="Hands and bimanual: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/inspire_hand.webp" data-anim="media/gifs/inspire_hand.webp" data-cap="Inspire Hands Dexterity Test"></li>
+                            <li data-src="media/gifs/posters/rh6droutine1.webp" data-anim="media/gifs/rh6droutine1.webp" data-cap="Dexterous Hand Routine"></li>
+                            <li data-src="media/practical_experience/aloha.webp" data-cap="ALOHA Robot"></li>
+                            <li data-src="media/gifs/posters/aloha.webp" data-anim="media/gifs/aloha.webp" data-cap="Aloha Box Demo"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Hands and bimanual</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/inspire_hand.webp" alt="Inspire Hands Dexterity Test" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Inspire Hands Dexterity Test</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Unitree quadrupeds" tabindex="0" role="button" aria-label="Unitree quadrupeds: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/go2.webp" data-cap="Unitree Go2"></li>
+                            <li data-src="media/practical_experience/go1.webp" data-cap="Unitree Go1"></li>
+                            <li data-src="media/practical_experience/a1.webp" data-cap="Unitree A1"></li>
+                            <li data-src="media/practical_experience/a2.webp" data-cap="Unitree A2"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Unitree quadrupeds</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/go2.webp" alt="Unitree Go2" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Unitree Go2</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Industrial quadrupeds" tabindex="0" role="button" aria-label="Industrial quadrupeds: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/b2w.webp" data-cap="Unitree B2-W"></li>
+                            <li data-src="media/practical_experience/spot.webp" data-cap="Boston Dynamics Spot"></li>
+                            <li data-src="media/practical_experience/b1z1.drawio.webp" data-cap="Unitree B1 + Z1"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Industrial quadrupeds</span><span class="ho-count"><b>01</b> / 03</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/b2w.webp" alt="Unitree B2-W" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Unitree B2-W</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Quadruped motion" tabindex="0" role="button" aria-label="Quadruped motion: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/a1_flip.webp" data-anim="media/gifs/a1_flip.webp" data-cap="A1 Robot Back Flip"></li>
+                            <li data-src="media/gifs/posters/a1_viz.webp" data-anim="media/gifs/a1_viz.webp" data-cap="A1 Dynamic Gait Planning"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Quadruped motion</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/a1_flip.webp" alt="A1 Robot Back Flip" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">A1 Robot Back Flip</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Quadruped testing" tabindex="0" role="button" aria-label="Quadruped testing: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/b1_gazebo.webp" data-anim="media/gifs/b1_gazebo.webp" data-cap="B1 ISO Test"></li>
+                            <li data-src="media/gifs/posters/b2_gazebo.webp" data-anim="media/gifs/b2_gazebo.webp" data-cap="B2 Gazebo"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Quadruped testing</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/b1_gazebo.webp" alt="B1 ISO Test" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">B1 ISO Test</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Bipeds and wheel-legged" tabindex="0" role="button" aria-label="Bipeds and wheel-legged: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/p1.webp" data-cap="Limx P1"></li>
+                            <li data-src="media/practical_experience/ascento.webp" data-cap="Ascento Robot"></li>
+                            <li data-src="media/robots/mbsascento.webp" data-cap="Ascento Guard"></li>
+                            <li data-src="media/practical_experience/diablo.webp" data-cap="Diablo Robot"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Bipeds and wheel-legged</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/p1.webp" alt="Limx P1" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Limx P1</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Ascento in action" tabindex="0" role="button" aria-label="Ascento in action: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/ascento.webp" data-anim="media/gifs/ascento.webp" data-cap="Ascento Stroll"></li>
+                            <li data-src="media/gifs/posters/ascento_forward.webp" data-anim="media/gifs/ascento_forward.webp" data-cap="Ascento Agility Test"></li>
+                            <li data-src="media/gifs/posters/ascento_gazebo.webp" data-anim="media/gifs/ascento_gazebo.webp" data-cap="Ascento Gazebo"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Ascento in action</span><span class="ho-count"><b>01</b> / 03</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/ascento.webp" alt="Ascento Stroll" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Ascento Stroll</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Clearpath UGVs" tabindex="0" role="button" aria-label="Clearpath UGVs: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/huskymu.webp" data-cap="Clearpath Husky"></li>
+                            <li data-src="media/practical_experience/jackal.webp" data-cap="Clearpath Jackal"></li>
+                            <li data-src="media/practical_experience/warthog.drawio.webp" data-cap="Warthog Robot"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Clearpath UGVs</span><span class="ho-count"><b>01</b> / 03</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/huskymu.webp" alt="Clearpath Husky" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Clearpath Husky</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Field platforms" tabindex="0" role="button" aria-label="Field platforms: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/hunter.webp" data-cap="AgileX Hunter 2.0"></li>
+                            <li data-src="media/robots/segway_e1.jpg" data-cap="Segway E1"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Field platforms</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/hunter.webp" alt="AgileX Hunter 2.0" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">AgileX Hunter 2.0</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Tracked robots" tabindex="0" role="button" aria-label="Tracked robots: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/rovo.drawio.webp" data-cap="MBS ROVO2"></li>
+                            <li data-src="media/robots/rovo3.webp" data-cap="MBS ROVO3"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Tracked robots</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/rovo.drawio.webp" alt="MBS ROVO2" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">MBS ROVO2</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Indoor platforms" tabindex="0" role="button" aria-label="Indoor platforms: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/andi.png" data-cap="DALU ANDI"></li>
+                            <li data-src="media/practical_experience/dalu_platform.drawio.webp" data-cap="Dalu Platform"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Indoor platforms</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/robots/andi.png" alt="DALU ANDI" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">DALU ANDI</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Navigation missions" tabindex="0" role="button" aria-label="Navigation missions: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/jackal.webp" data-anim="media/gifs/jackal.webp" data-cap="Jackal Outdoor Navigation"></li>
+                            <li data-src="media/gifs/posters/husky_waypoint_navi.webp" data-anim="media/gifs/husky_waypoint_navi.webp" data-cap="Husky Waypoint Navigation"></li>
+                            <li data-src="media/gifs/posters/husky_missi.webp" data-anim="media/gifs/husky_missi.webp" data-cap="Husky Night GPS Patrol Test"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Navigation missions</span><span class="ho-count"><b>01</b> / 03</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/jackal.webp" alt="Jackal Outdoor Navigation" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Jackal Outdoor Navigation</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Safety and mapping" tabindex="0" role="button" aria-label="Safety and mapping: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/husky_random.webp" data-anim="media/gifs/husky_random.webp" data-cap="Husky Safety Tests"></li>
+                            <li data-src="media/gifs/posters/husky_obstacle_avoidance.webp" data-anim="media/gifs/husky_obstacle_avoidance.webp" data-cap="Husky Obstacle Avoidance"></li>
+                            <li data-src="media/gifs/posters/husky_vineyard.webp" data-anim="media/gifs/husky_vineyard.webp" data-cap="Husky Vineyard Digital Twin"></li>
+                            <li data-src="media/gifs/posters/husky_slam.webp" data-anim="media/gifs/husky_slam.webp" data-cap="Husky 3D SLAM"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Safety and mapping</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/husky_random.webp" alt="Husky Safety Tests" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Husky Safety Tests</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Mobile manipulators" tabindex="0" role="button" aria-label="Mobile manipulators: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/husky_mmp.drawio.webp" data-cap="Husky xARM"></li>
+                            <li data-src="media/practical_experience/mmp.webp" data-cap="Ridgeback UR5e"></li>
+                            <li data-src="media/practical_experience/ridgebackxarm.webp" data-cap="Ridgeback xArm"></li>
+                            <li data-src="media/practical_experience/hsr.drawio.webp" data-cap="Toyota HSR Robot"></li>
+                        <li data-src="media/practical_experience/dingo.webp" data-cap="Clearpath Dingo"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Mobile manipulators</span><span class="ho-count"><b>01</b> / 05</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/husky_mmp.drawio.webp" alt="Husky xARM" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Husky xARM</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Mobile manipulation" tabindex="0" role="button" aria-label="Mobile manipulation: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/rhx.webp" data-anim="media/gifs/rhx.webp" data-cap="Ridgeback xARM MMP"></li>
+                            <li data-src="media/gifs/posters/mmp.webp" data-anim="media/gifs/mmp.webp" data-cap="Ridgeback UR5e MMP"></li>
+                            <li data-src="media/gifs/posters/dingo-d.webp" data-anim="media/gifs/dingo-d.webp" data-cap="Dingo-D MMP"></li>
+                            <li data-src="media/gifs/posters/hsr.webp" data-anim="media/gifs/hsr.webp" data-cap="HSR Robot Task"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Mobile manipulation</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/rhx.webp" alt="Ridgeback xARM MMP" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Ridgeback xARM MMP</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Arms" tabindex="0" role="button" aria-label="Arms: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/ur5e.webp" data-cap="UR5e Manipulator"></li>
+                            <li data-src="media/robots/ur10e.jpg" data-cap="Universal Robots UR10e"></li>
+                            <li data-src="media/practical_experience/franka.webp" data-cap="Franka Emika Panda"></li>
+                            <li data-src="media/practical_experience/xarm.webp" data-cap="UFactory xArm"></li>
+                            <li data-src="media/practical_experience/kinova.webp" data-cap="Kinova Gen3"></li>
+                            <li data-src="media/gifs/posters/xarm6.webp" data-anim="media/gifs/xarm6.webp" data-cap="xArm6 Fruit Picking"></li>
+                            <li data-src="media/gifs/posters/xarm6.2.webp" data-anim="media/gifs/xarm6.2.webp" data-cap="xArm6 ISO Test"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Arms</span><span class="ho-count"><b>01</b> / 07</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/ur5e.webp" alt="UR5e Manipulator" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">UR5e Manipulator</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                </div>
             </div>
 
-            <!-- Video Gallery -->
-            <h2 class="subsection-label">VIDEO GALLERY</h2>
-            <div class="gallery-item gallery-item--cover">
-                <div class="card">
-                    <figure>
-                        <video loop muted playsinline preload="none" data-lazy-video disablepictureinpicture
-                            poster="media/gifs/posters/web_dashboard.webp" aria-label="Web Dashboard for Robots">
-                            <source data-src="media/videos/mbs_movo.mp4" type="video/mp4">
-                        </video>
-                        <figcaption>Web Dashboard</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/g1_demo.webp" data-anim="media/gifs/g1_demo.webp" alt="G1 Humanoid Teleop" loading="lazy">
-                        <figcaption>G1 Humanoid Teleop</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/ascento.webp" data-anim="media/gifs/ascento.webp" alt="Ascento Stroll" loading="lazy">
-                        <figcaption>Ascento Stroll</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/a1_flip.webp" data-anim="media/gifs/a1_flip.webp" alt="A1 Robot Back Flip" loading="lazy">
-                        <figcaption>A1 Robot Back Flip</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/a1_viz.webp" data-anim="media/gifs/a1_viz.webp" alt="A1 Dynamic Gait Planning" loading="lazy">
-                        <figcaption>A1 Dynamic Gait Planning</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/xarm6.webp" data-anim="media/gifs/xarm6.webp" alt="xArm6 Fruit Picking" loading="lazy">
-                        <figcaption>xArm6 Fruit Picking</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/hsr.webp" data-anim="media/gifs/hsr.webp" alt="HSR Robot Task" loading="lazy">
-                        <figcaption>HSR Robot Task</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/dingo-d.webp" data-anim="media/gifs/dingo-d.webp" alt="Dingo-D MMP" loading="lazy">
-                        <figcaption>Dingo-D MMP</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/husky_random.webp" data-anim="media/gifs/husky_random.webp" alt="Husky Safety Tests" loading="lazy">
-                        <figcaption>Husky Safety Tests</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/jackal.webp" data-anim="media/gifs/jackal.webp" alt="Jackal Outdoor Navigation" loading="lazy">
-                        <figcaption>Jackal Outdoor Navigation</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/b1_gazebo.webp" data-anim="media/gifs/b1_gazebo.webp" alt="B1 ISO Test" loading="lazy">
-                        <figcaption>B1 ISO Test</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/husky_obstacle_avoidance.webp" data-anim="media/gifs/husky_obstacle_avoidance.webp" alt="Husky Obstacle Avoidance" loading="lazy">
-                        <figcaption>Husky Obstacle Avoidance</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/xarm6.2.webp" data-anim="media/gifs/xarm6.2.webp" alt="xArm6 ISO Test" loading="lazy">
-                        <figcaption>xArm6 ISO Test</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/rhx.webp" data-anim="media/gifs/rhx.webp" alt="Ridgeback xARM MMP" loading="lazy">
-                        <figcaption>Ridgeback xARM MMP</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/mmp.webp" data-anim="media/gifs/mmp.webp" alt="Ridgeback UR5e MMP" loading="lazy">
-                        <figcaption>Ridgeback UR5e MMP</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/husky_waypoint_navi.webp" data-anim="media/gifs/husky_waypoint_navi.webp" alt="Husky Waypoint Navigation" loading="lazy">
-                        <figcaption>Husky Waypoint Navigation</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/inspire_hand.webp" data-anim="media/gifs/inspire_hand.webp" alt="Inspire Hands Dexterity Test" loading="lazy">
-                        <figcaption>Inspire Hands Dexterity Test</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/husky_vineyard.webp" data-anim="media/gifs/husky_vineyard.webp" alt="Husky Vineyard Digital Twin" loading="lazy">
-                        <figcaption>Husky Vineyard Digital Twin</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/ascento_forward.webp" data-anim="media/gifs/ascento_forward.webp" alt="Ascento Agility Test" loading="lazy">
-                        <figcaption>Ascento Agility Test</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/husky_missi.webp" data-anim="media/gifs/husky_missi.webp" alt="Husky Night GPS Patrol Test" loading="lazy">
-                        <figcaption>Husky Night GPS Patrol Test</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/h1.webp" data-anim="media/gifs/h1.webp" alt="H1 Logistics Test" loading="lazy">
-                        <figcaption>H1 Logistics Test</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/aloha.webp" data-anim="media/gifs/aloha.webp" alt="Aloha Box Demo" loading="lazy">
-                        <figcaption>Aloha Box Demo</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/b2_gazebo.webp" data-anim="media/gifs/b2_gazebo.webp" alt="B2 Gazebo" loading="lazy">
-                        <figcaption>B2 Gazebo</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/ascento_gazebo.webp" data-anim="media/gifs/ascento_gazebo.webp" alt="Ascento Gazebo" loading="lazy">
-                        <figcaption>Ascento Gazebo</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/husky_slam.webp" data-anim="media/gifs/husky_slam.webp" alt="Husky 3D SLAM" loading="lazy">
-                        <figcaption>Husky 3D SLAM</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/gifs/posters/rh6droutine1.webp" data-anim="media/gifs/rh6droutine1.webp" alt="Dexterous Hand Routine" loading="lazy">
-                        <figcaption>Dexterous Hand Routine</figcaption>
-                    </figure>
-                </div>
-            </div>
-
-            <!-- Gallery -->
-            <h2 class="subsection-label">IMAGE GALLERY</h2>
-            <div class="gallery-item">
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/b2w.webp" alt="Unitree B2-W" loading="lazy">
-                        <figcaption>Unitree B2-W</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/hsr.drawio.webp" alt="Toyota HSR Robot" loading="lazy">
-                        <figcaption>Toyota HSR Robot</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/warthog.drawio.webp" alt="Warthog Robot" loading="lazy">
-                        <figcaption>Warthog Robot</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/husky_mmp.drawio.webp" alt="Husky xARM" loading="lazy">
-                        <figcaption>Husky xARM</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/mmp.webp" alt="Ridgeback UR5e" loading="lazy">
-                        <figcaption>Ridgeback UR5e</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/ridgebackxarm.webp" alt="Ridgeback xArm" loading="lazy">
-                        <figcaption>Ridgeback xArm</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/go2.webp" alt="Unitree Go2" loading="lazy">
-                        <figcaption>Unitree Go2</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/spot.webp" alt="Boston Dynamics Spot" loading="lazy">
-                        <figcaption>Boston Dynamics Spot</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/a1.webp" alt="Unitree A1" loading="lazy">
-                        <figcaption>Unitree A1</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/go1.webp" alt="Unitree Go1" loading="lazy">
-                        <figcaption>Unitree Go1</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/h1.webp" alt="Unitree H1" loading="lazy">
-                        <figcaption>Unitree H1</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/g1.webp" alt="Unitree G1" loading="lazy">
-                        <figcaption>Unitree G1</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/p1.webp" alt="Limx P1" loading="lazy">
-                        <figcaption>Limx P1</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/ascento.webp" alt="Ascento Robot" loading="lazy">
-                        <figcaption>Ascento Robot</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/diablo.webp" alt="Diablo Robot" loading="lazy">
-                        <figcaption>Diablo Robot</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/ur5e.webp" alt="UR5e Manipulator" loading="lazy">
-                        <figcaption>UR5e Manipulator</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/franka.webp" alt="Franka Emika Panda" loading="lazy">
-                        <figcaption>Franka Emika Panda</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/xarm.webp" alt="UFactory xArm" loading="lazy">
-                        <figcaption>UFactory xArm</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/aloha.webp" alt="ALOHA Robot" loading="lazy">
-                        <figcaption>ALOHA Robot</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/huskymu.webp" alt="Clearpath Husky" loading="lazy">
-                        <figcaption>Clearpath Husky</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/jackal.webp" alt="Clearpath Jackal" loading="lazy">
-                        <figcaption>Clearpath Jackal</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/dalu_platform.drawio.webp" alt="Dalu Platform" loading="lazy">
-                        <figcaption>Dalu Platform</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/rovo.drawio.webp" alt="MBS ROVO2" loading="lazy">
-                        <figcaption>MBS ROVO2</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/t1.webp" alt="Booster T1" loading="lazy">
-                        <figcaption>Booster T1</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/hunter.webp" alt="AgileX Hunter 2.0" loading="lazy">
-                        <figcaption>AgileX Hunter 2.0</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/r1.webp" alt="Unitree R1" loading="lazy">
-                        <figcaption>Unitree R1</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/a2.webp" alt="Unitree A2" loading="lazy">
-                        <figcaption>Unitree A2</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/agibot_a2.webp" alt="AgiBot A2" loading="lazy">
-                        <figcaption>AgiBot A2</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/dingo.webp" alt="Clearpath Dingo" loading="lazy">
-                        <figcaption>Clearpath Dingo</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/kinova.webp" alt="Kinova Gen3" loading="lazy">
-                        <figcaption>Kinova Gen3</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/practical_experience/b1z1.drawio.webp" alt="Unitree B1 + Z1" loading="lazy">
-                        <figcaption>Unitree B1 + Z1</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/robots/rovo3.webp" alt="MBS ROVO3" loading="lazy">
-                        <figcaption>MBS ROVO3</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/robots/h2.webp" alt="Unitree H2" loading="lazy">
-                        <figcaption>Unitree H2</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/robots/andi.png" alt="DALU ANDI" loading="lazy">
-                        <figcaption>DALU ANDI</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/robots/segway_e1.jpg" alt="Segway E1" loading="lazy">
-                        <figcaption>Segway E1</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/robots/ur10e.jpg" alt="Universal Robots UR10e" loading="lazy">
-                        <figcaption>Universal Robots UR10e</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/robots/mbsascento.webp" alt="Ascento Guard" loading="lazy">
-                        <figcaption>Ascento Guard</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/robots/g2.png" alt="AgiBot G2" loading="lazy">
-                        <figcaption>AgiBot G2</figcaption>
-                    </figure>
-                </div>
-                <div class="card">
-                    <figure>
-                        <img src="media/robots/x2.png" alt="AgiBot X2" loading="lazy">
-                        <figcaption>AgiBot X2</figcaption>
-                    </figure>
-                </div>
-            </div>
             <!-- Page Navigation -->
             <div class="page-navigation">
                 <a class="nav-button prev" href="https://www.linkedin.com/in/salman-omar-sohail/"><i
