@@ -16,7 +16,7 @@ const SKILLS = [
     { area: "Software", group: "Robotics", title: "URDF/XACRO", level: 5, tags: ["Robot Modeling", "TF2"] },
     { area: "Software", group: "Robotics", title: "ros2_control", level: 4, tags: ["Controllers", "Hardware Interface"] },
 
-    { area: "Software", group: "Sensors", title: "LiDAR Integration", level: 5, tags: ["Livox", "Ouster", "Hokuyo", "Blickfeld"] },
+    { area: "Software", group: "Sensors", title: "LiDAR Integration", level: 5, tags: ["Livox", "Ouster", "Hesai", "Hokuyo", "Blickfeld"] },
     { area: "Software", group: "Sensors", title: "IMUs", level: 4, tags: ["UM7", "Phidgets", "Lord Microstrain"] },
     { area: "Software", group: "Sensors", title: "Sensor Integration", level: 5, tags: ["LiDAR", "Depth Cameras", "IMU", "GPS", "Routers"] },
 
@@ -41,7 +41,7 @@ const SKILLS = [
     // --- Hardware ---
     { area: "Hardware", group: "Platforms", title: "Tracked Robots", level: 4, tags: ["Mattro ROVO2", "Mattro ROVO3"] },
     { area: "Hardware", group: "Platforms", title: "Quadrupeds", level: 5, tags: ["Unitree A1", "Unitree A2", "Unitree Go2", "Unitree B1", "Unitree B2", "Unitree B2-W", "Boston Dynamics Spot"] },
-    { area: "Hardware", group: "Platforms", title: "Humanoids/Bipeds", level: 4, tags: ["Unitree H1", "Unitree G1", "Unitree G1-D", "Unitree R1", "AgiBot A2", "AgiBot X2", "AgiBot G2", "LimX P1", "Ascento"] },
+    { area: "Hardware", group: "Platforms", title: "Humanoids/Bipeds", level: 4, tags: ["Unitree H1", "Unitree G1", "Unitree G1-D", "Unitree R1", "AgiBot A2", "AgiBot A3 Ultra", "AgiBot X2", "AgiBot G2", "UBTECH Cruzr S2", "LimX P1", "Ascento"] },
     { area: "Hardware", group: "Platforms", title: "Wheeled Robots", level: 5, tags: ["AgileX Hunter", "Segway E1", "Clearpath Husky", "Clearpath Jackal", "Clearpath Ridgeback", "Clearpath Dingo", "Clearpath Boxer", "Clearpath Warthog"] },
 
     { area: "Hardware", group: "Manipulators", title: "Robot Arms", level: 5, tags: ["Ufactory xARM5/6/7", "Ufactory UF850", "UR5/5e/10e/20", "Kinova Gen3", "Kinova Link 6", "Franka Panda", "AgileX PiPER", "Unitree Z1", "Unitree D1-T", "Robotis OM-X"] },

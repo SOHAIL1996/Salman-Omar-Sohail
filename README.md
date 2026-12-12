@@ -9,6 +9,14 @@
 
 ---
 
+## GitHub Profiles
+
+- [SOHAIL1996](https://github.com/SOHAIL1996): personal
+- [SOHAILGD](https://github.com/SOHAILGD): Grid Dynamics
+- [SOHAILMBS](https://github.com/SOHAILMBS): MyBotShop GmbH
+
+---
+
 ## Research Paper Repositories
 
 1. [Automated Testing of Standard Conformance for Robots](https://github.com/SOHAIL1996/property_based_tester)

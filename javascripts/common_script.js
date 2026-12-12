@@ -38,6 +38,54 @@ window.SPA.setActiveNavLink = function () {
   });
 };
 
+// Fill <span data-years-since="YYYY-MM"> with whole years elapsed (keeps stats current).
+function fillYearsSince() {
+  const now = new Date();
+  document.querySelectorAll("[data-years-since]").forEach(function (el) {
+    const [y, m] = el.dataset.yearsSince.split("-").map(Number);
+    const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
+    if (months >= 0) el.textContent = String(Math.floor(months / 12));
+  });
+}
+document.addEventListener("DOMContentLoaded", fillYearsSince);
+window.addEventListener("spa:navigated", fillYearsSince);
+
+// Lazy media: animated images show a tiny still poster until scrolled near,
+// and videos fetch nothing until visible. Keeps first paint light (~40 MB -> ~2 MB).
+const lazyMediaObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        obs.unobserve(el);
+        if (el.tagName === "IMG" && el.dataset.anim) {
+          el.src = el.dataset.anim;
+          el.removeAttribute("data-anim");
+        } else if (el.tagName === "VIDEO") {
+          el.querySelectorAll("source[data-src]").forEach(function (s) {
+            s.src = s.dataset.src;
+            s.removeAttribute("data-src");
+          });
+          el.load();
+          const p = el.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      });
+    }, { rootMargin: "200px 0px" })
+  : null;
+
+function initLazyMedia() {
+  document.querySelectorAll("img[data-anim], video[data-lazy-video]").forEach(function (el) {
+    if (lazyMediaObserver) {
+      lazyMediaObserver.observe(el);
+    } else if (el.tagName === "IMG") {
+      el.src = el.dataset.anim;
+    }
+  });
+}
+document.addEventListener("DOMContentLoaded", initLazyMedia);
+window.addEventListener("spa:navigated", initLazyMedia);
+
 // Re-run shell hooks after the router swaps content.
 window.addEventListener("spa:navigated", function () {
   window.SPA.injectScrollingImages();

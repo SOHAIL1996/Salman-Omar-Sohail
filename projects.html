@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=5.5">
+    <link rel="stylesheet" href="css_common.css?v=5.6">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -31,12 +31,12 @@
         integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=5.5"></script>
-    <script src="javascripts/common_script.js?v=5.5" defer></script>
-    <script src="javascripts/spa_router.js?v=5.5" defer></script>
-    <script type="module" src="javascripts/model_scripts.js?v=5.5"></script>
-    <script type="text/javascript" src="javascripts/3d_assets_script.js?v=5.5" defer></script>
-    <script src="javascripts/circuitry_background.js?v=5.5" defer></script>
+    <script src="javascripts/theme_toggle.js?v=5.6"></script>
+    <script src="javascripts/common_script.js?v=5.6" defer></script>
+    <script src="javascripts/spa_router.js?v=5.6" defer></script>
+    <script type="module" src="javascripts/model_scripts.js?v=5.6"></script>
+    <script type="text/javascript" src="javascripts/3d_assets_script.js?v=5.6" defer></script>
+    <script src="javascripts/circuitry_background.js?v=5.6" defer></script>
 </head>
 
 <body>
@@ -60,7 +60,7 @@
                 <div class="header-content">
                     <div class="header-grid">
                         <div class="profile-image">
-                            <img src="media/profile/sohail.png" alt="Profile Image" loading="lazy">
+                            <img src="media/profile/sohail.webp" alt="Salman Omar Sohail" width="612" height="642" fetchpriority="high">
                         </div>
                         <div class="text-center">
                             <h1 class="gif-title">Salman Omar Sohail</h1>
@@ -76,10 +76,10 @@
             <!-- Featured Highlight: replaceable showcase. Add `highlight-feature--compact` to shrink. -->
             <section class="highlight-feature" aria-label="Featured project highlight">
                 <div class="highlight-media">
-                    <video class="highlight-video" autoplay loop muted playsinline preload="auto"
+                    <video class="highlight-video" loop muted playsinline preload="none" data-lazy-video
                         disablepictureinpicture
                         poster="media/wallpaper/wallpaper.webp">
-                        <source src="media/videos/mbs_movo.mp4" type="video/mp4">
+                        <source data-src="media/videos/mbs_movo.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="highlight-body">
@@ -136,9 +136,9 @@
                     <!-- Row 1 -->
                     <article class="project-card">
                         <div class="project-card-media">
-                            <video autoplay loop muted playsinline preload="auto"
+                            <video loop muted playsinline preload="none" data-lazy-video
                                 disablepictureinpicture poster="media/practical_experience/g1.webp">
-                                <source src="media/videos/g1_combined.mp4" type="video/mp4">
+                                <source data-src="media/videos/g1_combined.mp4" type="video/mp4">
                             </video>
                         </div>
                         <div class="project-card-body">
@@ -151,9 +151,9 @@
 
                     <article class="project-card">
                         <div class="project-card-media">
-                            <video autoplay loop muted playsinline preload="auto"
+                            <video loop muted playsinline preload="none" data-lazy-video
                                 disablepictureinpicture poster="media/wallpaper/wallpaper.webp">
-                                <source src="media/videos/mbs_movo.mp4" type="video/mp4">
+                                <source data-src="media/videos/mbs_movo.mp4" type="video/mp4">
                             </video>
                         </div>
                         <div class="project-card-body">
@@ -164,7 +164,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/mmp.webp" loading="lazy" alt="Dual-Arm Mobile Manipulation Platform"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/mmp.webp" data-anim="media/gifs/mmp.webp" loading="lazy" alt="Dual-Arm Mobile Manipulation Platform"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Dual-Arm Mobile Manipulation Platform</h3>
                             <p class="project-card-desc">ROS2 Jazzy stack for Clearpath Ridgeback with dual xARM850, Robotiq 2F-140 grippers,
@@ -173,7 +173,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/xarm6.webp" loading="lazy" alt="Industrial Orchard Packaging"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/xarm6.webp" data-anim="media/gifs/xarm6.webp" loading="lazy" alt="Industrial Orchard Packaging"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Industrial Orchard Packaging</h3>
                             <p class="project-card-desc">Automated apple packaging with xARM6 and ZED2i depth camera. Color-based orientation
@@ -192,7 +192,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/jackal.webp" loading="lazy" alt="Outdoor Security Patrol System"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/jackal.webp" data-anim="media/gifs/jackal.webp" loading="lazy" alt="Outdoor Security Patrol System"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Outdoor Security Patrol System</h3>
                             <p class="project-card-desc">GPS-based patrol for Jackal UGV using Nav2, LIO-SAM SLAM with Ouster LiDAR,
@@ -202,7 +202,7 @@
 
                     <!-- Row 3 -->
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/husky_waypoint_navi.webp" loading="lazy" alt="Underground Infrastructure Inspection"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/husky_waypoint_navi.webp" data-anim="media/gifs/husky_waypoint_navi.webp" loading="lazy" alt="Underground Infrastructure Inspection"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Underground Infrastructure Inspection</h3>
                             <p class="project-card-desc">Unitree Go2 quadruped for tunnel inspection with LiDAR, thermal camera, gas sensors.
@@ -211,7 +211,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/a1_viz.webp" loading="lazy" alt="Quadruped Low-Level Gait Planning"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/a1_viz.webp" data-anim="media/gifs/a1_viz.webp" loading="lazy" alt="Quadruped Low-Level Gait Planning"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Quadruped Low-Level Gait Planning</h3>
                             <p class="project-card-desc">Unitree A1 gait planning with TOWR optimization framework, CHAMP controllers,
@@ -221,7 +221,7 @@
 
                     <!-- Row 4 -->
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/husky_vineyard.webp" loading="lazy" alt="Vineyard 3D Reconstruction"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/husky_vineyard.webp" data-anim="media/gifs/husky_vineyard.webp" loading="lazy" alt="Vineyard 3D Reconstruction"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Vineyard 3D Reconstruction</h3>
                             <p class="project-card-desc">Husky A200 with 12+ sensors for precision agriculture. Ouster LiDAR, Fixposition GPS,
@@ -240,7 +240,7 @@
 
                     <!-- Row 5 -->
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/h1.webp" loading="lazy" alt="Humanoid Logistics Demo"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/h1.webp" data-anim="media/gifs/h1.webp" loading="lazy" alt="Humanoid Logistics Demo"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Humanoid Logistics Demo</h3>
                             <p class="project-card-desc">Unitree H1/G1 ROS2 drivers with Livox LiDAR, GPS waypoints, Steamdeck teleop,
@@ -259,7 +259,7 @@
 
                     <!-- Row 6 -->
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/aloha.webp" loading="lazy" alt="ALOHA Bimanual Teleoperation"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/aloha.webp" data-anim="media/gifs/aloha.webp" loading="lazy" alt="ALOHA Bimanual Teleoperation"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">ALOHA Bimanual Teleoperation</h3>
                             <p class="project-card-desc">ROS1 Noetic 4-arm teleop with Interbotix/Dynamixel, RealSense D405 cameras,
@@ -268,7 +268,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/inspire_hand.webp" loading="lazy" alt="Inspire Dexterous Hand"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/inspire_hand.webp" data-anim="media/gifs/inspire_hand.webp" loading="lazy" alt="Inspire Dexterous Hand"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Inspire Dexterous Hand</h3>
                             <p class="project-card-desc">ROS2 Humble drivers for 6-DOF hand. Modbus/RS485 communication,
@@ -278,7 +278,7 @@
 
                     <!-- Row 7 -->
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/ascento.webp" loading="lazy" alt="Ascento Bipedal Integration"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/ascento.webp" data-anim="media/gifs/ascento.webp" loading="lazy" alt="Ascento Bipedal Integration"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Ascento Bipedal Integration</h3>
                             <p class="project-card-desc">ROS2 Humble firmware for wheeled-bipedal robot. Livox Mid360, Fixposition GPS,
@@ -287,7 +287,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/web_dashboard.webp" loading="lazy" alt="Universal Web Control Interface"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/web_dashboard.webp" data-anim="media/gifs/web_dashboard.webp" loading="lazy" alt="Universal Web Control Interface"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Universal Web Control Interface</h3>
                             <p class="project-card-desc">Flask platform for 15+ robots. Three.js 3D viz, virtual joystick, GPS waypoints,
@@ -392,7 +392,7 @@
 
                     <!-- Row 13 -->
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/rovo_gazebo.webp" loading="lazy" alt="Gazebo Simulation Environments"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/rovo_gazebo.webp" data-anim="media/gifs/rovo_gazebo.webp" loading="lazy" alt="Gazebo Simulation Environments"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">Gazebo Simulation Environments</h3>
                             <p class="project-card-desc">Gazebo Fortress/Harmonic sims for all platforms. ros2_control integration,
@@ -401,7 +401,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/slam_pointcloud.webp" loading="lazy" alt="3D SLAM Pipelines"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/slam_pointcloud.webp" data-anim="media/gifs/slam_pointcloud.webp" loading="lazy" alt="3D SLAM Pipelines"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">3D SLAM Pipelines</h3>
                             <p class="project-card-desc">LIO-SAM, FAST-LIO, and slam_toolbox integration. Multi-LiDAR fusion,
@@ -479,7 +479,7 @@
                 <br>
                 <div class="project-grid">
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/b1_gazebo.webp" loading="lazy" alt="PROPERTY-BASED TESTING: FORMALIZED ROBOTIC TESTING FOR STANDARD COMPLIANCE"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/b1_gazebo.webp" data-anim="media/gifs/b1_gazebo.webp" loading="lazy" alt="PROPERTY-BASED TESTING: FORMALIZED ROBOTIC TESTING FOR STANDARD COMPLIANCE"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">PROPERTY-BASED TESTING: FORMALIZED ROBOTIC TESTING FOR STANDARD COMPLIANCE</h3>
                             <p class="project-card-desc">R&D that automates robotic standards validation through simulated testing, verifying
@@ -506,7 +506,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/hsr.webp" loading="lazy" alt="TOYOTA HUMAN SUPPORT ROBOT TESTING FRAMEWORK"></div>
+                        <div class="project-card-media"><img src="media/gifs/posters/hsr.webp" data-anim="media/gifs/hsr.webp" loading="lazy" alt="TOYOTA HUMAN SUPPORT ROBOT TESTING FRAMEWORK"></div>
                         <div class="project-card-body">
                             <h3 class="project-card-title">TOYOTA HUMAN SUPPORT ROBOT TESTING FRAMEWORK</h3>
                             <p class="project-card-desc">Research and development of automated property-based testing for the Toyota

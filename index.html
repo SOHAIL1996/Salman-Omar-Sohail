@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=5.5">
+    <link rel="stylesheet" href="css_common.css?v=5.6">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -31,11 +31,11 @@
         integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=5.5"></script>
-    <script src="javascripts/common_script.js?v=5.5" defer></script>
-    <script src="javascripts/spa_router.js?v=5.5" defer></script>
-    <!-- <script src="javascripts/troll_script.js?v=5.5" defer></script> -->
-    <script src="javascripts/circuitry_background.js?v=5.5" defer></script>
+    <script src="javascripts/theme_toggle.js?v=5.6"></script>
+    <script src="javascripts/common_script.js?v=5.6" defer></script>
+    <script src="javascripts/spa_router.js?v=5.6" defer></script>
+    <!-- <script src="javascripts/troll_script.js?v=5.6" defer></script> -->
+    <script src="javascripts/circuitry_background.js?v=5.6" defer></script>
 </head>
 
 <body>
@@ -59,7 +59,7 @@
                 <div class="header-content">
                     <div class="header-grid">
                         <div class="profile-image">
-                            <img src="media/profile/sohail.png" alt="Profile Image" loading="lazy">
+                            <img src="media/profile/sohail.webp" alt="Salman Omar Sohail" width="612" height="642" fetchpriority="high">
                         </div>
                         <div class="text-center">
                             <h1 class="gif-title">Salman Omar Sohail</h1>
@@ -105,6 +105,35 @@
                     technologies.
                 </p>
 
+                <!-- At-a-glance stats + calls to action -->
+                <div class="profile-stats" aria-label="At a glance">
+                    <div class="stat">
+                        <span class="stat-value"><span data-years-since="2021-07">5</span>+</span>
+                        <span class="stat-label">Years in industrial robotics</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">30+</span>
+                        <span class="stat-label">Robot platforms</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">60+</span>
+                        <span class="stat-label">Sensors integrated</span>
+                    </div>
+                    <div class="stat stat--role">
+                        <span class="stat-value">Senior Robotics Engineer</span>
+                        <span class="stat-label">Now at <a href="experience.html">Grid Dynamics</a> · Zug, CH</span>
+                    </div>
+                </div>
+                <div class="profile-cta">
+                    <!-- CV button: add once a CV PDF is in pdf/ -->
+                    <a class="cta-button cta-button--primary" href="https://www.linkedin.com/in/salman-omar-sohail/" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact
+                    </a>
+                    <a class="cta-button" href="https://github.com/SOHAIL1996" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                    </a>
+                </div>
+
                 <!-- Moving robot disabled (kept for reference)
                 <div id="robot-container">
                     <div id="robot" class="move">
@@ -130,160 +159,160 @@
             <div class="gallery-item gallery-item--cover">
                 <div class="card">
                     <figure>
-                        <video autoplay loop muted playsinline preload="auto" disablepictureinpicture
-                            poster="media/gifs/web_dashboard.webp" aria-label="Web Dashboard for Robots">
-                            <source src="media/videos/mbs_movo.mp4" type="video/mp4">
+                        <video loop muted playsinline preload="none" data-lazy-video disablepictureinpicture
+                            poster="media/gifs/posters/web_dashboard.webp" aria-label="Web Dashboard for Robots">
+                            <source data-src="media/videos/mbs_movo.mp4" type="video/mp4">
                         </video>
                         <figcaption>Web Dashboard</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/g1_demo.webp" alt="G1 Humanoid Teleop" loading="lazy">
+                        <img src="media/gifs/posters/g1_demo.webp" data-anim="media/gifs/g1_demo.webp" alt="G1 Humanoid Teleop" loading="lazy">
                         <figcaption>G1 Humanoid Teleop</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/ascento.webp" alt="Ascento Stroll" loading="lazy">
+                        <img src="media/gifs/posters/ascento.webp" data-anim="media/gifs/ascento.webp" alt="Ascento Stroll" loading="lazy">
                         <figcaption>Ascento Stroll</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/a1_flip.webp" alt="A1 Robot Back Flip" loading="lazy">
+                        <img src="media/gifs/posters/a1_flip.webp" data-anim="media/gifs/a1_flip.webp" alt="A1 Robot Back Flip" loading="lazy">
                         <figcaption>A1 Robot Back Flip</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/a1_viz.webp" alt="A1 Dynamic Gait Planning" loading="lazy">
+                        <img src="media/gifs/posters/a1_viz.webp" data-anim="media/gifs/a1_viz.webp" alt="A1 Dynamic Gait Planning" loading="lazy">
                         <figcaption>A1 Dynamic Gait Planning</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/xarm6.webp" alt="xArm6 Fruit Picking" loading="lazy">
+                        <img src="media/gifs/posters/xarm6.webp" data-anim="media/gifs/xarm6.webp" alt="xArm6 Fruit Picking" loading="lazy">
                         <figcaption>xArm6 Fruit Picking</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/hsr.webp" alt="HSR Robot Task" loading="lazy">
+                        <img src="media/gifs/posters/hsr.webp" data-anim="media/gifs/hsr.webp" alt="HSR Robot Task" loading="lazy">
                         <figcaption>HSR Robot Task</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/dingo-d.webp" alt="Dingo-D MMP" loading="lazy">
+                        <img src="media/gifs/posters/dingo-d.webp" data-anim="media/gifs/dingo-d.webp" alt="Dingo-D MMP" loading="lazy">
                         <figcaption>Dingo-D MMP</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/husky_random.webp" alt="Husky Safety Tests" loading="lazy">
+                        <img src="media/gifs/posters/husky_random.webp" data-anim="media/gifs/husky_random.webp" alt="Husky Safety Tests" loading="lazy">
                         <figcaption>Husky Safety Tests</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/jackal.webp" alt="Jackal Outdoor Navigation" loading="lazy">
+                        <img src="media/gifs/posters/jackal.webp" data-anim="media/gifs/jackal.webp" alt="Jackal Outdoor Navigation" loading="lazy">
                         <figcaption>Jackal Outdoor Navigation</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/b1_gazebo.webp" alt="B1 ISO Test" loading="lazy">
+                        <img src="media/gifs/posters/b1_gazebo.webp" data-anim="media/gifs/b1_gazebo.webp" alt="B1 ISO Test" loading="lazy">
                         <figcaption>B1 ISO Test</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/husky_obstacle_avoidance.webp" alt="Husky Obstacle Avoidance" loading="lazy">
+                        <img src="media/gifs/posters/husky_obstacle_avoidance.webp" data-anim="media/gifs/husky_obstacle_avoidance.webp" alt="Husky Obstacle Avoidance" loading="lazy">
                         <figcaption>Husky Obstacle Avoidance</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/xarm6.2.webp" alt="xArm6 ISO Test" loading="lazy">
+                        <img src="media/gifs/posters/xarm6.2.webp" data-anim="media/gifs/xarm6.2.webp" alt="xArm6 ISO Test" loading="lazy">
                         <figcaption>xArm6 ISO Test</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/rhx.webp" alt="Ridgeback xARM MMP" loading="lazy">
+                        <img src="media/gifs/posters/rhx.webp" data-anim="media/gifs/rhx.webp" alt="Ridgeback xARM MMP" loading="lazy">
                         <figcaption>Ridgeback xARM MMP</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/mmp.webp" alt="Ridgeback UR5e MMP" loading="lazy">
+                        <img src="media/gifs/posters/mmp.webp" data-anim="media/gifs/mmp.webp" alt="Ridgeback UR5e MMP" loading="lazy">
                         <figcaption>Ridgeback UR5e MMP</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/husky_waypoint_navi.webp" alt="Husky Waypoint Navigation" loading="lazy">
+                        <img src="media/gifs/posters/husky_waypoint_navi.webp" data-anim="media/gifs/husky_waypoint_navi.webp" alt="Husky Waypoint Navigation" loading="lazy">
                         <figcaption>Husky Waypoint Navigation</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/inspire_hand.webp" alt="Inspire Hands Dexterity Test" loading="lazy">
+                        <img src="media/gifs/posters/inspire_hand.webp" data-anim="media/gifs/inspire_hand.webp" alt="Inspire Hands Dexterity Test" loading="lazy">
                         <figcaption>Inspire Hands Dexterity Test</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/husky_vineyard.webp" alt="Husky Vineyard Digital Twin" loading="lazy">
+                        <img src="media/gifs/posters/husky_vineyard.webp" data-anim="media/gifs/husky_vineyard.webp" alt="Husky Vineyard Digital Twin" loading="lazy">
                         <figcaption>Husky Vineyard Digital Twin</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/ascento_forward.webp" alt="Ascento Agility Test" loading="lazy">
+                        <img src="media/gifs/posters/ascento_forward.webp" data-anim="media/gifs/ascento_forward.webp" alt="Ascento Agility Test" loading="lazy">
                         <figcaption>Ascento Agility Test</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/husky_missi.webp" alt="Husky Night GPS Patrol Test" loading="lazy">
+                        <img src="media/gifs/posters/husky_missi.webp" data-anim="media/gifs/husky_missi.webp" alt="Husky Night GPS Patrol Test" loading="lazy">
                         <figcaption>Husky Night GPS Patrol Test</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/h1.webp" alt="H1 Logistics Test" loading="lazy">
+                        <img src="media/gifs/posters/h1.webp" data-anim="media/gifs/h1.webp" alt="H1 Logistics Test" loading="lazy">
                         <figcaption>H1 Logistics Test</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/aloha.webp" alt="Aloha Box Demo" loading="lazy">
+                        <img src="media/gifs/posters/aloha.webp" data-anim="media/gifs/aloha.webp" alt="Aloha Box Demo" loading="lazy">
                         <figcaption>Aloha Box Demo</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/b2_gazebo.webp" alt="B2 Gazebo" loading="lazy">
+                        <img src="media/gifs/posters/b2_gazebo.webp" data-anim="media/gifs/b2_gazebo.webp" alt="B2 Gazebo" loading="lazy">
                         <figcaption>B2 Gazebo</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/ascento_gazebo.webp" alt="Ascento Gazebo" loading="lazy">
+                        <img src="media/gifs/posters/ascento_gazebo.webp" data-anim="media/gifs/ascento_gazebo.webp" alt="Ascento Gazebo" loading="lazy">
                         <figcaption>Ascento Gazebo</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/husky_slam.webp" alt="Husky 3D SLAM" loading="lazy">
+                        <img src="media/gifs/posters/husky_slam.webp" data-anim="media/gifs/husky_slam.webp" alt="Husky 3D SLAM" loading="lazy">
                         <figcaption>Husky 3D SLAM</figcaption>
                     </figure>
                 </div>
                 <div class="card">
                     <figure>
-                        <img src="media/gifs/rh6droutine1.webp" alt="Dexterous Hand Routine" loading="lazy">
+                        <img src="media/gifs/posters/rh6droutine1.webp" data-anim="media/gifs/rh6droutine1.webp" alt="Dexterous Hand Routine" loading="lazy">
                         <figcaption>Dexterous Hand Routine</figcaption>
                     </figure>
                 </div>
