@@ -2687,3 +2687,17 @@ tr:has(td[rowspan])+tr:not(:has(td[rowspan])) td {
     margin: 8px 10px;
     box-shadow: 0 1px 3px var(--shadow-strong);
 }
+
+/* Sidebar link text: same type as the section headings (PROFILE, SKILLS…) */
+.side-nav a,
+.side-nav a.active {
+    font-family: "Inter", "Outfit", sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.side-nav a.active {
+    font-weight: 600;
+}

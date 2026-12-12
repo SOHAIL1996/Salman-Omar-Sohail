@@ -15,7 +15,7 @@ page still works as a standalone document (progressive enhancement).
     (this.pages[route] = this.pages[route] || []).push(mod);
   };
 
-  const VER = "6.0";
+  const VER = "6.2";
   const L_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
   const L_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 
