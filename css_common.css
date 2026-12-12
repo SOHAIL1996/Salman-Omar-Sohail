@@ -3360,3 +3360,17 @@ tr:has(td[rowspan])+tr:not(:has(td[rowspan])) td {
     color: var(--muted-color);
     font-style: italic;
 }
+
+/* Skills chips: no fill — colour coding by text and outline only */
+.sk-chip,
+.sk-group[data-area="Software"] .sk-chip,
+.sk-group[data-area="Hardware"] .sk-chip,
+.sk-key-sw,
+.sk-key-hw {
+    background: transparent;
+}
+
+.sk-group[data-area="Software"] .sk-chip { border-color: #a9bcd8; }
+.sk-group[data-area="Software"] .sk-chip.sk-l5 { border-color: #6f8fbb; }
+.sk-group[data-area="Hardware"] .sk-chip { border-color: #d6bc9c; }
+.sk-group[data-area="Hardware"] .sk-chip.sk-l5 { border-color: #b48b5f; }
