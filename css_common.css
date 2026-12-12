@@ -3315,3 +3315,36 @@ tr:has(td[rowspan])+tr:not(:has(td[rowspan])) td {
 @media (max-width: 900px) {
     .acad-split { grid-template-columns: 1fr; }
 }
+
+/* Skills: muted colour coding by area (software = soft blue, hardware = soft sand) */
+.sk-group[data-area="Software"] .sk-chip {
+    background: #eef3fa;
+    border-color: #cbd8ea;
+    color: #2c4a72;
+}
+
+.sk-group[data-area="Software"] .sk-chip.sk-l5 {
+    border-color: #8fa9cc;
+}
+
+.sk-group[data-area="Hardware"] .sk-chip {
+    background: #f7f1e9;
+    border-color: #e4d4bf;
+    color: #7a5532;
+}
+
+.sk-group[data-area="Hardware"] .sk-chip.sk-l5 {
+    border-color: #c9a67f;
+}
+
+.sk-group[data-area="Software"] .sk-chip .sk-dots { color: #2c4a72; }
+.sk-group[data-area="Hardware"] .sk-chip .sk-dots { color: #7a5532; }
+.sk-group[data-area="Software"] .sk-chip .sk-dots b { color: #c3d0e2; }
+.sk-group[data-area="Hardware"] .sk-chip .sk-dots b { color: #e2d3c0; }
+
+.sk-group[data-area="Software"] .sk-head small { color: #2c4a72; }
+.sk-group[data-area="Hardware"] .sk-head small { color: #7a5532; }
+
+.sk-key { display: inline-block; padding: 1px 8px; border-radius: 10px; border: 1px solid; font-size: 0.7rem; }
+.sk-key-sw { background: #eef3fa; border-color: #cbd8ea; color: #2c4a72; }
+.sk-key-hw { background: #f7f1e9; border-color: #e4d4bf; color: #7a5532; }

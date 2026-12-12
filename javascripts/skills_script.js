@@ -28,6 +28,9 @@ const SKILLS = [
     { area: "Software", group: "Sensors", title: "LiDAR Integration", level: 5, tags: ["Livox", "Ouster", "Hesai", "Hokuyo", "Blickfeld"] },
     { area: "Software", group: "Sensors", title: "IMUs", level: 4, tags: ["UM7", "Phidgets", "Lord Microstrain"] },
     { area: "Software", group: "Sensors", title: "Sensor Integration", level: 5, tags: ["LiDAR", "Depth Cameras", "IMU", "GPS", "Routers"] },
+    { area: "Software", group: "Sensors", title: "Radar Integration", level: 5, tags: ["Drivers", "Point clouds", "Obstacle detection"] },
+    { area: "Software", group: "Sensors", title: "Sonar Integration", level: 5, tags: ["Ultrasonic ranging", "Obstacle detection"] },
+    { area: "Software", group: "Sensors", title: "Microphones & Audio", level: 4, tags: ["Mic arrays", "Audio capture", "Speech"] },
 
     { area: "Software", group: "Protocols", title: "CAN Bus", level: 4, tags: ["SocketCAN", "DBC"] },
     { area: "Software", group: "Protocols", title: "Serial/Modbus", level: 4, tags: ["RS485", "USB"] },
@@ -59,6 +62,9 @@ const SKILLS = [
 
     { area: "Hardware", group: "Sensors", title: "Depth Cameras", level: 5, tags: ["ZEDX", "ZED2", "ZED2i", "RealSense D435/D435i", "RealSense D455", "RealSense D405"] },
     { area: "Hardware", group: "Sensors", title: "RTK-GPS Systems", level: 4, tags: ["Fixposition", "EMLID RS2", "EMLID M2", "Drotek"] },
+    { area: "Hardware", group: "Sensors", title: "Radar", level: 5, tags: ["Radar modules", "Mounting", "Wiring"] },
+    { area: "Hardware", group: "Sensors", title: "Sonar", level: 5, tags: ["Ultrasonic sensors", "Mounting", "Wiring"] },
+    { area: "Hardware", group: "Sensors", title: "Microphones", level: 4, tags: ["Mic arrays", "USB audio"] },
 
     { area: "Hardware", group: "Integration", title: "Electrical Systems", level: 4, tags: ["Wiring", "Power", "Soldering", "Crimping", "Schematics", "PCB Assembly", "Multimeter Diagnostics"] },
 
@@ -121,7 +127,7 @@ function render(filter = "all") {
     const dotsFor = (lv) => { const full = Math.floor(lv), half = lv - full >= 0.5 ? 1 : 0; return "●".repeat(full) + (half ? "◐" : "") + `<b>${"●".repeat(5 - full - half)}</b>`; };
     const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     grid.classList.add("skills-compact");
-    grid.innerHTML = `<p class="sk-legend"><i class="sk-dots">●●●●●</i> expert · <i class="sk-dots">●●●●<b>●</b></i> advanced · <i class="sk-dots">●●●<b>●●</b></i> proficient · hover a skill for tools</p>` + groups.map(g => {
+    grid.innerHTML = `<p class="sk-legend"><span class="sk-key sk-key-sw">software</span> <span class="sk-key sk-key-hw">hardware</span> · <i class="sk-dots">●●●●●</i> expert · <i class="sk-dots">●●●●<b>●</b></i> advanced · <i class="sk-dots">●●●<b>●●</b></i> proficient · hover a skill for tools</p>` + groups.map(g => {
         const top = [...g.items].sort((a, b) => b.level - a.level || a._idx - b._idx);
         const chips = top.map((s, k) =>
             `<span class="sk-chip${k >= SHOW ? " sk-more" : ""}${s.level >= 5 ? " sk-l5" : ""}" title="${esc(`${s.title} · level ${s.level}/5 · ${s.tags.join(", ")}`)}">${esc(s.title)}<i class="sk-dots" role="img" aria-label="level ${s.level} of 5">${dotsFor(s.level)}</i></span>`
