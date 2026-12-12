@@ -3374,3 +3374,28 @@ tr:has(td[rowspan])+tr:not(:has(td[rowspan])) td {
 .sk-group[data-area="Software"] .sk-chip.sk-l5 { border-color: #6f8fbb; }
 .sk-group[data-area="Hardware"] .sk-chip { border-color: #d6bc9c; }
 .sk-group[data-area="Hardware"] .sk-chip.sk-l5 { border-color: #b48b5f; }
+
+/* Sidebar: lighter glass so the background shows through */
+.side-nav {
+    background: linear-gradient(180deg, rgba(27, 54, 93, 0.58), rgba(19, 39, 68, 0.66));
+    -webkit-backdrop-filter: blur(9px) saturate(1.35);
+    backdrop-filter: blur(9px) saturate(1.35);
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.side-nav a,
+.side-nav a:hover {
+    text-shadow: 0 1px 2px rgba(10, 20, 35, 0.35);
+}
+
+.side-nav a.active {
+    text-shadow: none;
+}
+
+/* Skills: hardware in muted silver instead of brown */
+.sk-group[data-area="Hardware"] .sk-chip { color: #55606d; border-color: #c4cbd3; }
+.sk-group[data-area="Hardware"] .sk-chip.sk-l5 { border-color: #8f99a5; }
+.sk-group[data-area="Hardware"] .sk-chip .sk-dots { color: #55606d; }
+.sk-group[data-area="Hardware"] .sk-chip .sk-dots b { color: #d3d8de; }
+.sk-group[data-area="Hardware"] .sk-head small { color: #6b7682; }
+.sk-key-hw { color: #55606d; border-color: #c4cbd3; }
