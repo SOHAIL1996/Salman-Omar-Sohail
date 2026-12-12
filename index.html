@@ -34,6 +34,7 @@
     <script src="javascripts/theme_toggle.js?v=5.9"></script>
     <script src="javascripts/common_script.js?v=5.9" defer></script>
     <script src="javascripts/spa_router.js?v=5.9" defer></script>
+    <script src="javascripts/skills_script.js?v=5.9" defer></script>
     <!-- <script src="javascripts/troll_script.js?v=5.9" defer></script> -->
     <script src="javascripts/circuitry_background.js?v=5.9" defer></script>
 </head>
@@ -145,7 +146,17 @@
                 -->
             </div>
 
-            <!-- SKILLS moved to its own page: skills.html -->
+            <!-- SKILLS (merged from skills.html) -->
+            <section id="skills" class="text-spec">
+                <h1 class="section-heading">SKILLS</h1>
+                <hr class="horizontal-line">
+                <div class="skills-toolbar">
+                    <button class="skills-tab active" data-filter="all">All</button>
+                    <button class="skills-tab" data-filter="Software">Software</button>
+                    <button class="skills-tab" data-filter="Hardware">Hardware</button>
+                </div>
+                <div id="skills-grid" class="skills-grid"></div>
+            </section>
 
 
             <!-- Robotics Experience -->
@@ -560,7 +571,7 @@
             <div class="page-navigation">
                 <a class="nav-button prev" href="https://www.linkedin.com/in/salman-omar-sohail/"><i
                         class="fa-solid fa-envelope" style="padding-right: 15px;"></i> Contact</a>
-                <a class="nav-button next" href="skills.html">Skills <i class="fa-solid fa-arrow-right"
+                <a class="nav-button next" href="experience.html">Experience <i class="fa-solid fa-arrow-right"
                         style="padding-left: 10px;"></i></a>
             </div>
             <!-- Footer -->

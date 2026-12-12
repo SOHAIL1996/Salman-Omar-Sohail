@@ -135,6 +135,6 @@ function teardownSkills() {
 }
 
 if (window.SPA && window.SPA.register) {
-    window.SPA.register("skills.html", { init: initSkills, teardown: teardownSkills });
+    window.SPA.register("index.html", { init: initSkills, teardown: teardownSkills });
 }
 if (document.getElementById("skills-grid")) initSkills();

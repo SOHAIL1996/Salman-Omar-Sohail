@@ -19,7 +19,7 @@ window.SPA.injectScrollingImages = function () {
     mount.innerHTML = window.SPA._scrollingHTML;
     return;
   }
-  fetch("scrolling_images.html")
+  fetch("scrolling_images.html?v=5.9")
     .then((r) => r.text())
     .then((html) => {
       window.SPA._scrollingHTML = html;
