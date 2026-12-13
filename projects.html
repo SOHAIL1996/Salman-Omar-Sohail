@@ -6,7 +6,7 @@
     <!-- Shared head: edit partials/head.html, then run python3 scripts/build.py -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="site-version" content="7.7">
+    <meta name="site-version" content="7.8">
     <title>Projects — Salman Omar Sohail</title>
     <meta name="description" content="Selected robotics projects spanning humanoid logistics demos, robotic bar automation, retail service bots, agricultural robotics, and more.">
     <meta name="author" content="Salman Omar Sohail">
@@ -22,19 +22,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="css_common.css?v=7.7">
+    <link rel="stylesheet" href="css_common.css?v=7.8">
 
     <!-- Page name on <html data-page>, set before first paint so CSS can adapt the shared header (the SPA router updates it) -->
     <script>document.documentElement.dataset.page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");</script>
 
     <!-- Shared scripts -->
-    <script src="javascripts/theme_toggle.js?v=7.7"></script>
-    <script src="javascripts/common_script.js?v=7.7" defer></script>
-    <script src="javascripts/spa_router.js?v=7.7" defer></script>
-    <script src="javascripts/circuitry_background.js?v=7.7" defer></script>
+    <script src="javascripts/theme_toggle.js?v=7.8"></script>
+    <script src="javascripts/common_script.js?v=7.8" defer></script>
+    <script src="javascripts/spa_router.js?v=7.8" defer></script>
+    <script src="javascripts/circuitry_background.js?v=7.8" defer></script>
 
     <!-- Page scripts (PAGES in scripts/build.py) -->
-    <script src="javascripts/projects_grid.js?v=7.7" defer></script>
+    <script src="javascripts/projects_grid.js?v=7.8" defer></script>
     
 <!-- /@head -->
 </head>
@@ -117,17 +117,16 @@
                         <span class="pg-count" aria-live="polite"></span>
                         <h4>Category</h4>
                         <div class="pg-cats" role="group" aria-label="Category">
-                        <button type="button" class="pg-cat" data-filter="all" aria-pressed="true"><span>All</span><small>39</small></button>
+                        <button type="button" class="pg-cat" data-filter="all" aria-pressed="true"><span>All</span><small>33</small></button>
                         <button type="button" class="pg-cat" data-filter="0" aria-pressed="false"><span><i class="fa-solid fa-person" aria-hidden="true"></i> Humanoids &amp; hands</span><small>4</small></button>
                         <button type="button" class="pg-cat" data-filter="1" aria-pressed="false"><span><i class="fa-solid fa-dog" aria-hidden="true"></i> Legged robots</span><small>9</small></button>
                         <button type="button" class="pg-cat" data-filter="2" aria-pressed="false"><span><i class="fa-solid fa-hand" aria-hidden="true"></i> Mobile manipulation</span><small>3</small></button>
                         <button type="button" class="pg-cat" data-filter="3" aria-pressed="false"><span><i class="fa-solid fa-truck-monster" aria-hidden="true"></i> Wheeled &amp; tracked</span><small>9</small></button>
                         <button type="button" class="pg-cat" data-filter="4" aria-pressed="false"><span><i class="icon-arm" aria-hidden="true"></i> Arms</span><small>4</small></button>
                         <button type="button" class="pg-cat" data-filter="5" aria-pressed="false"><span><i class="fa-solid fa-code" aria-hidden="true"></i> Software &amp; simulation</span><small>4</small></button>
-                        <button type="button" class="pg-cat" data-filter="6" aria-pressed="false"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Academic</span><small>6</small></button>
                         </div>
                         <h4>Technology</h4>
-                        <div class="pg-techs"><button type="button" class="pg-tf" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tf" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tf" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button><button type="button" class="pg-tf" data-tag="SLAM" aria-pressed="false">SLAM</button><button type="button" class="pg-tf" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tf" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tf" data-tag="Gazebo" aria-pressed="false">Gazebo</button><button type="button" class="pg-tf" data-tag="Teleop" aria-pressed="false">Teleop</button><button type="button" class="pg-tf" data-tag="CAN bus" aria-pressed="false">CAN bus</button><button type="button" class="pg-tf" data-tag="Depth camera" aria-pressed="false">Depth camera</button><button type="button" class="pg-tf" data-tag="Web UI" aria-pressed="false">Web UI</button><button type="button" class="pg-tf" data-tag="LLM" aria-pressed="false">LLM</button><button type="button" class="pg-tf" data-tag="Deep learning" aria-pressed="false">Deep learning</button></div>
+                        <div class="pg-techs"><button type="button" class="pg-tf" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tf" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tf" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button><button type="button" class="pg-tf" data-tag="SLAM" aria-pressed="false">SLAM</button><button type="button" class="pg-tf" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tf" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tf" data-tag="Gazebo" aria-pressed="false">Gazebo</button><button type="button" class="pg-tf" data-tag="Teleop" aria-pressed="false">Teleop</button><button type="button" class="pg-tf" data-tag="CAN bus" aria-pressed="false">CAN bus</button><button type="button" class="pg-tf" data-tag="Depth camera" aria-pressed="false">Depth camera</button><button type="button" class="pg-tf" data-tag="Web UI" aria-pressed="false">Web UI</button><button type="button" class="pg-tf" data-tag="LLM" aria-pressed="false">LLM</button></div>
                     </aside>
                     <div class="pg-grid">
                         <article class="pg-card pg-card--feat" data-cat="5" data-tags="ROS2|Nav2|MoveIt2|SLAM|GPS|Web UI|LLM" tabindex="0">
@@ -442,60 +441,6 @@
                                 <h3>xARM Series Integration</h3>
                                 <p class="pg-desc">UFactory xARM5/6/7/850 ROS2 drivers. MoveIt2 configs, gripper control, vision-guided picking applications.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button></div>
-                            </div>
-                        </article>
-                        <article class="pg-card" data-cat="6" data-tags="Depth camera" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/b1_gazebo.webp" data-pg-clip="media/gifs/b1_gazebo.webp" loading="lazy" alt="Property-Based Testing: Formalized Robotic Testing For Standard Compliance"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
-                            <div class="pg-body">
-                                <p class="pg-eyebrow">Academic</p>
-                                <h3>Property-Based Testing: Formalized Robotic Testing For Standard Compliance</h3>
-                                <p class="pg-desc">R&D that automates robotic standards validation through simulated testing, verifying compliance, identifying missing functionalities and software bugs in heterogeneous robots.</p>
-                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Depth camera" aria-pressed="false">Depth camera</button></div>
-                            </div>
-                        </article>
-                        <article class="pg-card" data-cat="6" data-tags="Deep learning" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/projects/fnirs.webp" loading="lazy" alt="Functional Near-Infrared Spectroscopy (fNIRS) Tap Detection"></div>
-                            <div class="pg-body">
-                                <p class="pg-eyebrow">Academic</p>
-                                <h3>Functional Near-Infrared Spectroscopy (fNIRS) Tap Detection</h3>
-                                <p class="pg-desc">Functional near-infrared spectroscopy (fNIRS) detected finger taps from brain with a 92% test accuracy using a Deep Neural Network.</p>
-                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Deep learning" aria-pressed="false">Deep learning</button></div>
-                            </div>
-                        </article>
-                        <article class="pg-card" data-cat="6" data-tags="" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/projects/iwm.jpg" loading="lazy" alt="Intelligent Winding Machine As A Flexible Manufacturing System"></div>
-                            <div class="pg-body">
-                                <p class="pg-eyebrow">Academic</p>
-                                <h3>Intelligent Winding Machine As A Flexible Manufacturing System</h3>
-                                <p class="pg-desc">Design and fabrication of an automated wireless coil-winding machine for stator coils of 70cc motorcycles.</p>
-                                <div class="pg-tags"></div>
-                            </div>
-                        </article>
-                        <article class="pg-card" data-cat="6" data-tags="" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/hsr.webp" data-pg-clip="media/gifs/hsr.webp" loading="lazy" alt="Toyota Human Support Robot Testing Framework"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
-                            <div class="pg-body">
-                                <p class="pg-eyebrow">Academic</p>
-                                <h3>Toyota Human Support Robot Testing Framework</h3>
-                                <p class="pg-desc">Research and development of automated property-based testing for the Toyota HSR robot’s perception, manipulation, and navigation stacks.</p>
-                                <div class="pg-tags"></div>
-                            </div>
-                        </article>
-                        <article class="pg-card" data-cat="6" data-tags="" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/projects/summitxl.webp" loading="lazy" alt="Osmosis Fault-Tolerant System"></div>
-                            <div class="pg-body">
-                                <p class="pg-eyebrow">Academic</p>
-                                <h3>Osmosis Fault-Tolerant System</h3>
-                                <p class="pg-desc">Implementation of a fault-tolerant manager that detects errors within the <a href="https://robotnik.eu/products/mobile-robots/summit-xl-en-2/" target="_blank" rel="noopener">Summit XL robot</a> and executes the recovery process during a mission around an airport.</p>
-                                <div class="pg-tags"></div>
-                            </div>
-                        </article>
-                        <article class="pg-card" data-cat="6" data-tags="Deep learning" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/projects/neural_networks.webp" loading="lazy" alt="Deep-Learning &amp; Natural Language Processing"></div>
-                            <div class="pg-body">
-                                <p class="pg-eyebrow">Academic</p>
-                                <h3>Deep-Learning &amp; Natural Language Processing</h3>
-                                <p class="pg-desc">Development of entity detectors, image classifiers, text-extractors, text-summarizers, chatbots, form-fillers, text-preprocessors and more.</p>
-                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Deep learning" aria-pressed="false">Deep learning</button></div>
                             </div>
                         </article>
                     </div>
