@@ -115,6 +115,12 @@ const models = [
         Face_Led: "RGB",
         Lidar: "Livox Mid360",
     },
+    {
+        src: "assets/agibot_a3_ultra.glb",
+        title: "AgiBot A3 Ultra",
+        robot_type: "Bi-Pedal",
+        degrees_of_freedom: "31 + dexterous hands",
+    },
     { src: "assets/inspire_hands.glb", title: "Inspire Hands" },
     { src: "assets/spot.glb", title: "Boston Dynamics Spot" },
     { src: "assets/kuka.glb", title: "Kuka Robotic Arm" },
@@ -148,9 +154,13 @@ const models = [
         const tile = () => {
             const b = document.createElement("button");
             b.type = "button"; b.className = "r3-tile";
-            b.innerHTML = '<small></small><model-viewer auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan shadow-intensity="1" exposure="1.25" environment-image="neutral" loading="lazy"></model-viewer><span></span>';
+            b.innerHTML = '<small></small><model-viewer autoplay camera-target="auto auto auto" field-of-view="auto" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan shadow-intensity="1" exposure="1.25" environment-image="neutral" loading="lazy"></model-viewer><span></span>';
             return b;
         };
+        // Once a robot has loaded, frame it on its own bounding box so it sits in the middle.
+        const frame = (v) => { try { v.updateFraming && v.updateFraming(); v.jumpCameraToGoal && v.jumpCameraToGoal(); } catch (_) {} };
+        const onLoad = () => frame(heroMV);
+        heroMV.addEventListener("load", onLoad);
         const tilesL = Array.from({ length: SIDE }, tile), tilesR = Array.from({ length: SIDE }, tile);
         tilesL.forEach((t) => left.appendChild(t)); tilesR.forEach((t) => right.appendChild(t));
         let i = 0, timer = 0, hovering = false, onScreen = true;
@@ -167,6 +177,10 @@ const models = [
         function show(k) {
             const n = models.length; i = (k + n) % n;
             const m = models[i];
+            // Re-centre every robot: drop any orbit/target left over from dragging the previous one.
+            heroMV.setAttribute("camera-target", "auto auto auto");
+            heroMV.setAttribute("camera-orbit", "auto auto auto");
+            heroMV.setAttribute("field-of-view", "auto");
             heroMV.setAttribute("src", m.src); heroMV.setAttribute("alt", m.title);
             eyebrow.textContent = `${kindOf(m)} · ${String(i + 1).padStart(2, "0")} / ${n}`;
             title.textContent = m.title;
@@ -198,7 +212,7 @@ const models = [
 
         state = {
             dispose() {
-                clearTimeout(timer); io.disconnect();
+                clearTimeout(timer); io.disconnect(); heroMV.removeEventListener("load", onLoad);
                 root.removeEventListener("click", onClick); root.removeEventListener("keydown", onKey);
                 root.removeEventListener("pointerenter", enter); root.removeEventListener("pointerleave", leave);
                 left.innerHTML = ""; right.innerHTML = "";

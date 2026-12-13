@@ -3720,3 +3720,13 @@ body.pg-lock { overflow: hidden; }
 .r3-chips span { border: 0; background: none; padding: 0; border-radius: 0; font: inherit; color: inherit; white-space: nowrap; }
 .r3-chips b { color: #7fa2cf; font-weight: 600; margin-right: 4px; }
 .r3-chips em { color: rgba(255, 255, 255, 0.25); font-style: normal; margin: 0 8px; }
+/* 3D robots: keep the spec readout inside the stage on every width (wraps, never runs off screen) */
+.r3-hero { min-width: 0; }
+.r3-chips { min-width: 0; max-width: 100%; overflow-wrap: anywhere; max-height: 30%; overflow-y: auto; scrollbar-width: thin; }
+.r3-chips span { white-space: normal; }
+.r3-chips em { margin: 0 6px; }
+.r3-stage { display: flex; justify-content: center; align-items: stretch; }
+.r3-stage model-viewer { flex: 1 1 auto; }
+@media (max-width: 900px) { .r3-chips { font-size: 11px; padding: 4px 14px 14px; } .r3-head { padding: 14px 56px 4px; } .r3-title { font-size: 19px; } }
+/* 3D robots: no scrollbar on the readout; the robot viewer shrinks instead so all specs fit */
+.r3-chips { max-height: none; overflow: visible; }
