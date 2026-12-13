@@ -3714,3 +3714,9 @@ body.pg-lock { overflow: hidden; }
     .r3-col { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 150px; }
     .r3-stage { margin: 0 48px; }
 }
+.r3, .r3 * { text-align: left; } .r3-head, .r3-head * , .r3-chips { text-align: center; }
+/* 3D robots: specs as one monospace readout line (replaces the pills) */
+.r3-chips { display: block; text-align: center; padding: 4px 24px 18px; font: 500 12px "IBM Plex Mono", ui-monospace, monospace; line-height: 1.9; color: #d6e3f3; }
+.r3-chips span { border: 0; background: none; padding: 0; border-radius: 0; font: inherit; color: inherit; white-space: nowrap; }
+.r3-chips b { color: #7fa2cf; font-weight: 600; margin-right: 4px; }
+.r3-chips em { color: rgba(255, 255, 255, 0.25); font-style: normal; margin: 0 8px; }

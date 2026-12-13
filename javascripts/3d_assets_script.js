@@ -170,7 +170,7 @@ const models = [
             heroMV.setAttribute("src", m.src); heroMV.setAttribute("alt", m.title);
             eyebrow.textContent = `${kindOf(m)} · ${String(i + 1).padStart(2, "0")} / ${n}`;
             title.textContent = m.title;
-            chips.innerHTML = specsOf(m).map(([key, v]) => `<span><b>${esc(key)}:</b> ${esc(v)}</span>`).join("");
+            chips.innerHTML = specsOf(m).map(([key, v]) => `<span><b>${esc(key.toUpperCase())}</b> ${esc(v)}</span>`).join('<em aria-hidden="true">│</em>');
             tilesL.forEach((t, j) => fill(t, (i - SIDE + j + n) % n));
             tilesR.forEach((t, j) => fill(t, (i + 1 + j) % n));
             root.querySelector(".r3-head").classList.remove("r3-in"); void root.offsetWidth; root.querySelector(".r3-head").classList.add("r3-in");
