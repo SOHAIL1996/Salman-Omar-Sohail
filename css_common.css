@@ -3730,3 +3730,15 @@ body.pg-lock { overflow: hidden; }
 @media (max-width: 900px) { .r3-chips { font-size: 11px; padding: 4px 14px 14px; } .r3-head { padding: 14px 56px 4px; } .r3-title { font-size: 19px; } }
 /* 3D robots: no scrollbar on the readout; the robot viewer shrinks instead so all specs fit */
 .r3-chips { max-height: none; overflow: visible; }
+/* Projects: extra detail shown only in the pop-up */
+.pg-grid .pg-more { display: none; }
+.pg-modal .pg-more { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(27, 54, 93, 0.12); text-align: left; }
+.pg-more h4 { margin: 0 0 6px; font: 600 11px "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #1B365D; }
+.pg-more ul { margin: 0 0 10px; padding-left: 18px; font-size: 14px; line-height: 1.55; }
+.pg-more li { margin: 2px 0; }
+.pg-stack { margin: 0 0 8px; font-size: 13.5px; }
+.pg-stack b { font: 600 11px "Inter", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #1B365D; margin-right: 6px; }
+.pg-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.pg-links a { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(27, 54, 93, 0.25); color: #1B365D; text-decoration: none; }
+.pg-links a:hover { background: #1B365D; color: #fff; }
+.pg-card .pg-desc::after { content: ""; }

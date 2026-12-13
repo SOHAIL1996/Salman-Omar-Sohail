@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=6.9.4">
+    <link rel="stylesheet" href="css_common.css?v=6.9.5">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -132,6 +132,7 @@
                                 <p class="pg-desc">After almost two years of development, a clean, reliable, browser-based interface for operating, monitoring, integrating, and extending robotic systems across mobile robots, quadrupeds, and humanoids. Designed to be platform-agnostic with hooks for client-specific modules. Footage shown is sped up 8&times; from a local test setup.</p>
                                 <ul class="pg-bullets"><li>ROS 2-based integration</li><li>Nav2 navigation (indoor &amp; outdoor)</li><li>MoveIt2 manipulation support</li><li>SLAM, mapping, localization, costmap viz</li><li>Patrol routes, waypoint missions, no-go zones</li><li>LLM-based interaction &amp; integration workflows</li><li>Live camera streams, audio, 3D model viz</li><li>Telemetry: battery, sensors, motors, GPS, network</li><li>Remote control, e-stop, release controls</li><li>Custom modules for client-specific integrations</li></ul>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button><button type="button" class="pg-tag" data-tag="SLAM" aria-pressed="false">SLAM</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button><button type="button" class="pg-tag" data-tag="LLM" aria-pressed="false">LLM</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>Browser operator console over HTTP/WebSocket to drive, monitor and control robots</li><li>Command multiplexer that arbitrates joystick, web and autonomy by priority and timeout, with an e-stop lock on top</li><li>Deployment layer that installs and manages each robot&#x27;s systemd services, with live status in the browser</li><li>The same setup also ships as Docker containers, one per service</li><li>Offline, auto-generated source documentation</li><li>Robot-agnostic: drivers and sensors stay in robot packages and plug in through configuration</li></ul><p class="pg-stack"><b>Stack</b> ROS 2 · Python · Rust · JavaScript · Docker · systemd</p></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="0" data-tags="ROS2|Nav2|LiDAR|GPS|Teleop|Web UI" tabindex="0">
@@ -141,6 +142,7 @@
                                 <h3>Unitree G1 Humanoid</h3>
                                 <p class="pg-desc">ROS2 integration for G1 humanoid with live teleoperation from a browser dashboard — real-time 3D digital twin, LiDAR point-cloud viz, Nav2 navigation, GPS waypoints, and joint-level control.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Teleop" aria-pressed="false">Teleop</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>High-level base driver with joint-state, odometry and IMU publishers</li><li>Arm control down to individual joints</li><li>Livox Mid360 LiDAR with scan conversion, plus Intel RealSense D435 depth camera</li><li>SLAM, odometry navigation and map navigation</li><li>Text-to-speech, LED control and a command multiplexer</li><li>Web server dashboard and Steam Deck teleoperation</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/g1/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> G1 documentation</a></p></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="2" data-tags="ROS2|Nav2|MoveIt2|LiDAR|Depth camera" tabindex="0">
@@ -150,6 +152,7 @@
                                 <h3>Dual-Arm Mobile Manipulation Platform</h3>
                                 <p class="pg-desc">ROS2 Jazzy stack for Clearpath Ridgeback with dual xARM850, Robotiq 2F-140 grippers, and 3-axis rig. MoveIt2 motion planning, Nav2 navigation, Ouster LiDAR, ZED2i integration.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="Depth camera" aria-pressed="false">Depth camera</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>Gazebo simulation and RViz2 digital twin</li><li>Teleop, SLAM, odometry navigation and map navigation</li><li>Dual xARM850 bring-up with trajectory testing</li><li>Sensor drivers for Ouster and front/rear Hokuyo LiDARs, RealSense camera and pan-tilt</li></ul></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="4" data-tags="MoveIt2|Depth camera" tabindex="0">
@@ -168,6 +171,7 @@
                                 <h3>ROVO3 Tracked Robot Platform</h3>
                                 <p class="pg-desc">ROS2 Jazzy tracked robot with CAN bus (500kbps), IMU fusion odometry, web interface with 3D GLTF viz, VNC streaming, Nav2 integration.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="CAN bus" aria-pressed="false">CAN bus</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>v1.0 (Oct 2025): platform control, robot description, RViz2, controller + twist mux, web interface</li><li>v2.0 (Dec 2025): full port to ROS 2 Jazzy and Gazebo control</li></ul></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="3" data-tags="Nav2|SLAM|LiDAR|GPS|Web UI" tabindex="0">
@@ -222,6 +226,7 @@
                                 <h3>Humanoid Logistics Demo</h3>
                                 <p class="pg-desc">Unitree H1/G1 ROS2 drivers with Livox LiDAR, GPS waypoints, Steamdeck teleop, RL locomotion deployment, web dashboards.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Teleop" aria-pressed="false">Teleop</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>H1 high-level driver with joint-state and IMU publishers, cmd_vel control</li><li>Arm control down to individual joints</li><li>Ouster LiDAR with KISS-ICP LiDAR odometry; RealSense D435</li><li>Command multiplexer, web server and auto-start on boot</li><li>Gazebo Fortress simulation</li><li>v2.0 (Sep 2025): URDFs for H1 and H1-2, GPS package, ZED2i, D435i and Emlid M2 models</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/h1/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> H1 documentation</a></p></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="2" data-tags="ROS2|MoveIt2" tabindex="0">
@@ -249,6 +254,7 @@
                                 <h3>Inspire Dexterous Hand</h3>
                                 <p class="pg-desc">ROS2 Humble drivers for 6-DOF hand. Modbus/RS485 communication, position/force/speed control, calibration procedures.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>ROS package that talks to the hand directly over its serial port</li><li>Action control and live hand status</li><li>Persistent parameter setting and calibration routines</li><li>Debugging tools for bring-up</li></ul></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="1" data-tags="ROS2|LiDAR|GPS|Gazebo|Teleop" tabindex="0">
@@ -276,6 +282,7 @@
                                 <h3>Quadruped ROS Ecosystem (QRE)</h3>
                                 <p class="pg-desc">Unitree A1/Go1/Go2/B1/B2 drivers. CHAMP controllers, LIO-SAM SLAM, Nav2, Open Manipulator, Gazebo sim, online docs.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="SLAM" aria-pressed="false">SLAM</button><button type="button" class="pg-tag" data-tag="Gazebo" aria-pressed="false">Gazebo</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>One ROS wrapper family covering Unitree A1, B1, Go1, Go2/Go2-W and B2</li><li>Each with drivers, description, bring-up, visualisation, control and navigation</li><li>Published user documentation for each robot</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/a1/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> A1 docs</a><a href="https://www.docs.quadruped.de/projects/go1/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> Go1 docs</a><a href="https://www.docs.quadruped.de/projects/go2/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> Go2 docs</a><a href="https://www.docs.quadruped.de/projects/b2/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> B2 docs</a></p></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="1" data-tags="ROS2|LiDAR|GPS" tabindex="0">
@@ -285,6 +292,7 @@
                                 <h3>Go2 EDU Mobile Platform</h3>
                                 <p class="pg-desc">ROS2 Foxy/Humble integration for Unitree Go2. Livox Mid360, GPS waypoint nav, Steamdeck controller, AprilTag detection.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>High-level driver for Go2 and Go2-W with joint-state, odometry and IMU publishers</li><li>Light, volume and gait-selection control</li><li>Built-in LiDAR and camera, plus Livox Mid360 and RealSense D435i add-ons</li><li>SLAM, odometry navigation and map navigation</li><li>Isaac Sim and Gazebo simulation</li><li>Arm add-ons: Open Manipulator X and D1</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/go2/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> Go2 documentation</a></p></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="1" data-tags="ROS2|LiDAR|Web UI" tabindex="0">
@@ -294,6 +302,7 @@
                                 <h3>B2/B2-W Industrial Quadruped</h3>
                                 <p class="pg-desc">ROS2 Humble stack for Unitree B2 series. Livox LiDAR, web dashboard, multi-machine ROS setup, industrial inspection applications.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>Hardware interface on Unitree SDK 2.0</li><li>LiDAR, cameras, GPS and IMU integration; Livox Mid360</li><li>Dynamixel pan-tilt and Unitree Z1 arm</li><li>EKF localisation, twist-mux teleop, Nav2 with SLAM</li><li>Web remote-operation interface and Gazebo Fortress simulation</li><li>Installable system services for start-up on boot</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/b2/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> B2 documentation</a></p></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="3" data-tags="Nav2|LiDAR|Web UI" tabindex="0">
@@ -303,6 +312,7 @@
                                 <h3>Ridgeback Omnidirectional Base</h3>
                                 <p class="pg-desc">Clearpath Ridgeback R100 integration. Nav2 navigation, Ouster LiDAR, mecanum drive control, web interface, URDF modeling.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>Gazebo simulation and RViz2 visualisation</li><li>Teleop, SLAM, odometry navigation and map navigation</li><li>Shared base for the xARM850 and UR5e manipulation platforms</li></ul></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="3" data-tags="ROS2|MoveIt2" tabindex="0">
@@ -312,6 +322,7 @@
                                 <h3>Dingo Indoor Mobile Robot</h3>
                                 <p class="pg-desc">Clearpath Dingo D100 with Piper arm integration. ROS2 Jazzy, MoveIt2, indoor navigation, web-based control interface.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>ROS 2 Jazzy package with Gazebo simulation and RViz2</li><li>Teleop, SLAM, odometry navigation and map navigation</li><li>AgileX PiPER arm integration with MoveIt</li></ul></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="3" data-tags="ROS2|Nav2|LiDAR|GPS|CAN bus|Web UI" tabindex="0">
@@ -321,6 +332,7 @@
                                 <h3>AgileX Hunter 2.0 Platform</h3>
                                 <p class="pg-desc">ROS2 Humble integration for AgileX Hunter. CAN bus driver, Ouster LiDAR, uBlox GPS, Nav2 navigation, web dashboard.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="CAN bus" aria-pressed="false">CAN bus</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>Hunter driver with IMU publisher</li><li>Ouster LiDAR and RealSense D435i</li><li>Description, bring-up, visualisation and control</li><li>SLAM plus navigation templates</li><li>Web server dashboard with system and console views</li></ul></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="3" data-tags="ROS2|LiDAR|GPS|Web UI" tabindex="0">
@@ -330,6 +342,7 @@
                                 <h3>Husky A300 Multi-Unit Platform</h3>
                                 <p class="pg-desc">Clearpath Husky A300 with advanced sensor suite. ROS2 Jazzy, Fixposition GPS, multi-LiDAR setup, web interface.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>Gazebo simulation</li><li>Fixposition GNSS integration</li><li>Teleop, visualisation and RQT tooling</li><li>Network setup and Cyclone DDS tuning for multiple units</li></ul></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="3" data-tags="Nav2|Gazebo" tabindex="0">
@@ -348,6 +361,7 @@
                                 <h3>UR5e Mobile Manipulation</h3>
                                 <p class="pg-desc">Universal Robots UR5e on Ridgeback. ROS2 Jazzy driver, MoveIt2, Robotiq gripper, lift mechanism, pan-tilt camera.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>UR5e + Robotiq 2F-85 driver</li><li>Lift and pan-tilt drivers</li><li>Ouster plus front and rear Hokuyo LiDARs; RealSense camera</li><li>RViz digital twin</li><li>Multi-machine ROS setup (host and client)</li></ul></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="4" data-tags="ROS2" tabindex="0">
@@ -357,6 +371,7 @@
                                 <h3>Open Manipulator Integration</h3>
                                 <p class="pg-desc">ROBOTIS Open Manipulator on Go1/Go2 quadruped. ROS2 Foxy drivers, Dynamixel control, mobile manipulation demos.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>Go1 ROS wrapper extended with the ROBOTIS Open Manipulator</li><li>Go1 base driver, camera, control, odometry and map navigation</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/go1/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> Go1 documentation</a></p></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="5" data-tags="ROS2|Gazebo" tabindex="0">
@@ -384,6 +399,7 @@
                                 <h3>Go1 EDU Research Platform</h3>
                                 <p class="pg-desc">Unitree Go1 with ROS1/ROS2 bridge. CHAMP gait controller, RSLidar integration, multi-machine setup, Gazebo sim.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="Gazebo" aria-pressed="false">Gazebo</button></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>Base driver, description, camera and bring-up</li><li>Visualisation and control</li><li>Odometry navigation and map navigation</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/go1/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> Go1 documentation</a></p></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="1" data-tags="ROS2" tabindex="0">
