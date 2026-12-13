@@ -3742,3 +3742,40 @@ body.pg-lock { overflow: hidden; }
 .pg-links a { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(27, 54, 93, 0.25); color: #1B365D; text-decoration: none; }
 .pg-links a:hover { background: #1B365D; color: #fff; }
 .pg-card .pg-desc::after { content: ""; }
+
+/* =========================================================
+   MOBILE (≤ 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+    /* Justified text leaves wide gaps on narrow screens */
+    .text-spec { text-align: left; }
+
+    /* Shared header: full profile on the Profile page only; a compact name row everywhere else */
+    html:not([data-page="index"]) .header-content { padding-top: 6px; }
+    html:not([data-page="index"]) .header-grid {
+        display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; text-align: left;
+        padding-left: 52px; /* clear the menu button */
+    }
+    html:not([data-page="index"]) .profile-image { width: 64px; height: 64px; margin: 0; }
+    html:not([data-page="index"]) .profile-image img { width: 64px; height: 64px; }
+    html:not([data-page="index"]) .hero-text .gif-title { font-size: 1.25rem; margin: 0; text-align: left; }
+    html:not([data-page="index"]) .hero-text .mini-title { font-size: .62rem; margin: 2px 0 0; text-align: left; }
+    html:not([data-page="index"]) .hero-pitch,
+    html:not([data-page="index"]) .profile-cta,
+    html:not([data-page="index"]) .profile-stats,
+    html:not([data-page="index"]) #scrollingImages { display: none; }
+
+    /* Projects: filters scroll with the page; categories and tech tags become single swipeable rows */
+    .pg-side { position: static; }
+    .pg-cats, .pg-techs {
+        display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; width: 100%;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+    }
+    .pg-cats::-webkit-scrollbar, .pg-techs::-webkit-scrollbar { display: none; }
+    .pg-cats > *, .pg-techs > * { flex: 0 0 auto; }
+
+    /* Wide tables scroll sideways instead of squeezing */
+    .text-spec table { display: block; overflow-x: auto; }
+}
+.pg-cats { display: contents; }
+@media (max-width: 768px) { .pg-cats { display: flex; } }

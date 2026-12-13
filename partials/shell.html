@@ -1,0 +1,63 @@
+    <!-- Shared top of page: edit partials/shell.html, then run python3 scripts/build.py.
+         Opens .global-overlay and <main>; each page closes them after its footer. -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Theme Toggle Button -->
+    <button id="themeToggle" class="theme-toggle">
+        <i class="fa-solid fa-moon"></i>
+        <span class="theme-toggle-label">Dark</span>
+    </button>
+
+    <div class="global-overlay">
+
+        <!-- Navigation Bar -->
+        <div id="navbar"></div>
+        <canvas id="circuitCanvas"></canvas>
+
+        <main class="main-panel" id="main-content" tabindex="-1">
+            <!-- Header Section -->
+            <div>
+                <div class="header-content">
+                    <div class="header-grid header-grid--home">
+                        <div class="profile-image">
+                            <img src="media/profile/sohail.webp" alt="Salman Omar Sohail" width="612" height="642" fetchpriority="high">
+                        </div>
+                        <div class="hero-text">
+                            <h1 class="gif-title">Salman Omar Sohail</h1>
+                            <h2 class="mini-title">Robotics Systems Engineer</h2>
+                            <p class="hero-pitch">I bring up humanoids, quadrupeds and mobile manipulators and get them
+                                working for real customers. Senior Robotics Engineer at Grid Dynamics, leading a team of six.</p>
+                            <div class="profile-cta">
+                                <a class="cta-button cta-button--primary" href="https://www.linkedin.com/in/salman-omar-sohail/" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i> Contact
+                                </a>
+                                <a class="cta-button" href="https://github.com/SOHAIL1996" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- At-a-glance stats -->
+                    <div class="profile-stats" aria-label="At a glance">
+                        <div class="stat">
+                            <span class="stat-value"><span data-years-since="2021-07">5</span>+</span>
+                            <span class="stat-label">Years in industrial robotics</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">30+</span>
+                            <span class="stat-label">Robot platforms</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">60+</span>
+                            <span class="stat-label">Sensors integrated</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">6</span>
+                            <span class="stat-label">Engineers in my team</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrolling Section -->
+            <div id="scrollingImages"></div>

@@ -15,16 +15,19 @@ page still works as a standalone document (progressive enhancement).
     (this.pages[route] = this.pages[route] || []).push(mod);
   };
 
-  const VER = "6.9.1";
+  // Single site version, written into every page by scripts/build.py (from the VERSION file).
+  const VER = (document.querySelector('meta[name="site-version"]') || {}).content || "dev";
   const THREE_JS = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
 
   // Per-route assets to lazy-load (in order). Local scripts get the cache-bust query.
   const ROUTES = {
+    // @routes  (generated from PAGES in scripts/build.py; do not edit by hand)
     "index.html": { css: [], js: ["javascripts/skills_script.js", THREE_JS, "javascripts/handson_gallery.js", { src: "javascripts/model_scripts.js", module: true }, "javascripts/3d_assets_script.js"] },
     "experience.html": { css: [], js: ["javascripts/experience_duration.js", "javascripts/timeline_anim.js"] },
-    "robot_deployment.html": { css: [], js: ["javascripts/deployment_globe.js", "javascripts/rubric_script.js"] },
     "academia.html": { css: [], js: ["javascripts/pdf/pdf.min.js", "javascripts/pdf/pdf_viewer.js", "javascripts/timeline_anim.js"] },
     "projects.html": { css: [], js: ["javascripts/projects_grid.js"] },
+    "robot_deployment.html": { css: [], js: ["javascripts/deployment_globe.js", "javascripts/rubric_script.js"] },
+    // /@routes
   };
 
   const loadedScripts = new Set();
@@ -140,6 +143,7 @@ page still works as a standalone document (progressive enhancement).
     main.innerHTML = newMain.innerHTML;
     if (doc.title) document.title = doc.title;
     currentRoute = route;
+    document.documentElement.dataset.page = route.replace(/\.html$/, "");
 
     if (push) history.pushState({ route }, "", url.href);
     window.scrollTo(0, 0);

@@ -1,0 +1,33 @@
+    <!-- Shared head: edit partials/head.html, then run python3 scripts/build.py -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="site-version" content="{{version}}">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <meta name="author" content="Salman Omar Sohail">
+    <meta property="og:title" content="{{og_title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp">
+
+    <!-- Fonts and icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css_common.css?v={{version}}">
+
+    <!-- Page name on <html data-page>, set before first paint so CSS can adapt the shared header (the SPA router updates it) -->
+    <script>document.documentElement.dataset.page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");</script>
+
+    <!-- Shared scripts -->
+    <script src="javascripts/theme_toggle.js?v={{version}}"></script>
+    <script src="javascripts/common_script.js?v={{version}}" defer></script>
+    <script src="javascripts/spa_router.js?v={{version}}" defer></script>
+    <script src="javascripts/circuitry_background.js?v={{version}}" defer></script>
+
+    <!-- Page scripts (PAGES in scripts/build.py) -->
+    {{page_scripts}}
+    {{head_extra}}

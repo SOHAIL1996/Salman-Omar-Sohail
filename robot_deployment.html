@@ -2,57 +2,54 @@
 <html lang="en">
 
 <head>
+<!-- @head -->
+    <!-- Shared head: edit partials/head.html, then run python3 scripts/build.py -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="site-version" content="7.1">
     <title>Deployments and Robot Rubric — Salman Omar Sohail</title>
-    <meta name="description" content="Interactive map of robot deployments by Salman Omar Sohail across multiple countries and projects.">
+    <meta name="description" content="Rotating globe of robot deployments by Salman Omar Sohail across multiple countries and projects, plus a rubric rating every robot platform.">
     <meta name="author" content="Salman Omar Sohail">
     <meta property="og:title" content="Robot Deployments — Salman Omar Sohail">
-    <meta property="og:description" content="Interactive map of robot deployments by Salman Omar Sohail across multiple countries and projects.">
+    <meta property="og:description" content="Rotating globe of robot deployments by Salman Omar Sohail across multiple countries and projects, plus a rubric rating every robot platform.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp">
 
-    <link rel="stylesheet" href="css_common.css?v=6.9.5">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
-
-    <!-- Dancing script Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
-
-    <!-- Outfit Font -->
+    <!-- Fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css_common.css?v=7.1">
 
-    <!-- Font Awesome  -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Page name on <html data-page>, set before first paint so CSS can adapt the shared header (the SPA router updates it) -->
+    <script>document.documentElement.dataset.page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");</script>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Shared scripts -->
+    <script src="javascripts/theme_toggle.js?v=7.1"></script>
+    <script src="javascripts/common_script.js?v=7.1" defer></script>
+    <script src="javascripts/spa_router.js?v=7.1" defer></script>
+    <script src="javascripts/circuitry_background.js?v=7.1" defer></script>
 
-    <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=6.6"></script>
-    <script src="javascripts/common_script.js?v=6.8" defer></script>
-    <script src="javascripts/spa_router.js?v=6.9" defer></script>
-    <script src="javascripts/deployment_globe.js?v=6.9" defer></script>
-    <script src="javascripts/circuitry_background.js?v=6.6" defer></script>
-    <script src="javascripts/rubric_script.js?v=6.6" defer></script>
+    <!-- Page scripts (PAGES in scripts/build.py) -->
+    <script src="javascripts/deployment_globe.js?v=7.1" defer></script>
+    <script src="javascripts/rubric_script.js?v=7.1" defer></script>
+    
+<!-- /@head -->
 </head>
 
 <body>
+<!-- @shell -->
+    <!-- Shared top of page: edit partials/shell.html, then run python3 scripts/build.py.
+         Opens .global-overlay and <main>; each page closes them after its footer. -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Theme Toggle Button -->
     <button id="themeToggle" class="theme-toggle">
         <i class="fa-solid fa-moon"></i>
         <span class="theme-toggle-label">Dark</span>
     </button>
-
-    <!-- Background Media -->
-    <!-- <div class="background-media">
-        <img src="media/wallpaper/wallpaper.webp" alt="Background Media" loading="lazy">
-    </div> -->
 
     <div class="global-overlay">
 
@@ -108,6 +105,7 @@
 
             <!-- Scrolling Section -->
             <div id="scrollingImages"></div>
+<!-- /@shell -->
         
             <div class="world-map-section">
                 <h1 class="section-heading">ROBOT DEPLOYMENTS</h1>
@@ -734,19 +732,16 @@
             </div>
             </section>
 
-            <!-- Page Navigation -->
+<!-- @footer -->
+            <!-- Shared footer: edit partials/footer.html, then run python3 scripts/build.py -->
             <div class="page-navigation">
-                <a class="nav-button prev" href="projects.html"><i class="fa-solid fa-arrow-left"
-                        style="padding-right: 15px;"></i> Projects</a>
-                <a class="nav-button next" href="index.html"> Home <i class="fa-solid fa-arrow-right"
-                        style="padding-left: 10px;"></i></a>
+                <a class="nav-button prev" href="projects.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Projects</a>
+                <a class="nav-button next" href="index.html">Home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-
-            <!-- Footer -->
             <footer class="footer">
                 <p>&copy; Salman Omar Sohail 2026 <br> Desktop Version</p>
             </footer>
-
+<!-- /@footer -->
         </main>
     </div>
 

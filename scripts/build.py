@@ -132,7 +132,10 @@ def build(check=False):
 
     router = ROOT / "javascripts" / "spa_router.js"
     rt = router.read_text()
-    rnew = re.sub(r"(// @routes\n).*?(\n\s*// /@routes)", lambda m: m.group(1) + routes_js(v) + m.group(2), rt, flags=re.S)
+    rpat = re.compile(r"(// @routes[^\n]*).*?(\n[ \t]*// /@routes)", re.S)
+    if not rpat.search(rt):
+        raise SystemExit("spa_router.js: missing // @routes ... // /@routes markers")
+    rnew = rpat.sub(lambda m: m.group(1) + "\n" + routes_js(v) + m.group(2), rt, count=1)
     if rnew != rt:
         changed.append("javascripts/spa_router.js")
         if not check:

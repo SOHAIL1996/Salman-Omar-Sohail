@@ -23,6 +23,34 @@
 2. [Property-Based Testing in Simulation for Verifying Robot Action Execution in Tabletop Manipulation](https://github.com/SOHAIL1996/Automatic_Test_Generation_For_Robot_Self_Examination)
 
 
+## Site structure
+
+```text
+index.html, experience.html, academia.html, projects.html, robot_deployment.html   pages (edit content directly)
+skills.html, rubric.html     redirects so old links keep working
+partials/                    shared pieces
+  head.html                  <head>: meta, fonts, shared scripts          -> written into each page by build.py
+  shell.html                 skip link, theme button, nav mount, profile header -> written into each page
+  footer.html                prev/next buttons and footer                -> written into each page
+  navbar.html, topbar.html, scrolling_images.html   fetched at runtime by javascripts/common_script.js
+VERSION                      site version (cache-busting ?v=, sidebar label, SPA router)
+scripts/build.py             syncs partials, page scripts and VERSION into the pages and the SPA router
+css_common.css               all styles
+javascripts/                 page and shared scripts; vendor/ and pdf/ hold third-party code
+assets/                      3D models (.glb) and map data
+media/                       images and videos
+```
+
+Each page keeps its shared parts between marker comments (`<!-- @head -->`, `<!-- @shell -->`,
+`<!-- @footer -->`); do not edit inside them by hand. Page titles, descriptions, scripts and the
+prev/next order live in `PAGES` at the top of `scripts/build.py`.
+
+```bash
+python3 scripts/build.py           # after editing a partial, PAGES or VERSION
+python3 scripts/build.py --bump    # new release: 7.0 -> 7.1, rewrite every ?v=
+python3 scripts/build.py --check   # fails if a page is out of date
+```
+
 ## Test Server
 
 ```bash

@@ -2,8 +2,11 @@
 <html lang="en">
 
 <head>
+<!-- @head -->
+    <!-- Shared head: edit partials/head.html, then run python3 scripts/build.py -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="site-version" content="7.1">
     <title>Salman Omar Sohail — Robotics Systems Engineer</title>
     <meta name="description" content="Portfolio of Salman Omar Sohail, a Robotics Systems Engineer delivering humanoid, quadruped, and mobile-manipulator deployments across industry, research, and academia.">
     <meta name="author" content="Salman Omar Sohail">
@@ -12,38 +15,38 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp">
 
-    <link rel="stylesheet" href="css_common.css?v=6.9.5">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
-
-    <!-- Dancing script Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
-
-    <!-- Outfit Font -->
+    <!-- Fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css_common.css?v=7.1">
 
-    <!-- Font Awesome  -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Page name on <html data-page>, set before first paint so CSS can adapt the shared header (the SPA router updates it) -->
+    <script>document.documentElement.dataset.page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");</script>
 
-    <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=6.6"></script>
-    <script src="javascripts/common_script.js?v=6.8" defer></script>
-    <script src="javascripts/spa_router.js?v=6.9" defer></script>
-    <script src="javascripts/skills_script.js?v=6.6" defer></script>
+    <!-- Shared scripts -->
+    <script src="javascripts/theme_toggle.js?v=7.1"></script>
+    <script src="javascripts/common_script.js?v=7.1" defer></script>
+    <script src="javascripts/spa_router.js?v=7.1" defer></script>
+    <script src="javascripts/circuitry_background.js?v=7.1" defer></script>
+
+    <!-- Page scripts (PAGES in scripts/build.py) -->
+    <script src="javascripts/skills_script.js?v=7.1" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="javascripts/handson_gallery.js?v=6.6" defer></script>
-    <!-- <script src="javascripts/troll_script.js?v=6.6" defer></script> -->
-    <script type="module" src="javascripts/model_scripts.js?v=6.6"></script>
-    <script type="text/javascript" src="javascripts/3d_assets_script.js?v=6.9.4" defer></script>
-    <script src="javascripts/circuitry_background.js?v=6.6" defer></script>
+    <script src="javascripts/handson_gallery.js?v=7.1" defer></script>
+    <script type="module" src="javascripts/model_scripts.js?v=7.1"></script>
+    <script src="javascripts/3d_assets_script.js?v=7.1" defer></script>
+    
+<!-- /@head -->
 </head>
 
 <body>
+<!-- @shell -->
+    <!-- Shared top of page: edit partials/shell.html, then run python3 scripts/build.py.
+         Opens .global-overlay and <main>; each page closes them after its footer. -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Theme Toggle Button -->
     <button id="themeToggle" class="theme-toggle">
@@ -105,6 +108,7 @@
 
             <!-- Scrolling Section -->
             <div id="scrollingImages"></div>
+<!-- /@shell -->
 
             <!-- 3D robot closeup (moved from Projects; javascripts/3d_assets_script.js) -->
             <div class="text-spec closeup-3d">
@@ -347,7 +351,7 @@
                             <li data-src="media/robots/mmp_ur5e.png" data-cap="Ridgeback UR5e"></li>
                             <li data-src="media/practical_experience/ridgebackxarm.webp" data-cap="Ridgeback xArm"></li>
                             <li data-src="media/practical_experience/hsr.drawio.webp" data-cap="Toyota HSR Robot"></li>
-                        <li data-src="media/practical_experience/dingo.webp" data-cap="Clearpath Dingo"></li>
+                        <li data-src="media/robots/dingo_d_xarm.webp" data-cap="Clearpath Dingo"></li>
                         </ul>
                         <header class="ho-head"><span class="ho-set">Mobile manipulators</span><span class="ho-count"><b>01</b> / 05</span></header>
                         <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/husky_mmp.drawio.webp" alt="Husky xARM" loading="lazy"></div>
@@ -357,7 +361,7 @@
                         <ul class="ho-items" hidden>
                             <li data-src="media/gifs/posters/rhx.webp" data-anim="media/gifs/rhx.webp" data-cap="Ridgeback xARM MMP"></li>
                             <li data-src="media/gifs/posters/mmp.webp" data-anim="media/gifs/mmp.webp" data-cap="Ridgeback UR5e MMP"></li>
-                            <li data-src="media/gifs/posters/dingo-d.webp" data-anim="media/gifs/dingo-d.webp" data-cap="Dingo-D MMP"></li>
+                            <li data-src="media/gifs/posters/dingo_d_hd.webp" data-anim="media/gifs/dingo_d_hd.webp" data-cap="Dingo-D MMP"></li>
                             <li data-src="media/gifs/posters/hsr.webp" data-anim="media/gifs/hsr.webp" data-cap="HSR Robot Task"></li>
                         </ul>
                         <header class="ho-head"><span class="ho-set">Mobile manipulation</span><span class="ho-count"><b>01</b> / 04</span></header>
@@ -381,17 +385,16 @@
                 </div>
             </div>
 
-            <!-- Page Navigation -->
+<!-- @footer -->
+            <!-- Shared footer: edit partials/footer.html, then run python3 scripts/build.py -->
             <div class="page-navigation">
-                <a class="nav-button prev" href="https://www.linkedin.com/in/salman-omar-sohail/"><i
-                        class="fa-solid fa-envelope" style="padding-right: 15px;"></i> Contact</a>
-                <a class="nav-button next" href="experience.html">Experience <i class="fa-solid fa-arrow-right"
-                        style="padding-left: 10px;"></i></a>
+                <a class="nav-button prev" href="https://www.linkedin.com/in/salman-omar-sohail/"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</a>
+                <a class="nav-button next" href="experience.html">Experience <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <!-- Footer -->
             <footer class="footer">
                 <p>&copy; Salman Omar Sohail 2026 <br> Desktop Version</p>
             </footer>
+<!-- /@footer -->
         </main>
     </div>
 </body>

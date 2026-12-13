@@ -3,6 +3,9 @@ Software License Agreement (BSD)
 @author  Salman Omar Sohail
 */
 
+// Site version from <meta name="site-version"> (set by scripts/build.py from the VERSION file).
+window.SPA_VERSION = (document.querySelector('meta[name="site-version"]') || {}).content || "dev";
+
 /* ---- SPA registry & shell helpers (shared by spa_router.js and page scripts) ---- */
 window.SPA = window.SPA || {};
 window.SPA.pages = window.SPA.pages || {};
@@ -19,7 +22,7 @@ window.SPA.injectScrollingImages = function () {
     mount.innerHTML = window.SPA._scrollingHTML;
     return;
   }
-  fetch("scrolling_images.html?v=6.0.1")
+  fetch("partials/scrolling_images.html?v=" + window.SPA_VERSION)
     .then((r) => r.text())
     .then((html) => {
       window.SPA._scrollingHTML = html;
@@ -215,7 +218,7 @@ window.addEventListener("spa:navigated", function () {
     // Load topbar (date · location · local time)
     const topbarMount = document.getElementById("topbar");
     if (topbarMount) {
-      fetch("topbar.html")
+      fetch("partials/topbar.html?v=" + window.SPA_VERSION)
         .then((r) => r.text())
         .then((html) => {
           // Replace the mount wrapper so `.topbar` becomes a direct body child;
@@ -252,11 +255,13 @@ window.addEventListener("spa:navigated", function () {
     }
 
     // Load navbar
-    fetch("navbar.html?v=6.8")
+    fetch("partials/navbar.html?v=" + window.SPA_VERSION)
       .then((response) => response.text())
       .then((html) => {
         const nav = document.getElementById("navbar");
         nav.innerHTML = html;
+        const ver = nav.querySelector(".version-num");
+        if (ver) ver.textContent = "v" + window.SPA_VERSION;
         window.SPA.setActiveNavLink();
 
         // --- Mobile navigation (off-canvas hamburger drawer) ---

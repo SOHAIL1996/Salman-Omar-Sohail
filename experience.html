@@ -2,8 +2,11 @@
 <html lang="en">
 
 <head>
+<!-- @head -->
+    <!-- Shared head: edit partials/head.html, then run python3 scripts/build.py -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="site-version" content="7.1">
     <title>Experience — Salman Omar Sohail</title>
     <meta name="description" content="Industrial and research robotics experience: deployments, roles, and responsibilities across humanoid, mobile, and manipulator platforms.">
     <meta name="author" content="Salman Omar Sohail">
@@ -12,48 +15,41 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp">
 
-    <link rel="stylesheet" href="css_common.css?v=6.9.5">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
-
-    <!-- Dancing script Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
-
-    <!-- Outfit Font -->
+    <!-- Fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css_common.css?v=7.1">
 
-    <!-- Font Awesome  -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Page name on <html data-page>, set before first paint so CSS can adapt the shared header (the SPA router updates it) -->
+    <script>document.documentElement.dataset.page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");</script>
 
-    <!-- GPS MAP -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Shared scripts -->
+    <script src="javascripts/theme_toggle.js?v=7.1"></script>
+    <script src="javascripts/common_script.js?v=7.1" defer></script>
+    <script src="javascripts/spa_router.js?v=7.1" defer></script>
+    <script src="javascripts/circuitry_background.js?v=7.1" defer></script>
 
-    <!-- Javascript -->
-    <script src="javascripts/theme_toggle.js?v=6.6"></script>
-    <script src="javascripts/common_script.js?v=6.8" defer></script>
-    <script src="javascripts/spa_router.js?v=6.9" defer></script>
-    <script src="javascripts/circuitry_background.js?v=6.6" defer></script>
-    <script src="javascripts/experience_duration.js?v=6.6" defer></script>
-    <script src="javascripts/timeline_anim.js?v=6.6" defer></script>
+    <!-- Page scripts (PAGES in scripts/build.py) -->
+    <script src="javascripts/experience_duration.js?v=7.1" defer></script>
+    <script src="javascripts/timeline_anim.js?v=7.1" defer></script>
+    
+<!-- /@head -->
 </head>
 
 <body>
+<!-- @shell -->
+    <!-- Shared top of page: edit partials/shell.html, then run python3 scripts/build.py.
+         Opens .global-overlay and <main>; each page closes them after its footer. -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Theme Toggle Button -->
     <button id="themeToggle" class="theme-toggle">
         <i class="fa-solid fa-moon"></i>
         <span class="theme-toggle-label">Dark</span>
     </button>
-
-    <!-- Background Media -->
-    <!-- <div class="background-media">
-        <img src="media/wallpaper/wallpaper.webp" alt="Background Media" loading="lazy">
-    </div> -->
 
     <div class="global-overlay">
 
@@ -109,6 +105,7 @@
 
             <!-- Scrolling Section -->
             <div id="scrollingImages"></div>
+<!-- /@shell -->
 
             <div class="text-spec">
                 <h1 class="section-heading">INDUSTRIAL EXPERIENCE</h1>
@@ -1017,19 +1014,16 @@
                 </div>
             </div>
 
-            <!-- Page Navigation -->
+<!-- @footer -->
+            <!-- Shared footer: edit partials/footer.html, then run python3 scripts/build.py -->
             <div class="page-navigation">
-                <a class="nav-button prev" href="index.html"><i class="fa-solid fa-arrow-left"
-                        style="padding-right: 15px;"></i> Home</a>
-                <a class="nav-button next" href="academia.html">Academia <i class="fa-solid fa-arrow-right"
-                        style="padding-left: 10px;"></i></a>
+                <a class="nav-button prev" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Profile</a>
+                <a class="nav-button next" href="academia.html">Academia <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-
-            <!-- Footer -->
             <footer class="footer">
                 <p>&copy; Salman Omar Sohail 2026 <br> Desktop Version</p>
             </footer>
-
+<!-- /@footer -->
         </main>
     </div>
 
