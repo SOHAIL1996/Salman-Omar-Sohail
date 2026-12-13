@@ -3852,11 +3852,11 @@ details.platforms > table { margin: 0 0 6px; }
 
 /* Company and university logos: files are cropped to the logo (media/logos/*_logo_crop.webp);
    a fixed tile keeps square and wide logos visually balanced */
-.experience-container img {
+.experience-container > img {
     width: 120px; height: 64px; padding: 6px; box-sizing: border-box; object-fit: contain;
     border-radius: 12px; background: #fff; border: 1px solid rgba(27, 54, 93, 0.1);
 }
-@media (max-width: 768px) { .experience-container img { width: 96px; height: 54px; } }
+@media (max-width: 768px) { .experience-container > img { width: 96px; height: 54px; } }
 
 /* Academia: academic project cards and course work */
 .ap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; text-align: left; }
@@ -3891,5 +3891,5 @@ details.platforms > table { margin: 0 0 6px; }
 @media (max-width: 600px) { .ap-grid { grid-template-columns: 1fr; } .cw-card { flex-wrap: wrap; } .cw-card a { margin-left: 0; } }
 .ap-media--diagram { background: #fff; } .ap-media--diagram .ap-bg { display: none; } .ap-media--diagram img { padding: 8px; box-sizing: border-box; }
 /* Logo tiles a little wider so wordmarks (e.g. Grid Dynamics) read clearly */
-.experience-container img { width: 150px; height: 64px; padding: 8px 10px; }
-@media (max-width: 768px) { .experience-container img { width: 120px; height: 54px; } }
+.experience-container > img { width: 150px; height: 64px; padding: 8px 10px; }
+@media (max-width: 768px) { .experience-container > img { width: 120px; height: 54px; } }
