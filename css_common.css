@@ -3399,3 +3399,66 @@ tr:has(td[rowspan])+tr:not(:has(td[rowspan])) td {
 .sk-group[data-area="Hardware"] .sk-chip .sk-dots b { color: #d3d8de; }
 .sk-group[data-area="Hardware"] .sk-head small { color: #6b7682; }
 .sk-key-hw { color: #55606d; border-color: #c4cbd3; }
+
+/* =========================================================
+   SIDEBAR: two boxes. Solid navy brand box (logo, version,
+   search) on top, separate glass box for the page links.
+   ========================================================= */
+.side-nav {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-right: none;
+    box-shadow: none;
+    padding: 12px 10px 12px 12px;
+    gap: 12px;
+}
+
+.side-nav .nav-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 14px 16px;
+    background: linear-gradient(180deg, #1f3e69, #132744);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    box-shadow: 0 8px 22px -10px rgba(10, 22, 40, 0.65);
+}
+
+.side-nav .nav-brand .logo-container {
+    display: block;
+}
+
+.side-nav .nav-search {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.side-nav .nav-search #navSearch {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.side-nav .nav-links {
+    padding: 8px 0;
+    background: rgba(27, 54, 93, 0.42);
+    -webkit-backdrop-filter: blur(10px) saturate(1.4);
+    backdrop-filter: blur(10px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    box-shadow: 0 8px 22px -12px rgba(10, 22, 40, 0.5);
+    overflow: hidden;
+}
+
+.side-nav .nav-links li:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+    .side-nav {
+        background: rgba(19, 39, 68, 0.35);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        padding-top: 60px;
+    }
+}

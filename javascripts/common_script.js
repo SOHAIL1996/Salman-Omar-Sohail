@@ -251,7 +251,7 @@ window.addEventListener("spa:navigated", function () {
     }
 
     // Load navbar
-    fetch("navbar.html")
+    fetch("navbar.html?v=6.7")
       .then((response) => response.text())
       .then((html) => {
         const nav = document.getElementById("navbar");
