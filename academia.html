@@ -6,7 +6,7 @@
     <!-- Shared head: edit partials/head.html, then run python3 scripts/build.py -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="site-version" content="7.5">
+    <meta name="site-version" content="7.7">
     <title>Academia — Salman Omar Sohail</title>
     <meta name="description" content="Academic background, publications, theses, and research contributions in robotics and autonomous systems.">
     <meta name="author" content="Salman Omar Sohail">
@@ -22,21 +22,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="css_common.css?v=7.5">
+    <link rel="stylesheet" href="css_common.css?v=7.7">
 
     <!-- Page name on <html data-page>, set before first paint so CSS can adapt the shared header (the SPA router updates it) -->
     <script>document.documentElement.dataset.page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");</script>
 
     <!-- Shared scripts -->
-    <script src="javascripts/theme_toggle.js?v=7.5"></script>
-    <script src="javascripts/common_script.js?v=7.5" defer></script>
-    <script src="javascripts/spa_router.js?v=7.5" defer></script>
-    <script src="javascripts/circuitry_background.js?v=7.5" defer></script>
+    <script src="javascripts/theme_toggle.js?v=7.7"></script>
+    <script src="javascripts/common_script.js?v=7.7" defer></script>
+    <script src="javascripts/spa_router.js?v=7.7" defer></script>
+    <script src="javascripts/circuitry_background.js?v=7.7" defer></script>
 
     <!-- Page scripts (PAGES in scripts/build.py) -->
-    <script src="javascripts/pdf/pdf.min.js?v=7.5" defer></script>
-    <script src="javascripts/pdf/pdf_viewer.js?v=7.5" defer></script>
-    <script src="javascripts/timeline_anim.js?v=7.5" defer></script>
+    <script src="javascripts/pdf/pdf.min.js?v=7.7" defer></script>
+    <script src="javascripts/pdf/pdf_viewer.js?v=7.7" defer></script>
+    <script src="javascripts/timeline_anim.js?v=7.7" defer></script>
     <script defer>
         window.addEventListener("DOMContentLoaded", function () {
             if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "javascripts/pdf/pdf.worker.min.js";
@@ -244,55 +244,73 @@
                 <h1 class="section-heading">ACADEMIC PROJECTS</h1>
                 <hr class="horizontal-line">
 
-                <div class="academic-projects-grid">
-                    <div class="academic-project">
-                        <h6>PROPERTY-BASED TESTING: FORMALIZED ROBOTIC TESTING FOR STANDARD COMPLIANCE</h6>
-                        <p>R&D that automates robotic standards validation through simulated testing, verifying compliance,
-                        identifying missing functionalities and software bugs in heterogeneous robots (Master Thesis).</p>
-                    </div>
-
-                    <div class="academic-project">
-                        <h6>FUNCTIONAL NEAR-INFRARED SPECTROSCOPY (FNIRS) TAP DETECTION</h6>
-                        <p>Functional near-infrared spectroscopy (fNIRS) detected finger taps from brain with a 92% test
-                        accuracy using Deep Neural Network.</p>
-                    </div>
-
-                    <div class="academic-project">
-                        <h6>OSMOSIS FAULT-TOLERANT SYSTEM</h6>
-                        <p>Implementation of a fault-tolerant manager that detects errors within the Summit XL robot and
-                        executes the recovery process during a mission around an airport.</p>
-                    </div>
-
-                    <div class="academic-project">
-                        <h6>TOYOTA HSR TESTING FRAMEWORK</h6>
-                        <p>Research and development of automated property-based testing for the Toyota HSR robot's perception,
-                        manipulation, and navigation stacks.</p>
-                    </div>
-
-                    <div class="academic-project">
-                        <h6>INTELLIGENT WINDING MACHINE AS A FLEXIBLE MANUFACTURING SYSTEM</h6>
-                        <p>Design and fabrication of an automated wireless coil-winding machine for stator coils of 70cc
-                        motorcycles (Bachelor's Project).</p>
-                    </div>
-
-                    <div class="academic-project">
-                        <h6>DEEP-LEARNING & NATURAL LANGUAGE PROCESSING</h6>
-                        <p>Development of entity detectors, image classifiers, text-extractors, text-summarizers, chatbots,
-                        form-fillers, test-suites, 3D spatial imitators, text pre-processors, predictive control etc.</p>
-                    </div>
+                <div class="ap-grid">
+                    <article class="ap-card">
+                        <div class="ap-media ap-media--diagram"><img src="media/projects/pbt_overview.webp" alt="" loading="lazy" aria-hidden="true" class="ap-bg"><img src="media/projects/pbt_overview.webp" alt="Property-based testing for robot standard compliance" loading="lazy"></div>
+                        <div class="ap-body">
+                            <p class="ap-kind">Master's thesis</p>
+                            <h3>Property-based testing for robot standard compliance</h3>
+                            <p>Automates the validation of robotic standards through simulated testing: checks compliance, and surfaces missing functionality and software bugs across heterogeneous robots.</p>
+                            <div class="ap-links"><span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> IEEE CASE 2023</span><a href="https://github.com/SOHAIL1996/property_based_tester" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></div>
+                        </div>
+                    </article>
+                    <article class="ap-card">
+                        <div class="ap-media"><img src="media/gifs/posters/hsr.webp" alt="" loading="lazy" aria-hidden="true" class="ap-bg"><img src="media/gifs/posters/hsr.webp" alt="Toyota HSR testing framework" loading="lazy"></div>
+                        <div class="ap-body">
+                            <p class="ap-kind">Research project</p>
+                            <h3>Toyota HSR testing framework</h3>
+                            <p>Automated property-based testing of the Toyota Human Support Robot's perception, manipulation and navigation stacks in Gazebo simulation.</p>
+                            <div class="ap-links"><span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> IEEE ECMR 2021</span><a href="https://github.com/SOHAIL1996/Automatic_Test_Generation_For_Robot_Self_Examination" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></div>
+                        </div>
+                    </article>
+                    <article class="ap-card">
+                        <div class="ap-media"><img src="media/projects/summitxl.webp" alt="" loading="lazy" aria-hidden="true" class="ap-bg"><img src="media/projects/summitxl.webp" alt="Osmosis fault-tolerant system" loading="lazy"></div>
+                        <div class="ap-body">
+                            <p class="ap-kind">Fault tolerance</p>
+                            <h3>Osmosis fault-tolerant system</h3>
+                            <p>A fault-tolerant manager for the Robotnik Summit XL that detects errors during an airport patrol mission and runs the recovery process.</p>
+                            
+                        </div>
+                    </article>
+                    <article class="ap-card">
+                        <div class="ap-media"><img src="media/projects/fnirs.webp" alt="" loading="lazy" aria-hidden="true" class="ap-bg"><img src="media/projects/fnirs.webp" alt="fNIRS finger-tap detection" loading="lazy"></div>
+                        <div class="ap-body">
+                            <p class="ap-kind">Brain–computer interface</p>
+                            <h3>fNIRS finger-tap detection</h3>
+                            <p>A deep neural network that detects finger taps from functional near-infrared spectroscopy (fNIRS) brain signals, reaching 92% test accuracy.</p>
+                            
+                        </div>
+                    </article>
+                    <article class="ap-card">
+                        <div class="ap-media"><img src="media/projects/neural_networks.webp" alt="" loading="lazy" aria-hidden="true" class="ap-bg"><img src="media/projects/neural_networks.webp" alt="Deep learning and NLP" loading="lazy"></div>
+                        <div class="ap-body">
+                            <p class="ap-kind">Machine learning</p>
+                            <h3>Deep learning and NLP</h3>
+                            <p>Entity detectors, image classifiers, text extraction and summarisation, chatbots, form-fillers, 3D spatial imitation and predictive control.</p>
+                            
+                        </div>
+                    </article>
+                    <article class="ap-card">
+                        <div class="ap-media"><img src="media/projects/iwm.jpg" alt="" loading="lazy" aria-hidden="true" class="ap-bg"><img src="media/projects/iwm.jpg" alt="Intelligent winding machine" loading="lazy"></div>
+                        <div class="ap-body">
+                            <p class="ap-kind">Bachelor's project</p>
+                            <h3>Intelligent winding machine</h3>
+                            <p>Design and fabrication of an automated, wireless coil-winding machine for the stator coils of 70cc motorcycles, built as a flexible manufacturing system.</p>
+                            
+                        </div>
+                    </article>
                 </div>
-            </div>
             <!-- Academic Projects -->
 
             <!-- Course Work -->
             <div class="text-spec">
                 <h1 class="section-heading">COURSE WORK</h1>
                 <hr class="horizontal-line">
-                <div>
-                    <h6> C++ Nanodegree</h6>
+                <div class="cw-card">
+                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                    <div><b>C++ Nanodegree</b><span>Udacity</span></div>
+                    <a href="https://www.udacity.com/certificate/e/5ae85238-3d13-11ef-a503-0b1ae6781f03" target="_blank" rel="noopener">View certificate <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                 </div>
-                <a href="https://www.udacity.com/certificate/e/5ae85238-3d13-11ef-a503-0b1ae6781f03">Udacity | C++
-                    Nanodegree</a>
             </div>
             <!-- Course Work -->
 
