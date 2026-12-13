@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=6.8.2">
+    <link rel="stylesheet" href="css_common.css?v=6.9.1">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -33,13 +33,13 @@
     <!-- Javascript -->
     <script src="javascripts/theme_toggle.js?v=6.6"></script>
     <script src="javascripts/common_script.js?v=6.8" defer></script>
-    <script src="javascripts/spa_router.js?v=6.8" defer></script>
+    <script src="javascripts/spa_router.js?v=6.9" defer></script>
     <script src="javascripts/skills_script.js?v=6.6" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="javascripts/handson_gallery.js?v=6.6" defer></script>
     <!-- <script src="javascripts/troll_script.js?v=6.6" defer></script> -->
     <script type="module" src="javascripts/model_scripts.js?v=6.6"></script>
-    <script type="text/javascript" src="javascripts/3d_assets_script.js?v=6.8" defer></script>
+    <script type="text/javascript" src="javascripts/3d_assets_script.js?v=6.9" defer></script>
     <script src="javascripts/circuitry_background.js?v=6.6" defer></script>
 </head>
 
@@ -108,22 +108,24 @@
 
             <!-- 3D robot closeup (moved from Projects; javascripts/3d_assets_script.js) -->
             <div class="text-spec closeup-3d">
-                <div id="model-info">
-                    <h2 id="model-title">Mobile Manipulation Platform Ridgeback UR5e</h2>
-                    <div id="model-details"></div>
-                </div>
-
-                <div class="carousel-container">
-                    <div id="carousel">
+                <section class="r3" id="robots3d" aria-label="3D models of robots I have worked with" tabindex="0">
+                    <div class="r3-col r3-left"></div>
+                    <div class="r3-hero">
+                        <div class="r3-head">
+                            <p class="r3-eyebrow"></p>
+                            <h2 class="r3-title"></h2>
+                        </div>
+                        <div class="r3-stage">
+                            <model-viewer camera-controls disable-zoom auto-rotate rotation-per-second="18deg"
+                                interaction-prompt="none" shadow-intensity="1" exposure="1.25"
+                                environment-image="neutral" loading="eager"></model-viewer>
+                        </div>
+                        <div class="r3-chips"></div>
+                        <button type="button" class="r3-btn r3-prev" aria-label="Previous robot"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button type="button" class="r3-btn r3-next" aria-label="Next robot"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                     </div>
-                    <!-- Navigation Buttons -->
-                    <button onclick="navigateCarousel('prev')" class="carousel-nav-btn prev">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button onclick="navigateCarousel('next')" class="carousel-nav-btn next">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
+                    <div class="r3-col r3-right"></div>
+                </section>
             </div>
 
             <!-- Profile Section -->

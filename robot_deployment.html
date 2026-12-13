@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=6.8.2">
+    <link rel="stylesheet" href="css_common.css?v=6.9.1">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -30,19 +30,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <!-- GPS MAP -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
-        </script>
 
     <!-- Javascript -->
     <script src="javascripts/theme_toggle.js?v=6.6"></script>
     <script src="javascripts/common_script.js?v=6.8" defer></script>
-    <script src="javascripts/spa_router.js?v=6.8" defer></script>
-    <script src="javascripts/gps_points.js?v=6.6" defer></script>
+    <script src="javascripts/spa_router.js?v=6.9" defer></script>
+    <script src="javascripts/deployment_globe.js?v=6.9" defer></script>
     <script src="javascripts/circuitry_background.js?v=6.6" defer></script>
     <script src="javascripts/rubric_script.js?v=6.6" defer></script>
 </head>
@@ -118,7 +112,17 @@
             <div class="world-map-section">
                 <h1 class="section-heading">ROBOT DEPLOYMENTS</h1>
                 <hr class="horizontal-line">
-                <div id="experience-map"></div>
+                <div class="dg-stats" aria-label="Deployment summary">
+                    <div><b>18</b><span>Countries</span></div>
+                    <div><b>4</b><span>Regions</span></div>
+                    <div><b>19</b><span>Deployment sites</span></div>
+                </div>
+                <div id="experience-map" class="dg" role="img"
+                    aria-label="Rotating globe of robot deployments in Germany, United Arab Emirates, United States, Italy, Australia, Brazil, Liechtenstein, Denmark, France, Switzerland, Egypt, Canada, Belgium, China, Norway, Finland, United Kingdom and Austria">
+                    <canvas></canvas>
+                    <div class="dg-tip" hidden></div>
+                    <p class="dg-hint">Drag to rotate · hover a country</p>
+                </div>
             </div>
 
             <!-- Rubric (merged from rubric.html) -->

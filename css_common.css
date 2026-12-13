@@ -3632,3 +3632,85 @@ body.pg-lock { overflow: hidden; }
 .pg-m { position: relative; z-index: 1; background: transparent; }
 .pg-card--feat .pg-m { background: transparent; }
 .pg-clip { z-index: 2; }
+
+/* =========================================================
+   DEPLOYMENT GLOBE (javascripts/deployment_globe.js)
+   ========================================================= */
+.dg-stats { display: flex; justify-content: center; gap: 40px; margin: 6px 0 4px; }
+.dg-stats div { text-align: center; }
+.dg-stats b { display: block; font: 700 34px "Outfit", sans-serif; color: #1B365D; line-height: 1; }
+.dg-stats span { font: 500 11px "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #5b7493; }
+#experience-map.dg {
+    position: relative; height: auto; min-height: 0; aspect-ratio: auto; box-shadow: none; background: transparent;
+    display: flex; flex-direction: column; align-items: center; margin: 0 auto 1rem; max-width: 640px;
+}
+.dg canvas { display: block; cursor: grab; touch-action: none; max-width: 100%; }
+.dg canvas:active { cursor: grabbing; }
+.dg:not(.dg-ready) { min-height: 420px; }
+.dg-tip {
+    position: absolute; pointer-events: none; background: #1B365D; color: #fff; font: 500 12.5px "Outfit", sans-serif;
+    padding: 5px 9px; border-radius: 7px; white-space: nowrap; z-index: 5;
+}
+.dg-tip[hidden] { display: none; }
+.dg-hint { font: 500 11.5px "Inter", sans-serif; letter-spacing: .06em; color: #8a97a6; margin: 6px 0 0; background: transparent; }
+
+/* =========================================================
+   3D ROBOTS (Profile): 3 | focus | 3 on a navy stage.
+   javascripts/3d_assets_script.js. Labels never overlay a model.
+   ========================================================= */
+.r3 {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr);
+    gap: 12px; height: 540px; outline: none;
+}
+.r3-col { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.r3-tile {
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto; text-align: left; min-height: 0;
+    border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.12); padding: 0; overflow: hidden; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 80%, #2c4f80, #132744 75%);
+    opacity: .86; transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+}
+.r3-tile:hover, .r3-tile:focus-visible { transform: scale(1.03); opacity: 1; box-shadow: 0 14px 28px -18px rgba(10, 22, 40, 0.8); outline: none; }
+.r3-tile small {
+    display: block; padding: 8px 10px 0; font: 600 9.5px "Inter", sans-serif; letter-spacing: .1em;
+    text-transform: uppercase; color: #a9c0dc;
+}
+.r3-tile span {
+    display: block; padding: 2px 10px 8px; font: 600 12.5px "Outfit", sans-serif; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.r3 model-viewer { width: 100%; height: 100%; min-height: 0; background: transparent; --poster-color: transparent; }
+.r3-tile model-viewer { pointer-events: none; }
+.r3-hero {
+    position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0;
+    border-radius: 22px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 85%, #2c4f80 0, #132744 55%, #0a1628 100%);
+    box-shadow: 0 22px 44px -26px rgba(10, 22, 40, 0.8);
+}
+.r3-head { padding: 16px 70px 4px; text-align: center; }
+.r3-eyebrow {
+    margin: 0 0 2px; font: 600 11px "Inter", sans-serif; letter-spacing: .14em; text-transform: uppercase;
+    color: #a9c0dc; background: transparent;
+}
+.r3-title { margin: 0; font: 600 23px "Outfit", sans-serif; color: #fff; letter-spacing: 0; text-transform: none; }
+.r3-head.r3-in { animation: r3in .45s ease both; }
+@keyframes r3in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.r3-stage { position: relative; min-height: 0; margin: 0 60px; }
+.r3-chips { padding: 6px 16px 16px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.r3-chips span {
+    font: 500 12px "Outfit", sans-serif; color: #d6e3f3; border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px; padding: 3px 10px; background: rgba(255, 255, 255, 0.06);
+}
+.r3-chips b { font-weight: 600; color: #fff; }
+.r3-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer;
+}
+.r3-btn:hover { background: #fff; color: #1B365D; }
+.r3-prev { left: 12px; }
+.r3-next { right: 12px; }
+@media (max-width: 900px) {
+    .r3 { grid-template-columns: 1fr; height: auto; }
+    .r3-hero { order: -1; height: 460px; }
+    .r3-col { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 150px; }
+    .r3-stage { margin: 0 48px; }
+}

@@ -1,6 +1,12 @@
-let carousel = null;
-let titleDisplay = null;
+/*
+Software License Agreement (BSD)
+@author  Salman Omar Sohail
 
+3D robot showcase on the Profile page: three robots in a column on each side and the
+selected one large in the middle (navy stage). Click a side robot to bring it to the
+centre; arrows step through all of them. Text never overlays a model: labels sit in
+their own rows above/below each viewer. <model-viewer> comes from javascripts/model_scripts.js.
+*/
 const models = [
     {
         src: "assets/mmp_ridgeback_dualxarm.glb",
@@ -114,286 +120,94 @@ const models = [
     { src: "assets/kuka.glb", title: "Kuka Robotic Arm" },
 ];
 
-let currentIndex = 0;
-let isTransitioning = false;
-let modelElements = [];
-
-// Calculate coverflow position for each model (infinite loop)
-function getCoverflowStyles(index, current, total) {
-    // Calculate shortest distance for infinite loop
-    let offset = index - current;
-
-    // Wrap around for infinite loop effect
-    if (offset > total / 2) {
-        offset -= total;
-    } else if (offset < -total / 2) {
-        offset += total;
+(function () {
+    "use strict";
+    const SIDE = 3; // robots per side column
+    const label = (k) => k.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+    const specsOf = (m) => Object.keys(m).filter((k) => k !== "src" && k !== "title").map((k) => [label(k), m[k]]);
+    function kindOf(m) {
+        const t = (m.title + " " + (m.robot_type || "")).toLowerCase();
+        if (/hand/.test(t)) return "Hands";
+        if (/arm|kuka/.test(t) && !/platform/.test(t)) return "Arms";
+        if (/manipulation/.test(t)) return "Mobile manipulators";
+        if (/bi-pedal|g1|h1/.test(t)) return "Humanoids";
+        if (/quadruped|spot|go2|b2/.test(t)) return "Quadrupeds";
+        if (/ascento/.test(t)) return "Wheel-legged";
+        return "Wheeled & tracked";
     }
+    const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-    const absOffset = Math.abs(offset);
+    let state = null;
 
-    // Base values
-    const spacing = 180; // Reduced horizontal spacing between items
-    const maxRotation = 25; // Max Y rotation for side items
-    const depthSpacing = 80; // Z depth for side items
+    function init() {
+        const root = document.getElementById("robots3d");
+        if (!root || state) return;
+        const heroMV = root.querySelector(".r3-stage model-viewer");
+        const eyebrow = root.querySelector(".r3-eyebrow"), title = root.querySelector(".r3-title"), chips = root.querySelector(".r3-chips");
+        const left = root.querySelector(".r3-left"), right = root.querySelector(".r3-right");
+        const tile = () => {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "r3-tile";
+            b.innerHTML = '<small></small><model-viewer auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan shadow-intensity="1" exposure="1.25" environment-image="neutral" loading="lazy"></model-viewer><span></span>';
+            return b;
+        };
+        const tilesL = Array.from({ length: SIDE }, tile), tilesR = Array.from({ length: SIDE }, tile);
+        tilesL.forEach((t) => left.appendChild(t)); tilesR.forEach((t) => right.appendChild(t));
+        let i = 0, timer = 0, hovering = false, onScreen = true;
 
-    let translateX = offset * spacing;
-    let translateZ = 0;
-    let rotateY = 0;
-    let scale = 1;
-    let opacity = 1;
-    let zIndex = total - absOffset;
+        function fill(t, k) {
+            const m = models[k];
+            t.dataset.pick = k;
+            t.setAttribute("aria-label", "Show " + m.title);
+            t.querySelector("small").textContent = kindOf(m);
+            t.querySelector("span").textContent = m.title;
+            const v = t.querySelector("model-viewer");
+            if (v.getAttribute("src") !== m.src) { v.setAttribute("src", m.src); v.setAttribute("alt", m.title); }
+        }
+        function show(k) {
+            const n = models.length; i = (k + n) % n;
+            const m = models[i];
+            heroMV.setAttribute("src", m.src); heroMV.setAttribute("alt", m.title);
+            eyebrow.textContent = `${kindOf(m)} · ${String(i + 1).padStart(2, "0")} / ${n}`;
+            title.textContent = m.title;
+            chips.innerHTML = specsOf(m).map(([key, v]) => `<span><b>${esc(key)}:</b> ${esc(v)}</span>`).join("");
+            tilesL.forEach((t, j) => fill(t, (i - SIDE + j + n) % n));
+            tilesR.forEach((t, j) => fill(t, (i + 1 + j) % n));
+            root.querySelector(".r3-head").classList.remove("r3-in"); void root.offsetWidth; root.querySelector(".r3-head").classList.add("r3-in");
+            restart();
+        }
+        function restart() { clearTimeout(timer); timer = setTimeout(() => { if (!hovering && onScreen && !document.hidden) show(i + 1); else restart(); }, 15000); }
 
-    if (offset === 0) {
-        // Center item
-        translateZ = 100;
-        scale = 1.3;
-        zIndex = total + 1;
-    } else if (offset < 0) {
-        // Left side items
-        rotateY = maxRotation;
-        translateZ = -depthSpacing * Math.min(absOffset, 3);
-        scale = Math.max(0.5, 0.85 - absOffset * 0.15);
-        opacity = Math.max(0.2, 0.5 - absOffset * 0.12);
-    } else {
-        // Right side items
-        rotateY = -maxRotation;
-        translateZ = -depthSpacing * Math.min(absOffset, 3);
-        scale = Math.max(0.5, 0.85 - absOffset * 0.15);
-        opacity = Math.max(0.2, 0.5 - absOffset * 0.12);
+        function onClick(e) {
+            const t = e.target.closest(".r3-tile"); if (t) return show(+t.dataset.pick);
+            if (e.target.closest(".r3-prev")) show(i - 1);
+            if (e.target.closest(".r3-next")) show(i + 1);
+        }
+        function onKey(e) {
+            if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
+            if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1); }
+        }
+        const enter = () => (hovering = true), leave = () => (hovering = false);
+        root.addEventListener("click", onClick);
+        root.addEventListener("keydown", onKey);
+        root.addEventListener("pointerenter", enter);
+        root.addEventListener("pointerleave", leave);
+        const io = new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; }, { threshold: 0.1 });
+        io.observe(root);
+        show(0);
+
+        state = {
+            dispose() {
+                clearTimeout(timer); io.disconnect();
+                root.removeEventListener("click", onClick); root.removeEventListener("keydown", onKey);
+                root.removeEventListener("pointerenter", enter); root.removeEventListener("pointerleave", leave);
+                left.innerHTML = ""; right.innerHTML = "";
+            },
+        };
     }
+    function teardown() { if (state) { state.dispose(); state = null; } }
 
-    // Hide items too far from center (show 2 on each side)
-    if (absOffset > 2) {
-        opacity = 0;
-        zIndex = 0;
-    }
-
-    return {
-        transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
-        opacity: opacity,
-        zIndex: zIndex
-    };
-}
-
-// Apply styles to all models
-function updateCarouselPositions() {
-    const total = models.length;
-
-    modelElements.forEach((element, index) => {
-        const styles = getCoverflowStyles(index, currentIndex, total);
-        element.style.transform = styles.transform;
-        element.style.opacity = styles.opacity;
-        element.style.zIndex = styles.zIndex;
-
-        // Only enable interaction on center item
-        if (index === currentIndex) {
-            element.setAttribute('camera-controls', '');
-            element.setAttribute('auto-rotate', '');
-            element.setAttribute('rotation-per-second', '20deg');
-        } else {
-            element.removeAttribute('camera-controls');
-            element.removeAttribute('auto-rotate');
-        }
-    });
-}
-
-// Initialize carousel
-function initializeCarousel() {
-    carousel.innerHTML = '';
-    modelElements = [];
-
-    // Create model viewers
-    models.forEach((model, index) => {
-        const modelViewer = document.createElement('model-viewer');
-        modelViewer.setAttribute('src', model.src);
-        modelViewer.setAttribute('camera-orbit', '45deg 75deg auto');
-        modelViewer.setAttribute('camera-target', 'auto auto auto');
-        modelViewer.setAttribute('field-of-view', '50deg');
-        modelViewer.setAttribute('min-field-of-view', '40deg');
-        modelViewer.setAttribute('max-field-of-view', '60deg');
-        modelViewer.setAttribute('min-camera-orbit', 'auto auto auto');
-        modelViewer.setAttribute('max-camera-orbit', 'auto auto auto');
-        modelViewer.setAttribute('environment-image', 'neutral');
-        modelViewer.setAttribute('shadow-intensity', '1');
-        modelViewer.setAttribute('exposure', '0.85');
-        modelViewer.setAttribute('interpolation-decay', '100');
-        modelViewer.setAttribute('interaction-prompt', 'none');
-        modelViewer.className = 'carousel-model';
-        modelViewer.id = `model-${index}`;
-
-        // Click handler for non-center items
-        modelViewer.addEventListener('click', () => {
-            if (index !== currentIndex) {
-                selectModel(index);
-            }
-        });
-
-        modelElements[index] = modelViewer;
-        carousel.appendChild(modelViewer);
-    });
-
-    // Create navigation buttons
-    createNavButtons();
-
-    // Initial positioning
-    updateCarouselPositions();
-
-    // Update title
-    updateTitle();
-}
-
-function createNavButtons() {
-    // Previous button
-    const prevBtn = document.createElement('button');
-    prevBtn.className = 'carousel-nav-btn prev';
-    prevBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>';
-    prevBtn.addEventListener('click', () => navigateCarousel('prev'));
-    carousel.appendChild(prevBtn);
-
-    // Next button
-    const nextBtn = document.createElement('button');
-    nextBtn.className = 'carousel-nav-btn next';
-    nextBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>';
-    nextBtn.addEventListener('click', () => navigateCarousel('next'));
-    carousel.appendChild(nextBtn);
-}
-
-function selectModel(index) {
-    if (isTransitioning || index === currentIndex) return;
-
-    isTransitioning = true;
-    currentIndex = index;
-
-    updateCarouselPositions();
-    updateTitle();
-
-    // Short transition lock
-    setTimeout(() => {
-        isTransitioning = false;
-    }, 350);
-}
-
-function navigateCarousel(direction) {
-    const totalModels = models.length;
-    let newIndex;
-
-    if (direction === 'next') {
-        newIndex = (currentIndex + 1) % totalModels;
-    } else {
-        newIndex = (currentIndex - 1 + totalModels) % totalModels;
-    }
-
-    selectModel(newIndex);
-}
-
-function updateTitle() {
-    titleDisplay.style.opacity = '0';
-    titleDisplay.style.transform = 'translateX(-10px)';
-    const detailsDisplay = document.getElementById('model-details');
-    detailsDisplay.style.opacity = '0';
-
-    setTimeout(() => {
-        const currentModel = models[currentIndex];
-        titleDisplay.textContent = currentModel.title;
-
-        // Build details HTML (exclude src and title from display)
-        let detailsHTML = '';
-        Object.keys(currentModel).forEach(key => {
-            if (key !== 'src' && key !== 'title') {
-                const label = key.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
-                detailsHTML += `<span class="detail-item"><span class="detail-label">${label}:</span><span class="detail-value">${currentModel[key]}</span></span>`;
-            }
-        });
-
-        detailsDisplay.innerHTML = detailsHTML;
-        titleDisplay.style.opacity = '1';
-        titleDisplay.style.transform = 'translateX(0)';
-        detailsDisplay.style.opacity = '1';
-    }, 150);
-}
-
-// ---- SPA-aware init / teardown ----
-let _carouselAbort = null;
-let _carouselInterval = null;
-
-function initCarousel() {
-    teardownCarousel();
-    carousel = document.getElementById("carousel");
-    titleDisplay = document.getElementById("model-title");
-    if (!carousel) return;
-
-    currentIndex = 0;
-    isTransitioning = false;
-    modelElements = [];
-
-    initializeCarousel();
-
-    _carouselAbort = new AbortController();
-    const signal = _carouselAbort.signal;
-
-    // Keyboard navigation
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-            navigateCarousel('prev');
-        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-            navigateCarousel('next');
-        }
-    }, { signal });
-
-    // Touch/swipe support
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let isDragging = false;
-
-    carousel.addEventListener('touchstart', (e) => {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        isDragging = true;
-    }, { passive: true, signal });
-
-    carousel.addEventListener('touchend', (e) => {
-        if (!isDragging) return;
-
-        const deltaX = touchStartX - e.changedTouches[0].clientX;
-        const deltaY = touchStartY - e.changedTouches[0].clientY;
-
-        if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
-            e.preventDefault();
-            navigateCarousel(deltaX > 0 ? 'next' : 'prev');
-        }
-
-        isDragging = false;
-    }, { passive: false, signal });
-
-    // Mouse wheel navigation with debounce
-    let wheelTimeout = null;
-    carousel.addEventListener('wheel', (e) => {
-        if (isTransitioning) return;
-        e.preventDefault();
-        if (wheelTimeout) return;
-        wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 250);
-        if (e.deltaX > 20 || e.deltaY > 20) {
-            navigateCarousel('next');
-        } else if (e.deltaX < -20 || e.deltaY < -20) {
-            navigateCarousel('prev');
-        }
-    }, { passive: false, signal });
-
-    // Auto-advance carousel every 20 seconds
-    _carouselInterval = setInterval(() => {
-        if (!isTransitioning) navigateCarousel('next');
-    }, 20000);
-}
-
-function teardownCarousel() {
-    if (_carouselAbort) { _carouselAbort.abort(); _carouselAbort = null; }
-    if (_carouselInterval) { clearInterval(_carouselInterval); _carouselInterval = null; }
-    if (carousel) carousel.innerHTML = '';
-}
-
-if (window.SPA && window.SPA.register) {
-    window.SPA.register('index.html', { init: initCarousel, teardown: teardownCarousel });
-}
-// Self-init on direct entry (content already present)
-if (document.getElementById('carousel')) initCarousel();
+    if (window.SPA && window.SPA.register) window.SPA.register("index.html", { init, teardown });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+})();
