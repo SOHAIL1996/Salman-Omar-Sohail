@@ -3779,3 +3779,81 @@ body.pg-lock { overflow: hidden; }
 }
 .pg-cats { display: contents; }
 @media (max-width: 768px) { .pg-cats { display: flex; } }
+
+/* =========================================================
+   v7.2 content layout: compact header off Profile, highlights, regions, platform toggles
+   ========================================================= */
+/* Shared header: full profile only on the Profile page; a compact name row elsewhere (all widths) */
+html:not([data-page="index"]) .header-grid {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; justify-content: start; gap: 16px; text-align: left;
+}
+html:not([data-page="index"]) .profile-image { width: 84px; height: 84px; margin: 0; }
+html:not([data-page="index"]) .profile-image img { width: 84px; height: 84px; }
+html:not([data-page="index"]) .hero-text .gif-title { font-size: 1.7rem; margin: 0; text-align: left; }
+html:not([data-page="index"]) .hero-text .mini-title { margin: 4px 0 0; text-align: left; }
+html:not([data-page="index"]) .hero-pitch,
+html:not([data-page="index"]) .profile-cta,
+html:not([data-page="index"]) .profile-stats,
+html:not([data-page="index"]) #scrollingImages { display: none; }
+
+.page-lede { font-size: 1.02rem; color: #3d5373; margin: 0 0 6px; }
+
+/* Profile highlights: one card per page */
+.highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; text-align: left; }
+.hl {
+    display: grid; grid-template-rows: auto auto 1fr; gap: 4px; padding: 16px; border-radius: 14px; text-decoration: none;
+    background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(27, 54, 93, 0.12); color: #1B365D;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.hl:hover { transform: translateY(-2px); border-color: rgba(27, 54, 93, 0.35); box-shadow: 0 14px 28px -20px rgba(10, 22, 40, .6); }
+.hl i { font-size: 18px; color: #2c4f80; }
+.hl b { font: 600 16px "Outfit", sans-serif; }
+.hl span { font-size: 13px; line-height: 1.45; color: #4a5f7c; }
+
+/* Deployment: countries by region */
+.dg-regions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; text-align: left; margin-top: 6px; }
+.dg-region { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(27, 54, 93, 0.12); }
+.dg-region h4 { margin: 0 0 8px; font: 600 11px "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #1B365D; }
+.dg-region h4 small { font-weight: 600; color: #7a8fab; margin-left: 4px; }
+.dg-region ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 14px; }
+.dg-region img { vertical-align: -2px; margin-right: 6px; border-radius: 2px; }
+
+/* Experience: robot tables folded behind a Platforms toggle */
+details.platforms { margin: 10px 0 4px; border: 1px solid rgba(27, 54, 93, 0.14); border-radius: 12px; background: rgba(255, 255, 255, 0.55); }
+details.platforms > summary {
+    cursor: pointer; list-style: none; padding: 9px 14px; font: 600 13px "Outfit", sans-serif; color: #1B365D;
+    display: flex; align-items: center; gap: 8px;
+}
+details.platforms > summary::-webkit-details-marker { display: none; }
+details.platforms > summary::after { content: "\f078"; font: 900 11px "Font Awesome 6 Free"; margin-left: auto; transition: transform .2s; }
+details.platforms[open] > summary::after { transform: rotate(180deg); }
+details.platforms > summary small { font-weight: 500; color: #7a8fab; }
+details.platforms > table { margin: 0 0 6px; }
+
+@media (max-width: 1100px) { .highlights, .dg-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) {
+    html:not([data-page="index"]) .header-grid { padding-left: 52px; gap: 12px; }
+    html:not([data-page="index"]) .profile-image, html:not([data-page="index"]) .profile-image img { width: 64px; height: 64px; }
+    html:not([data-page="index"]) .hero-text .gif-title { font-size: 1.25rem; }
+    html:not([data-page="index"]) .hero-text .mini-title { font-size: .62rem; margin: 2px 0 0; }
+}
+@media (max-width: 480px) { .highlights { grid-template-columns: 1fr; } }
+
+/* Robotic-arm icon (Font Awesome has none); inherits text colour like the fa- icons */
+.icon-arm {
+    display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; background: currentColor;
+    -webkit-mask: url("media/icons/robot_arm.svg") center / contain no-repeat; mask: url("media/icons/robot_arm.svg") center / contain no-repeat;
+}
+.hl .icon-arm { width: 22px; height: 22px; color: #2c4f80; }
+
+/* 3D showcase arrows: centre the chevron inside the circle */
+.r3-btn { display: grid; place-items: center; padding: 0; line-height: 1; font-size: 15px; }
+.r3-btn i { display: block; line-height: 1; }
+
+/* Company and university logos: files are cropped to the logo (media/logos/*_logo_crop.webp);
+   a fixed tile keeps square and wide logos visually balanced */
+.experience-container img {
+    width: 120px; height: 64px; padding: 6px; box-sizing: border-box; object-fit: contain;
+    border-radius: 12px; background: #fff; border: 1px solid rgba(27, 54, 93, 0.1);
+}
+@media (max-width: 768px) { .experience-container img { width: 96px; height: 54px; } }

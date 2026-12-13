@@ -253,7 +253,7 @@ its first image (the <img class="ho-fallback">) and the lightbox still works.
     state = null;
   }
 
-  if (window.SPA && window.SPA.register) window.SPA.register("index.html", { init, teardown });
+  if (window.SPA && window.SPA.register) window.SPA.register("robots.html", { init, teardown });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

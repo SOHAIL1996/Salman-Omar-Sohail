@@ -6,7 +6,7 @@
     <!-- Shared head: edit partials/head.html, then run python3 scripts/build.py -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="site-version" content="7.1">
+    <meta name="site-version" content="7.5">
     <title>Projects — Salman Omar Sohail</title>
     <meta name="description" content="Selected robotics projects spanning humanoid logistics demos, robotic bar automation, retail service bots, agricultural robotics, and more.">
     <meta name="author" content="Salman Omar Sohail">
@@ -22,19 +22,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="css_common.css?v=7.1">
+    <link rel="stylesheet" href="css_common.css?v=7.5">
 
     <!-- Page name on <html data-page>, set before first paint so CSS can adapt the shared header (the SPA router updates it) -->
     <script>document.documentElement.dataset.page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");</script>
 
     <!-- Shared scripts -->
-    <script src="javascripts/theme_toggle.js?v=7.1"></script>
-    <script src="javascripts/common_script.js?v=7.1" defer></script>
-    <script src="javascripts/spa_router.js?v=7.1" defer></script>
-    <script src="javascripts/circuitry_background.js?v=7.1" defer></script>
+    <script src="javascripts/theme_toggle.js?v=7.5"></script>
+    <script src="javascripts/common_script.js?v=7.5" defer></script>
+    <script src="javascripts/spa_router.js?v=7.5" defer></script>
+    <script src="javascripts/circuitry_background.js?v=7.5" defer></script>
 
     <!-- Page scripts (PAGES in scripts/build.py) -->
-    <script src="javascripts/projects_grid.js?v=7.1" defer></script>
+    <script src="javascripts/projects_grid.js?v=7.5" defer></script>
     
 <!-- /@head -->
 </head>
@@ -117,12 +117,12 @@
                         <span class="pg-count" aria-live="polite"></span>
                         <h4>Category</h4>
                         <div class="pg-cats" role="group" aria-label="Category">
-                        <button type="button" class="pg-cat" data-filter="all" aria-pressed="true"><span>All</span><small>40</small></button>
+                        <button type="button" class="pg-cat" data-filter="all" aria-pressed="true"><span>All</span><small>39</small></button>
                         <button type="button" class="pg-cat" data-filter="0" aria-pressed="false"><span><i class="fa-solid fa-person" aria-hidden="true"></i> Humanoids &amp; hands</span><small>4</small></button>
                         <button type="button" class="pg-cat" data-filter="1" aria-pressed="false"><span><i class="fa-solid fa-dog" aria-hidden="true"></i> Legged robots</span><small>9</small></button>
                         <button type="button" class="pg-cat" data-filter="2" aria-pressed="false"><span><i class="fa-solid fa-hand" aria-hidden="true"></i> Mobile manipulation</span><small>3</small></button>
                         <button type="button" class="pg-cat" data-filter="3" aria-pressed="false"><span><i class="fa-solid fa-truck-monster" aria-hidden="true"></i> Wheeled &amp; tracked</span><small>9</small></button>
-                        <button type="button" class="pg-cat" data-filter="4" aria-pressed="false"><span><i class="fa-solid fa-robot" aria-hidden="true"></i> Arms</span><small>5</small></button>
+                        <button type="button" class="pg-cat" data-filter="4" aria-pressed="false"><span><i class="icon-arm" aria-hidden="true"></i> Arms</span><small>4</small></button>
                         <button type="button" class="pg-cat" data-filter="5" aria-pressed="false"><span><i class="fa-solid fa-code" aria-hidden="true"></i> Software &amp; simulation</span><small>4</small></button>
                         <button type="button" class="pg-cat" data-filter="6" aria-pressed="false"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Academic</span><small>6</small></button>
                         </div>
@@ -323,13 +323,13 @@
                             </div>
                         </article>
                         <article class="pg-card" data-cat="3" data-tags="ROS2|MoveIt2" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/robots/dingo_d_xarm.webp" loading="lazy" alt="Dingo Indoor Mobile Robot"></div>
+                            <div class="pg-media"><img class="pg-m" src="media/robots/dingo_d_xarm_cut.webp" loading="lazy" alt="Clearpath Dingo D100 with UFactory xARM6 Lite"></div>
                             <div class="pg-body">
                                 <p class="pg-eyebrow">Wheeled &amp; tracked</p>
                                 <h3>Dingo Indoor Mobile Robot</h3>
-                                <p class="pg-desc">Clearpath Dingo D100 with Piper arm integration. ROS2 Jazzy, MoveIt2, indoor navigation, web-based control interface.</p>
+                                <p class="pg-desc">Clearpath Dingo D100 with UFactory xARM6 Lite arm integration. ROS2 Jazzy, MoveIt2, indoor navigation, web-based control interface.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button></div>
-                                <div class="pg-more"><h4>What I built</h4><ul><li>ROS 2 Jazzy package with Gazebo simulation and RViz2</li><li>Teleop, SLAM, odometry navigation and map navigation</li><li>AgileX PiPER arm integration with MoveIt</li></ul></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>ROS 2 Jazzy package with Gazebo simulation and RViz2</li><li>Teleop, SLAM, odometry navigation and map navigation</li><li>Arm integration with MoveIt: UFactory xARM6 Lite (pictured) and AgileX PiPER</li></ul></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="3" data-tags="ROS2|Nav2|LiDAR|GPS|CAN bus|Web UI" tabindex="0">
@@ -371,16 +371,6 @@
                                 <div class="pg-more"><h4>What I built</h4><ul><li>UR5e + Robotiq 2F-85 driver</li><li>Lift and pan-tilt drivers</li><li>Ouster plus front and rear Hokuyo LiDARs; RealSense camera</li><li>RViz digital twin</li><li>Multi-machine ROS setup (host and client)</li></ul></div>
                             </div>
                         </article>
-                        <article class="pg-card" data-cat="4" data-tags="ROS2" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/robots/go1_om_ortho.webp" loading="lazy" alt="Open Manipulator Integration"></div>
-                            <div class="pg-body">
-                                <p class="pg-eyebrow">Arms</p>
-                                <h3>Open Manipulator Integration</h3>
-                                <p class="pg-desc">ROBOTIS Open Manipulator on Go1/Go2 quadruped. ROS2 Foxy drivers, Dynamixel control, mobile manipulation demos.</p>
-                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button></div>
-                                <div class="pg-more"><h4>What I built</h4><ul><li>Go1 ROS wrapper extended with the ROBOTIS Open Manipulator</li><li>Go1 base driver, camera, control, odometry and map navigation</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/go1/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> Go1 documentation</a></p></div>
-                            </div>
-                        </article>
                         <article class="pg-card" data-cat="5" data-tags="ROS2|Gazebo" tabindex="0">
                             <div class="pg-media"><img class="pg-m" src="media/gifs/posters/rovo_gazebo.webp" data-pg-clip="media/gifs/rovo_gazebo.webp" loading="lazy" alt="Gazebo Simulation Environments"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
                             <div class="pg-body">
@@ -400,13 +390,13 @@
                             </div>
                         </article>
                         <article class="pg-card" data-cat="1" data-tags="ROS2|LiDAR|Gazebo" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/go1.webp" loading="lazy" alt="Go1 EDU Research Platform"></div>
+                            <div class="pg-media"><img class="pg-m" src="media/robots/go1_om_ortho.webp" loading="lazy" alt="Unitree Go1 with ROBOTIS Open Manipulator"></div>
                             <div class="pg-body">
                                 <p class="pg-eyebrow">Legged robots</p>
                                 <h3>Go1 EDU Research Platform</h3>
                                 <p class="pg-desc">Unitree Go1 with ROS1/ROS2 bridge. CHAMP gait controller, RSLidar integration, multi-machine setup, Gazebo sim.</p>
                                 <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="Gazebo" aria-pressed="false">Gazebo</button></div>
-                                <div class="pg-more"><h4>What I built</h4><ul><li>Base driver, description, camera and bring-up</li><li>Visualisation and control</li><li>Odometry navigation and map navigation</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/go1/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> Go1 documentation</a></p></div>
+                                <div class="pg-more"><h4>What I built</h4><ul><li>Base driver, description, camera and bring-up</li><li>Visualisation and control</li><li>Odometry navigation and map navigation</li><li>ROBOTIS Open Manipulator mounted on the Go1 for mobile manipulation demos</li></ul><p class="pg-links"><a href="https://www.docs.quadruped.de/projects/go1/html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> Go1 documentation</a></p></div>
                             </div>
                         </article>
                         <article class="pg-card" data-cat="1" data-tags="ROS2" tabindex="0">
@@ -428,7 +418,7 @@
                             </div>
                         </article>
                         <article class="pg-card" data-cat="4" data-tags="" tabindex="0">
-                            <div class="pg-media"><img class="pg-m" src="media/robots/panda.jpg" loading="lazy" alt="Franka Emika Research Arm"></div>
+                            <div class="pg-media"><img class="pg-m" src="media/robots/franka_panda_cut.webp" loading="lazy" alt="Franka Emika Research Arm"></div>
                             <div class="pg-body">
                                 <p class="pg-eyebrow">Arms</p>
                                 <h3>Franka Emika Research Arm</h3>
@@ -516,10 +506,10 @@
             <!-- Shared footer: edit partials/footer.html, then run python3 scripts/build.py -->
             <div class="page-navigation">
                 <a class="nav-button prev" href="academia.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Academia</a>
-                <a class="nav-button next" href="robot_deployment.html">Deployment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <a class="nav-button next" href="robots.html">Robots <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <footer class="footer">
-                <p>&copy; Salman Omar Sohail 2026 <br> Desktop Version</p>
+                <p>&copy; Salman Omar Sohail 2026</p>
             </footer>
 <!-- /@footer -->
             </main>

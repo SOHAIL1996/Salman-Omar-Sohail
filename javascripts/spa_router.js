@@ -22,11 +22,12 @@ page still works as a standalone document (progressive enhancement).
   // Per-route assets to lazy-load (in order). Local scripts get the cache-bust query.
   const ROUTES = {
     // @routes  (generated from PAGES in scripts/build.py; do not edit by hand)
-    "index.html": { css: [], js: ["javascripts/skills_script.js", THREE_JS, "javascripts/handson_gallery.js", { src: "javascripts/model_scripts.js", module: true }, "javascripts/3d_assets_script.js"] },
+    "index.html": { css: [], js: ["javascripts/skills_script.js"] },
     "experience.html": { css: [], js: ["javascripts/experience_duration.js", "javascripts/timeline_anim.js"] },
     "academia.html": { css: [], js: ["javascripts/pdf/pdf.min.js", "javascripts/pdf/pdf_viewer.js", "javascripts/timeline_anim.js"] },
     "projects.html": { css: [], js: ["javascripts/projects_grid.js"] },
-    "robot_deployment.html": { css: [], js: ["javascripts/deployment_globe.js", "javascripts/rubric_script.js"] },
+    "robots.html": { css: [], js: [{ src: "javascripts/model_scripts.js", module: true }, "javascripts/3d_assets_script.js", THREE_JS, "javascripts/handson_gallery.js", "javascripts/rubric_script.js"] },
+    "robot_deployment.html": { css: [], js: ["javascripts/deployment_globe.js"] },
     // /@routes
   };
 

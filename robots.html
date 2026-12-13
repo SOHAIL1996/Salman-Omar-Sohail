@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<!-- @head -->
+    <!-- Shared head: edit partials/head.html, then run python3 scripts/build.py -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="site-version" content="7.5">
+    <title>Robots — Salman Omar Sohail</title>
+    <meta name="description" content="Robot platforms Salman Omar Sohail has brought up, integrated or deployed: interactive 3D models, field photos and clips, and a rubric rating each platform.">
+    <meta name="author" content="Salman Omar Sohail">
+    <meta property="og:title" content="Robots — Salman Omar Sohail">
+    <meta property="og:description" content="Robot platforms Salman Omar Sohail has brought up, integrated or deployed: interactive 3D models, field photos and clips, and a rubric rating each platform.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp">
+
+    <!-- Fonts and icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css_common.css?v=7.5">
+
+    <!-- Page name on <html data-page>, set before first paint so CSS can adapt the shared header (the SPA router updates it) -->
+    <script>document.documentElement.dataset.page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");</script>
+
+    <!-- Shared scripts -->
+    <script src="javascripts/theme_toggle.js?v=7.5"></script>
+    <script src="javascripts/common_script.js?v=7.5" defer></script>
+    <script src="javascripts/spa_router.js?v=7.5" defer></script>
+    <script src="javascripts/circuitry_background.js?v=7.5" defer></script>
+
+    <!-- Page scripts (PAGES in scripts/build.py) -->
+    <script type="module" src="javascripts/model_scripts.js?v=7.5"></script>
+    <script src="javascripts/3d_assets_script.js?v=7.5" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="javascripts/handson_gallery.js?v=7.5" defer></script>
+    <script src="javascripts/rubric_script.js?v=7.5" defer></script>
+    
+<!-- /@head -->
+</head>
+
+<body>
+<!-- @shell -->
+    <!-- Shared top of page: edit partials/shell.html, then run python3 scripts/build.py.
+         Opens .global-overlay and <main>; each page closes them after its footer. -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Theme Toggle Button -->
+    <button id="themeToggle" class="theme-toggle">
+        <i class="fa-solid fa-moon"></i>
+        <span class="theme-toggle-label">Dark</span>
+    </button>
+
+    <div class="global-overlay">
+
+        <!-- Navigation Bar -->
+        <div id="navbar"></div>
+        <canvas id="circuitCanvas"></canvas>
+
+        <main class="main-panel" id="main-content" tabindex="-1">
+            <!-- Header Section -->
+            <div>
+                <div class="header-content">
+                    <div class="header-grid header-grid--home">
+                        <div class="profile-image">
+                            <img src="media/profile/sohail.webp" alt="Salman Omar Sohail" width="612" height="642" fetchpriority="high">
+                        </div>
+                        <div class="hero-text">
+                            <h1 class="gif-title">Salman Omar Sohail</h1>
+                            <h2 class="mini-title">Robotics Systems Engineer</h2>
+                            <p class="hero-pitch">I bring up humanoids, quadrupeds and mobile manipulators and get them
+                                working for real customers. Senior Robotics Engineer at Grid Dynamics, leading a team of six.</p>
+                            <div class="profile-cta">
+                                <a class="cta-button cta-button--primary" href="https://www.linkedin.com/in/salman-omar-sohail/" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i> Contact
+                                </a>
+                                <a class="cta-button" href="https://github.com/SOHAIL1996" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- At-a-glance stats -->
+                    <div class="profile-stats" aria-label="At a glance">
+                        <div class="stat">
+                            <span class="stat-value"><span data-years-since="2021-07">5</span>+</span>
+                            <span class="stat-label">Years in industrial robotics</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">30+</span>
+                            <span class="stat-label">Robot platforms</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">60+</span>
+                            <span class="stat-label">Sensors integrated</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">6</span>
+                            <span class="stat-label">Engineers in my team</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrolling Section -->
+            <div id="scrollingImages"></div>
+<!-- /@shell -->
+
+            <div class="text-spec">
+                <h1 class="section-heading">ROBOTS</h1>
+                <hr class="horizontal-line">
+                <p class="page-lede">Every robot platform I have brought up, integrated or deployed: interactive 3D models, photos and clips from the field, and my rating of each platform.</p>
+            </div>
+
+            <!-- 3D models (javascripts/3d_assets_script.js) -->
+            <div class="text-spec closeup-3d">
+                <section class="r3" id="robots3d" aria-label="3D models of robots I have worked with" tabindex="0">
+                    <div class="r3-col r3-left"></div>
+                    <div class="r3-hero">
+                        <div class="r3-head">
+                            <p class="r3-eyebrow"></p>
+                            <h2 class="r3-title"></h2>
+                        </div>
+                        <div class="r3-stage">
+                            <model-viewer autoplay camera-controls disable-zoom auto-rotate rotation-per-second="18deg"
+                                interaction-prompt="none" shadow-intensity="1" exposure="1.25"
+                                environment-image="neutral" loading="eager"></model-viewer>
+                        </div>
+                        <div class="r3-chips"></div>
+                        <button type="button" class="r3-btn r3-prev" aria-label="Previous robot"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button type="button" class="r3-btn r3-next" aria-label="Next robot"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="r3-col r3-right"></div>
+                </section>
+            </div>
+
+            <!-- Robotics Experience: 3x3 liquid-transition sliders (javascripts/handson_gallery.js) -->
+            <div class="text-spec" id="hands-on">
+                <h1 class="section-heading">HANDS-ON EXPERIENCE</h1>
+                <hr class="horizontal-line">
+                <p class="ho-intro">66 clips and photos from robots I have brought up, in eighteen sets. Click any card to open it.</p>
+                <div class="ho-grid">
+                    <article class="ho-tile" data-set="Unitree humanoids" tabindex="0" role="button" aria-label="Unitree humanoids: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/h1.png" data-cap="Unitree H1"></li>
+                            <li data-src="media/robots/unitree_g1.webp" data-cap="Unitree G1"></li>
+                            <li data-src="media/robots/h2.webp" data-cap="Unitree H2"></li>
+                            <li data-src="media/robots/unitree_r1.webp" data-cap="Unitree R1"></li>
+                            <li data-src="media/gifs/posters/g1_demo.webp" data-anim="media/gifs/g1_demo.webp" data-cap="G1 Humanoid Teleop"></li>
+                            <li data-src="media/gifs/posters/h1.webp" data-anim="media/gifs/h1.webp" data-cap="H1 Logistics Test"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Unitree humanoids</span><span class="ho-count"><b>01</b> / 06</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/h1.webp" alt="Unitree H1" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Unitree H1</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="AgiBot, UBTECH and Booster humanoids" tabindex="0" role="button" aria-label="AgiBot, UBTECH and Booster humanoids: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/agibot_a2.webp" data-cap="AgiBot A2"></li>
+                            <li data-src="media/robots/agibot_x2.webp" data-cap="AgiBot X2"></li>
+                            <li data-src="media/robots/agibot_g2_hd.webp" data-cap="AgiBot G2"></li>
+                            <li data-src="media/robots/booster_t1.webp" data-cap="Booster T1"></li>
+                            <li data-src="media/robots/agibot_a3_ultra.webp" data-cap="AgiBot A3 Ultra"></li>
+                            <li data-src="media/robots/ubtech_cruzr_s2_hd.webp" data-cap="UBTECH Cruzr S2"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">AgiBot, UBTECH and Booster humanoids</span><span class="ho-count"><b>01</b> / 06</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/agibot_a2.webp" alt="AgiBot A2" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">AgiBot A2</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Hands and bimanual" tabindex="0" role="button" aria-label="Hands and bimanual: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/inspire_hand.webp" data-anim="media/gifs/inspire_hand.webp" data-cap="Inspire Hands Dexterity Test"></li>
+                            <li data-src="media/gifs/posters/rh6droutine1.webp" data-anim="media/gifs/rh6droutine1.webp" data-cap="Dexterous Hand Routine"></li>
+                            <li data-src="media/practical_experience/aloha.webp" data-cap="ALOHA Robot"></li>
+                            <li data-src="media/gifs/posters/aloha.webp" data-anim="media/gifs/aloha.webp" data-cap="Aloha Box Demo"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Hands and bimanual</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/inspire_hand.webp" alt="Inspire Hands Dexterity Test" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Inspire Hands Dexterity Test</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Unitree quadrupeds" tabindex="0" role="button" aria-label="Unitree quadrupeds: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/go2_mid360.webp" data-cap="Unitree Go2"></li>
+                            <li data-src="media/robots/go1_om_ortho.webp" data-cap="Unitree Go1"></li>
+                            <li data-src="media/robots/a1_oust_zed2.webp" data-cap="Unitree A1"></li>
+                            <li data-src="media/practical_experience/a2.webp" data-cap="Unitree A2"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Unitree quadrupeds</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/go2.webp" alt="Unitree Go2" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Unitree Go2</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Industrial quadrupeds" tabindex="0" role="button" aria-label="Industrial quadrupeds: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/b2w.png" data-cap="Unitree B2-W"></li>
+                            <li data-src="media/robots/spot.webp" data-cap="Boston Dynamics Spot"></li>
+                            <li data-src="media/robots/bz1.webp" data-cap="Unitree B1 + Z1"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Industrial quadrupeds</span><span class="ho-count"><b>01</b> / 03</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/b2w.webp" alt="Unitree B2-W" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Unitree B2-W</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Quadruped motion" tabindex="0" role="button" aria-label="Quadruped motion: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/a1_flip.webp" data-anim="media/gifs/a1_flip.webp" data-cap="A1 Robot Back Flip"></li>
+                            <li data-src="media/gifs/posters/a1_viz.webp" data-anim="media/gifs/a1_viz.webp" data-cap="A1 Dynamic Gait Planning"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Quadruped motion</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/a1_flip.webp" alt="A1 Robot Back Flip" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">A1 Robot Back Flip</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Quadruped testing" tabindex="0" role="button" aria-label="Quadruped testing: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/b1_gazebo.webp" data-anim="media/gifs/b1_gazebo.webp" data-cap="B1 ISO Test"></li>
+                            <li data-src="media/gifs/posters/b2_gazebo.webp" data-anim="media/gifs/b2_gazebo.webp" data-cap="B2 Gazebo"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Quadruped testing</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/b1_gazebo.webp" alt="B1 ISO Test" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">B1 ISO Test</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Bipeds and wheel-legged" tabindex="0" role="button" aria-label="Bipeds and wheel-legged: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/p1_transparent.png" data-cap="Limx P1"></li>
+                            <li data-src="media/practical_experience/ascento.webp" data-cap="Ascento Robot"></li>
+                            <li data-src="media/robots/mbsascento.webp" data-cap="Ascento Guard"></li>
+                            <li data-src="media/robots/diablo.webp" data-cap="Diablo Robot"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Bipeds and wheel-legged</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/p1.webp" alt="Limx P1" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Limx P1</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Ascento in action" tabindex="0" role="button" aria-label="Ascento in action: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/ascento.webp" data-anim="media/gifs/ascento.webp" data-cap="Ascento Stroll"></li>
+                            <li data-src="media/gifs/posters/ascento_forward.webp" data-anim="media/gifs/ascento_forward.webp" data-cap="Ascento Agility Test"></li>
+                            <li data-src="media/gifs/posters/ascento_gazebo.webp" data-anim="media/gifs/ascento_gazebo.webp" data-cap="Ascento Gazebo"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Ascento in action</span><span class="ho-count"><b>01</b> / 03</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/ascento.webp" alt="Ascento Stroll" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Ascento Stroll</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Clearpath UGVs" tabindex="0" role="button" aria-label="Clearpath UGVs: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/husky_mu.webp" data-cap="Clearpath Husky"></li>
+                            <li data-src="media/practical_experience/jackal.webp" data-cap="Clearpath Jackal"></li>
+                            <li data-src="media/robots/warthog.webp" data-cap="Warthog Robot"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Clearpath UGVs</span><span class="ho-count"><b>01</b> / 03</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/huskymu.webp" alt="Clearpath Husky" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Clearpath Husky</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Field platforms" tabindex="0" role="button" aria-label="Field platforms: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/practical_experience/hunter.webp" data-cap="AgileX Hunter 2.0"></li>
+                            <li data-src="media/robots/segway_e1.jpg" data-cap="Segway E1"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Field platforms</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/hunter.webp" alt="AgileX Hunter 2.0" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">AgileX Hunter 2.0</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Tracked robots" tabindex="0" role="button" aria-label="Tracked robots: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/rovo.webp" data-cap="MBS ROVO2"></li>
+                            <li data-src="media/robots/rovo3.webp" data-cap="MBS ROVO3"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Tracked robots</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/rovo.drawio.webp" alt="MBS ROVO2" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">MBS ROVO2</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Indoor platforms" tabindex="0" role="button" aria-label="Indoor platforms: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/andi.png" data-cap="DALU ANDI"></li>
+                            <li data-src="media/practical_experience/dalu_platform.drawio.webp" data-cap="Dalu Platform"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Indoor platforms</span><span class="ho-count"><b>01</b> / 02</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/robots/andi.png" alt="DALU ANDI" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">DALU ANDI</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Navigation missions" tabindex="0" role="button" aria-label="Navigation missions: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/jackal.webp" data-anim="media/gifs/jackal.webp" data-cap="Jackal Outdoor Navigation"></li>
+                            <li data-src="media/gifs/posters/husky_waypoint_navi.webp" data-anim="media/gifs/husky_waypoint_navi.webp" data-cap="Husky Waypoint Navigation"></li>
+                            <li data-src="media/gifs/posters/husky_missi.webp" data-anim="media/gifs/husky_missi.webp" data-cap="Husky Night GPS Patrol Test"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Navigation missions</span><span class="ho-count"><b>01</b> / 03</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/jackal.webp" alt="Jackal Outdoor Navigation" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Jackal Outdoor Navigation</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Safety and mapping" tabindex="0" role="button" aria-label="Safety and mapping: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/husky_random.webp" data-anim="media/gifs/husky_random.webp" data-cap="Husky Safety Tests"></li>
+                            <li data-src="media/gifs/posters/husky_obstacle_avoidance.webp" data-anim="media/gifs/husky_obstacle_avoidance.webp" data-cap="Husky Obstacle Avoidance"></li>
+                            <li data-src="media/gifs/posters/husky_vineyard.webp" data-anim="media/gifs/husky_vineyard.webp" data-cap="Husky Vineyard Digital Twin"></li>
+                            <li data-src="media/gifs/posters/husky_slam.webp" data-anim="media/gifs/husky_slam.webp" data-cap="Husky 3D SLAM"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Safety and mapping</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/husky_random.webp" alt="Husky Safety Tests" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Husky Safety Tests</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Mobile manipulators" tabindex="0" role="button" aria-label="Mobile manipulators: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/hxg.jpg" data-cap="Husky xARM"></li>
+                            <li data-src="media/robots/mmp_ur5e.png" data-cap="Ridgeback UR5e"></li>
+                            <li data-src="media/practical_experience/ridgebackxarm.webp" data-cap="Ridgeback xArm"></li>
+                            <li data-src="media/practical_experience/hsr.drawio.webp" data-cap="Toyota HSR Robot"></li>
+                        <li data-src="media/robots/dingo_d_xarm_cut.webp" data-cap="Clearpath Dingo + xARM6 Lite"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Mobile manipulators</span><span class="ho-count"><b>01</b> / 05</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/husky_mmp.drawio.webp" alt="Husky xARM" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Husky xARM</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Mobile manipulation" tabindex="0" role="button" aria-label="Mobile manipulation: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/gifs/posters/rhx.webp" data-anim="media/gifs/rhx.webp" data-cap="Ridgeback xARM MMP"></li>
+                            <li data-src="media/gifs/posters/mmp.webp" data-anim="media/gifs/mmp.webp" data-cap="Ridgeback UR5e MMP"></li>
+                            <li data-src="media/gifs/posters/dingo_d_hd.webp" data-anim="media/gifs/dingo_d_hd.webp" data-cap="Dingo-D + xARM6 Lite"></li>
+                            <li data-src="media/gifs/posters/hsr.webp" data-anim="media/gifs/hsr.webp" data-cap="HSR Robot Task"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Mobile manipulation</span><span class="ho-count"><b>01</b> / 04</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/gifs/posters/rhx.webp" alt="Ridgeback xARM MMP" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">Ridgeback xARM MMP</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                    <article class="ho-tile" data-set="Arms" tabindex="0" role="button" aria-label="Arms: open gallery">
+                        <ul class="ho-items" hidden>
+                            <li data-src="media/robots/ur5e.drawio.png" data-cap="UR5e Manipulator"></li>
+                            <li data-src="media/robots/ur10e.jpg" data-cap="Universal Robots UR10e"></li>
+                            <li data-src="media/robots/franka_panda_cut.webp" data-cap="Franka Emika Panda"></li>
+                            <li data-src="media/robots/xarm1.png" data-cap="UFactory xArm"></li>
+                            <li data-src="media/robots/kinova_gen3.png" data-cap="Kinova Gen3"></li>
+                            <li data-src="media/gifs/posters/xarm6.webp" data-anim="media/gifs/xarm6.webp" data-cap="xArm6 Fruit Picking"></li>
+                            <li data-src="media/gifs/posters/xarm6.2.webp" data-anim="media/gifs/xarm6.2.webp" data-cap="xArm6 ISO Test"></li>
+                        </ul>
+                        <header class="ho-head"><span class="ho-set">Arms</span><span class="ho-count"><b>01</b> / 07</span></header>
+                        <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/ur5e.webp" alt="UR5e Manipulator" loading="lazy"></div>
+                        <footer class="ho-foot"><h3 class="ho-title">UR5e Manipulator</h3><span class="ho-clip" hidden>▶ clip</span><div class="ho-bar"><i></i></div></footer>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Rubric (javascripts/rubric_script.js) -->
+            <section id="rubric">
+            <div class="text-spec">
+                <h1 class="section-heading">ROBOT CATEGORIZATION</h1>
+                <hr class="horizontal-line">
+
+                <p>Robots are categorized based on <strong>personal</strong> experience on their capabilities and
+                    applications. The following table provides a rubric for evaluating various robots based on different
+                    criteria including vibe check. All scores are out of 10 &mdash; higher is better.</p>
+
+                <div class="rubric-legend">
+                    <span><i class="fa-solid fa-user-astronaut"></i> Humanoid</span>
+                    <span><i class="fa-solid fa-dog"></i> Quadruped</span>
+                    <span><i class="fa-solid fa-hand-back-fist"></i> Manipulator</span>
+                    <span><i class="fa-solid fa-truck-pickup"></i> Wheeled UGV</span>
+                    <span><i class="fa-solid fa-truck-ramp-box"></i> Mobile Manipulator</span>
+                    <span><i class="fa-solid fa-person-walking"></i> Wheeled-biped</span>
+                    <span><i class="fa-solid fa-motorcycle"></i> Wheel-leg hybrid</span>
+                </div>
+
+                <div class="rubric-controls">
+                    <input id="rubricSearch" type="search" placeholder="Filter by manufacturer or robot..." />
+                    <small id="rubricCount"></small>
+                </div>
+
+                <div class="rubric-table-wrap">
+                    <table id="rubricTable" border="0" cellpadding="8" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="color: var(--secondary-color);"></th>
+                                <th scope="col" class="sortable" data-type="text" style="color: var(--secondary-color);">Manufacturer</th>
+                                <th scope="col" class="sortable" data-type="text" style="color: var(--secondary-color);">Robot</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Hardware</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Software</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Documentation</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Integration</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Simulation</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Navigation</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Perception</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Manipulation</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Year</th>
+                                <th scope="col" class="sortable" data-type="num" style="text-align: center; color: var(--secondary-color);">Vibe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-pickup"></i></td>
+                                <td>Clearpath</td>
+                                <td>Warthog W100</td>
+                                <td class="score score-high">9</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-mid">7</td>
+                                <td class="score score-high">9</td>
+                                <td class="score score-high">8</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;">2025</td>
+                                <td class="score score-high">8</td>
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-pickup"></i></td>
+                                <td>Clearpath</td>
+                                <td>Husky A200</td>
+                                <td class="score score-high">9</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-mid">7</td>
+                                <td class="score score-high">9</td>
+                                <td class="score score-high">8</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;">2025</td>
+                                <td class="score score-high">9</td>
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-pickup"></i></td>
+                                <td>Clearpath</td>
+                                <td>Jackal J100</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-mid">7</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-mid">7</td>
+                                <td class="score score-high">9</td>
+                                <td class="score score-high">8</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;">2025</td>
+                                <td class="score score-high">8</td>
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-pickup"></i></td>
+                                <td>Clearpath</td>
+                                <td>Ridgeback R100</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-mid">7</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-mid">7</td>
+                                <td class="score score-high">9</td>
+                                <td class="score score-high">8</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;">2025</td>
+                                <td class="score score-high">9</td>
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-pickup"></i></td>
+                                <td>Clearpath</td>
+                                <td>Dingo d/o</td>
+                                <td class="score score-low">4</td> <!-- Hardware -->
+                                <td class="score score-high">8</td> <!-- Software -->
+                                <td class="score score-high">8</td> <!-- Documentation -->
+                                <td class="score score-mid">5</td> <!-- Integration -->
+                                <td class="score score-high">9</td> <!-- Simulation -->
+                                <td class="score score-high">8</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2022</td> <!-- Year -->
+                                <td class="score score-low">3</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-user-astronaut"></i></td>
+                                <td>Unitree</td>
+                                <td>H1</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-mid">5</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-mid">5</td> <!-- Integration -->
+                                <td class="score score-low">3</td> <!-- Simulation -->
+                                <td class="score score-mid">5</td> <!-- Navigation -->
+                                <td class="score score-mid">6</td> <!-- Perception -->
+                                <td class="score score-mid">7</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2023</td> <!-- Year -->
+                                <td class="score score-mid">6</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-user-astronaut"></i></td>
+                                <td>Unitree</td>
+                                <td>H2</td>
+                                <td class="score score-high">9</td> <!-- Hardware -->
+                                <td class="score score-mid">6</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-mid">6</td> <!-- Integration -->
+                                <td class="score score-low">4</td> <!-- Simulation -->
+                                <td class="score score-mid">6</td> <!-- Navigation -->
+                                <td class="score score-mid">7</td> <!-- Perception -->
+                                <td class="score score-high">8</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2025</td> <!-- Year -->
+                                <td class="score score-high">8</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-user-astronaut"></i></td>
+                                <td>Unitree</td>
+                                <td>R1</td>
+                                <td class="score score-mid">7</td> <!-- Hardware -->
+                                <td class="score score-mid">6</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-mid">6</td> <!-- Integration -->
+                                <td class="score score-low">4</td> <!-- Simulation -->
+                                <td class="score score-mid">5</td> <!-- Navigation -->
+                                <td class="score score-mid">6</td> <!-- Perception -->
+                                <td class="score score-mid">6</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2025</td> <!-- Year -->
+                                <td class="score score-mid">7</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-user-astronaut"></i></td>
+                                <td>AgiBot</td>
+                                <td>A2</td>
+                                <td class="score score-high">9</td> <!-- Hardware -->
+                                <td class="score score-high">9</td> <!-- Software -->
+                                <td class="score score-high">8</td> <!-- Documentation -->
+                                <td class="score score-high">8</td> <!-- Integration -->
+                                <td class="score score-mid">6</td> <!-- Simulation -->
+                                <td class="score score-mid">7</td> <!-- Navigation -->
+                                <td class="score score-high">8</td> <!-- Perception -->
+                                <td class="score score-high">8</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2026</td> <!-- Year -->
+                                <td class="score score-high">9</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-user-astronaut"></i></td>
+                                <td>Unitree</td>
+                                <td>H1-2</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-mid">5</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-mid">5</td> <!-- Integration -->
+                                <td class="score score-low">3</td> <!-- Simulation -->
+                                <td class="score score-mid">5</td> <!-- Navigation -->
+                                <td class="score score-mid">6</td> <!-- Perception -->
+                                <td class="score score-high">8</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2024</td> <!-- Year -->
+                                <td class="score score-mid">6</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-user-astronaut"></i></td>
+                                <td>Unitree</td>
+                                <td>G1 Edu</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-mid">7</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-mid">7</td> <!-- Integration -->
+                                <td class="score score-low">3</td> <!-- Simulation -->
+                                <td class="score score-mid">5</td> <!-- Navigation -->
+                                <td class="score score-mid">6</td> <!-- Perception -->
+                                <td class="score score-high">8</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2024</td> <!-- Year -->
+                                <td class="score score-mid">7</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-dog"></i></td>
+                                <td>Unitree</td>
+                                <td>A1</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-low">1</td>
+                                <td class="score score-low">0</td>
+                                <td class="score score-low">2</td>
+                                <td class="score score-low">1</td>
+                                <td class="score score-low">1</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;">2022</td>
+                                <td class="score score-low">3</td>
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-dog"></i></td>
+                                <td>Unitree</td>
+                                <td>GO1</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-low">4</td>
+                                <td class="score score-low">2</td>
+                                <td class="score score-low">4</td>
+                                <td class="score score-low">1</td>
+                                <td class="score score-mid">5</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;">2023</td>
+                                <td class="score score-low">4</td>
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Unitree</td>
+                                <td>Z1</td>
+                                <td class="score score-low">4</td> <!-- Hardware -->
+                                <td class="score score-low">2</td> <!-- Software -->
+                                <td class="score score-low">1</td> <!-- Documentation -->
+                                <td class="score score-low">1</td> <!-- Integration -->
+                                <td class="score score-high">8</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-mid">5</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2022</td> <!-- Year -->
+                                <td class="score score-low">2</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-dog"></i></td>
+                                <td>Unitree</td>
+                                <td>B1</td>
+                                <td class="score score-high">8</td>
+                                <td class="score score-mid">5</td>
+                                <td class="score score-low">2</td>
+                                <td class="score score-mid">5</td>
+                                <td class="score score-low">1</td>
+                                <td class="score score-mid">7</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;" class="score score-na">n/a</td>
+                                <td style="text-align: center;">2022</td>
+                                <td class="score score-mid">6</td>
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-dog"></i></td>
+                                <td>Unitree</td>
+                                <td>Go2/Go2-W</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-mid">5</td> <!-- Software -->
+                                <td class="score score-high">8</td> <!-- Documentation -->
+                                <td class="score score-high">8</td> <!-- Integration -->
+                                <td class="score score-high">8</td> <!-- Simulation -->
+                                <td class="score score-high">8</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2025</td> <!-- Year -->
+                                <td class="score score-high">8</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-dog"></i></td>
+                                <td>Unitree</td>
+                                <td>B2/B2-W</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-mid">5</td> <!-- Software -->
+                                <td class="score score-high">8</td> <!-- Documentation -->
+                                <td class="score score-high">8</td> <!-- Integration -->
+                                <td class="score score-high">8</td> <!-- Simulation -->
+                                <td class="score score-high">8</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2025</td> <!-- Year -->
+                                <td class="score score-high">8</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-person-walking"></i></td>
+                                <td>Ascento Research</td>
+                                <td>Ascento</td>
+                                <td class="score score-mid">7</td> <!-- Hardware -->
+                                <td class="score score-mid">7</td> <!-- Software -->
+                                <td class="score score-mid">6</td> <!-- Documentation -->
+                                <td class="score score-mid">7</td> <!-- Integration -->
+                                <td class="score score-mid">6</td> <!-- Simulation -->
+                                <td class="score score-low">4</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2025</td> <!-- Year -->
+                                <td class="score score-mid">6</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Ufactory</td>
+                                <td>xARM6 (lite)</td>
+                                <td class="score score-low">4</td> <!-- Hardware -->
+                                <td class="score score-high">9</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-high">9</td> <!-- Integration -->
+                                <td class="score score-high">9</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-mid">5</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2021</td> <!-- Year -->
+                                <td class="score score-low">4</td> <!-- Vibe -->
+                            </tr>
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Ufactory</td>
+                                <td>xARM5</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-high">9</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-high">9</td> <!-- Integration -->
+                                <td class="score score-high">9</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-mid">6</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2022</td> <!-- Year -->
+                                <td class="score score-mid">6</td> <!-- Vibe -->
+                            </tr>
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Ufactory</td>
+                                <td>xARM6</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-high">9</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-high">9</td> <!-- Integration -->
+                                <td class="score score-high">9</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-high">9</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2022</td> <!-- Year -->
+                                <td class="score score-high">9</td> <!-- Vibe -->
+                            </tr>
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Ufactory</td>
+                                <td>xARM7</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-high">9</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-high">9</td> <!-- Integration -->
+                                <td class="score score-high">9</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-high">9</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2023</td> <!-- Year -->
+                                <td class="score score-high">9</td> <!-- Vibe -->
+                            </tr>
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Ufactory</td>
+                                <td>850</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-high">9</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-high">9</td> <!-- Integration -->
+                                <td class="score score-high">9</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-high">9</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2023</td> <!-- Year -->
+                                <td class="score score-high">9</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Universal Robots</td>
+                                <td>UR5e</td>
+                                <td class="score score-high">10</td> <!-- Hardware -->
+                                <td class="score score-high">9</td> <!-- Software -->
+                                <td class="score score-high">8</td> <!-- Documentation -->
+                                <td class="score score-high">8</td> <!-- Integration -->
+                                <td class="score score-high">8</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-high">9</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2022</td> <!-- Year -->
+                                <td class="score score-high">8</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Universal Robots</td>
+                                <td>UR20e</td>
+                                <td class="score score-high">10</td> <!-- Hardware -->
+                                <td class="score score-high">9</td> <!-- Software -->
+                                <td class="score score-high">8</td> <!-- Documentation -->
+                                <td class="score score-high">8</td> <!-- Integration -->
+                                <td class="score score-high">8</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-high">9</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2022</td> <!-- Year -->
+                                <td class="score score-high">8</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Universal Robots</td>
+                                <td>UR10e</td>
+                                <td class="score score-high">10</td> <!-- Hardware -->
+                                <td class="score score-high">9</td> <!-- Software -->
+                                <td class="score score-high">8</td> <!-- Documentation -->
+                                <td class="score score-high">8</td> <!-- Integration -->
+                                <td class="score score-high">8</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-high">9</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2022</td> <!-- Year -->
+                                <td class="score score-high">8</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Kinova</td>
+                                <td>Gen3</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-mid">7</td> <!-- Software -->
+                                <td class="score score-mid">7</td> <!-- Documentation -->
+                                <td class="score score-mid">7</td> <!-- Integration -->
+                                <td class="score score-mid">7</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-mid">7</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2023</td> <!-- Year -->
+                                <td class="score score-mid">7</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-hand-back-fist"></i></td>
+                                <td>Franka Emika</td>
+                                <td>Panda</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-high">8</td> <!-- Software -->
+                                <td class="score score-high">8</td> <!-- Documentation -->
+                                <td class="score score-high">8</td> <!-- Integration -->
+                                <td class="score score-high">8</td> <!-- Simulation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-high">8</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2022</td> <!-- Year -->
+                                <td class="score score-high">8</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-dog"></i></td>
+                                <td>Boston Dynamics</td>
+                                <td>Spot</td>
+                                <td class="score score-high">9</td> <!-- Hardware -->
+                                <td class="score score-high">8</td> <!-- Software -->
+                                <td class="score score-high">8</td> <!-- Documentation -->
+                                <td class="score score-high">8</td> <!-- Integration -->
+                                <td class="score score-mid">7</td> <!-- Simulation -->
+                                <td class="score score-high">8</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2024</td> <!-- Year -->
+                                <td class="score score-high">9</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-motorcycle"></i></td>
+                                <td>Direct Drive Tech</td>
+                                <td>Diablo</td>
+                                <td class="score score-mid">7</td> <!-- Hardware -->
+                                <td class="score score-low">4</td> <!-- Software -->
+                                <td class="score score-low">4</td> <!-- Documentation -->
+                                <td class="score score-mid">5</td> <!-- Integration -->
+                                <td class="score score-low">3</td> <!-- Simulation -->
+                                <td class="score score-mid">5</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2024</td> <!-- Year -->
+                                <td class="score score-mid">5</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-pickup"></i></td>
+                                <td>AgileX</td>
+                                <td>Hunter</td>
+                                <td class="score score-mid">7</td> <!-- Hardware -->
+                                <td class="score score-mid">5</td> <!-- Software -->
+                                <td class="score score-mid">5</td> <!-- Documentation -->
+                                <td class="score score-mid">6</td> <!-- Integration -->
+                                <td class="score score-mid">5</td> <!-- Simulation -->
+                                <td class="score score-mid">6</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2024</td> <!-- Year -->
+                                <td class="score score-mid">6</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-ramp-box"></i></td>
+                                <td>MyBotShop</td>
+                                <td>MMP + UR5e</td>
+                                <td class="score score-high">8</td> <!-- Hardware -->
+                                <td class="score score-mid">7</td> <!-- Software -->
+                                <td class="score score-mid">6</td> <!-- Documentation -->
+                                <td class="score score-mid">7</td> <!-- Integration -->
+                                <td class="score score-mid">7</td> <!-- Simulation -->
+                                <td class="score score-mid">7</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td class="score score-high">8</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2024</td> <!-- Year -->
+                                <td class="score score-mid">7</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-pickup"></i></td>
+                                <td>MyBotShop</td>
+                                <td>ROVO</td>
+                                <td class="score score-mid">6</td> <!-- Hardware -->
+                                <td class="score score-mid">6</td> <!-- Software -->
+                                <td class="score score-mid">5</td> <!-- Documentation -->
+                                <td class="score score-mid">6</td> <!-- Integration -->
+                                <td class="score score-mid">6</td> <!-- Simulation -->
+                                <td class="score score-mid">6</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2024</td> <!-- Year -->
+                                <td class="score score-mid">6</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-pickup"></i></td>
+                                <td>Quadruped</td>
+                                <td>Andi</td>
+                                <td class="score score-mid">6</td> <!-- Hardware -->
+                                <td class="score score-mid">5</td> <!-- Software -->
+                                <td class="score score-mid">5</td> <!-- Documentation -->
+                                <td class="score score-mid">5</td> <!-- Integration -->
+                                <td class="score score-mid">5</td> <!-- Simulation -->
+                                <td class="score score-mid">5</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2023</td> <!-- Year -->
+                                <td class="score score-mid">5</td> <!-- Vibe -->
+                            </tr>
+
+                            <tr>
+                                <td class="robot-thumb"><i class="fa-solid fa-truck-pickup"></i></td>
+                                <td>Segway</td>
+                                <td>E1</td>
+                                <td class="score score-mid">7</td> <!-- Hardware -->
+                                <td class="score score-low">1</td> <!-- Software -->
+                                <td class="score score-low">2</td> <!-- Documentation -->
+                                <td class="score score-mid">5</td> <!-- Integration -->
+                                <td class="score score-low">0</td> <!-- Simulation -->
+                                <td class="score score-low">3</td> <!-- Navigation -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Perception -->
+                                <td style="text-align: center;" class="score score-na">n/a</td> <!-- Manipulation -->
+                                <td style="text-align: center;">2025</td> <!-- Year -->
+                                <td class="score score-low">2</td> <!-- Vibe -->
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+            </section>
+
+<!-- @footer -->
+            <!-- Shared footer: edit partials/footer.html, then run python3 scripts/build.py -->
+            <div class="page-navigation">
+                <a class="nav-button prev" href="projects.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Projects</a>
+                <a class="nav-button next" href="robot_deployment.html">Deployment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <footer class="footer">
+                <p>&copy; Salman Omar Sohail 2026</p>
+            </footer>
+<!-- /@footer -->
+        </main>
+    </div>
+
+</body>
+
+</html>

@@ -221,7 +221,7 @@ const models = [
     }
     function teardown() { if (state) { state.dispose(); state = null; } }
 
-    if (window.SPA && window.SPA.register) window.SPA.register("index.html", { init, teardown });
+    if (window.SPA && window.SPA.register) window.SPA.register("robots.html", { init, teardown });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();
 })();

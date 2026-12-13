@@ -26,7 +26,7 @@
 ## Site structure
 
 ```text
-index.html, experience.html, academia.html, projects.html, robot_deployment.html   pages (edit content directly)
+index.html, experience.html, academia.html, projects.html, robots.html, robot_deployment.html   pages (edit content directly)
 skills.html, rubric.html     redirects so old links keep working
 partials/                    shared pieces
   head.html                  <head>: meta, fonts, shared scripts          -> written into each page by build.py
