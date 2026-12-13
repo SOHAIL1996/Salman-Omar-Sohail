@@ -3890,3 +3890,6 @@ details.platforms > table { margin: 0 0 6px; }
 @media (max-width: 1100px) { .ap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .ap-grid { grid-template-columns: 1fr; } .cw-card { flex-wrap: wrap; } .cw-card a { margin-left: 0; } }
 .ap-media--diagram { background: #fff; } .ap-media--diagram .ap-bg { display: none; } .ap-media--diagram img { padding: 8px; box-sizing: border-box; }
+/* Logo tiles a little wider so wordmarks (e.g. Grid Dynamics) read clearly */
+.experience-container img { width: 150px; height: 64px; padding: 8px 10px; }
+@media (max-width: 768px) { .experience-container img { width: 120px; height: 54px; } }
