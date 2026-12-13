@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=6.7">
+    <link rel="stylesheet" href="css_common.css?v=6.8.2">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -32,12 +32,14 @@
 
     <!-- Javascript -->
     <script src="javascripts/theme_toggle.js?v=6.6"></script>
-    <script src="javascripts/common_script.js?v=6.7" defer></script>
-    <script src="javascripts/spa_router.js?v=6.6" defer></script>
+    <script src="javascripts/common_script.js?v=6.8" defer></script>
+    <script src="javascripts/spa_router.js?v=6.8" defer></script>
     <script src="javascripts/skills_script.js?v=6.6" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="javascripts/handson_gallery.js?v=6.6" defer></script>
     <!-- <script src="javascripts/troll_script.js?v=6.6" defer></script> -->
+    <script type="module" src="javascripts/model_scripts.js?v=6.6"></script>
+    <script type="text/javascript" src="javascripts/3d_assets_script.js?v=6.8" defer></script>
     <script src="javascripts/circuitry_background.js?v=6.6" defer></script>
 </head>
 
@@ -104,6 +106,26 @@
             <!-- Scrolling Section -->
             <div id="scrollingImages"></div>
 
+            <!-- 3D robot closeup (moved from Projects; javascripts/3d_assets_script.js) -->
+            <div class="text-spec closeup-3d">
+                <div id="model-info">
+                    <h2 id="model-title">Mobile Manipulation Platform Ridgeback UR5e</h2>
+                    <div id="model-details"></div>
+                </div>
+
+                <div class="carousel-container">
+                    <div id="carousel">
+                    </div>
+                    <!-- Navigation Buttons -->
+                    <button onclick="navigateCarousel('prev')" class="carousel-nav-btn prev">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button onclick="navigateCarousel('next')" class="carousel-nav-btn next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
             <!-- Profile Section -->
             <div class="text-spec">
                 <h1 class="section-heading">PROFILE</h1>
@@ -164,10 +186,10 @@
                 <div class="ho-grid">
                     <article class="ho-tile" data-set="Unitree humanoids" tabindex="0" role="button" aria-label="Unitree humanoids: open gallery">
                         <ul class="ho-items" hidden>
-                            <li data-src="media/practical_experience/h1.webp" data-cap="Unitree H1"></li>
-                            <li data-src="media/practical_experience/g1.webp" data-cap="Unitree G1"></li>
+                            <li data-src="media/robots/h1.png" data-cap="Unitree H1"></li>
+                            <li data-src="media/robots/unitree_g1.webp" data-cap="Unitree G1"></li>
                             <li data-src="media/robots/h2.webp" data-cap="Unitree H2"></li>
-                            <li data-src="media/practical_experience/r1.webp" data-cap="Unitree R1"></li>
+                            <li data-src="media/robots/unitree_r1.webp" data-cap="Unitree R1"></li>
                             <li data-src="media/gifs/posters/g1_demo.webp" data-anim="media/gifs/g1_demo.webp" data-cap="G1 Humanoid Teleop"></li>
                             <li data-src="media/gifs/posters/h1.webp" data-anim="media/gifs/h1.webp" data-cap="H1 Logistics Test"></li>
                         </ul>
@@ -178,11 +200,11 @@
                     <article class="ho-tile" data-set="AgiBot, UBTECH and Booster humanoids" tabindex="0" role="button" aria-label="AgiBot, UBTECH and Booster humanoids: open gallery">
                         <ul class="ho-items" hidden>
                             <li data-src="media/practical_experience/agibot_a2.webp" data-cap="AgiBot A2"></li>
-                            <li data-src="media/robots/x2.png" data-cap="AgiBot X2"></li>
-                            <li data-src="media/robots/g2.png" data-cap="AgiBot G2"></li>
-                            <li data-src="media/practical_experience/t1.webp" data-cap="Booster T1"></li>
+                            <li data-src="media/robots/agibot_x2.webp" data-cap="AgiBot X2"></li>
+                            <li data-src="media/robots/agibot_g2_hd.webp" data-cap="AgiBot G2"></li>
+                            <li data-src="media/robots/booster_t1.webp" data-cap="Booster T1"></li>
                             <li data-src="media/robots/agibot_a3_ultra.webp" data-cap="AgiBot A3 Ultra"></li>
-                            <li data-src="media/robots/ubtech_cruzr_s2.webp" data-cap="UBTECH Cruzr S2"></li>
+                            <li data-src="media/robots/ubtech_cruzr_s2_hd.webp" data-cap="UBTECH Cruzr S2"></li>
                         </ul>
                         <header class="ho-head"><span class="ho-set">AgiBot, UBTECH and Booster humanoids</span><span class="ho-count"><b>01</b> / 06</span></header>
                         <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/agibot_a2.webp" alt="AgiBot A2" loading="lazy"></div>
@@ -201,9 +223,9 @@
                     </article>
                     <article class="ho-tile" data-set="Unitree quadrupeds" tabindex="0" role="button" aria-label="Unitree quadrupeds: open gallery">
                         <ul class="ho-items" hidden>
-                            <li data-src="media/practical_experience/go2.webp" data-cap="Unitree Go2"></li>
-                            <li data-src="media/practical_experience/go1.webp" data-cap="Unitree Go1"></li>
-                            <li data-src="media/practical_experience/a1.webp" data-cap="Unitree A1"></li>
+                            <li data-src="media/robots/go2_mid360.webp" data-cap="Unitree Go2"></li>
+                            <li data-src="media/robots/go1_om_ortho.webp" data-cap="Unitree Go1"></li>
+                            <li data-src="media/robots/a1_oust_zed2.webp" data-cap="Unitree A1"></li>
                             <li data-src="media/practical_experience/a2.webp" data-cap="Unitree A2"></li>
                         </ul>
                         <header class="ho-head"><span class="ho-set">Unitree quadrupeds</span><span class="ho-count"><b>01</b> / 04</span></header>
@@ -212,9 +234,9 @@
                     </article>
                     <article class="ho-tile" data-set="Industrial quadrupeds" tabindex="0" role="button" aria-label="Industrial quadrupeds: open gallery">
                         <ul class="ho-items" hidden>
-                            <li data-src="media/practical_experience/b2w.webp" data-cap="Unitree B2-W"></li>
-                            <li data-src="media/practical_experience/spot.webp" data-cap="Boston Dynamics Spot"></li>
-                            <li data-src="media/practical_experience/b1z1.drawio.webp" data-cap="Unitree B1 + Z1"></li>
+                            <li data-src="media/robots/b2w.png" data-cap="Unitree B2-W"></li>
+                            <li data-src="media/robots/spot.webp" data-cap="Boston Dynamics Spot"></li>
+                            <li data-src="media/robots/bz1.webp" data-cap="Unitree B1 + Z1"></li>
                         </ul>
                         <header class="ho-head"><span class="ho-set">Industrial quadrupeds</span><span class="ho-count"><b>01</b> / 03</span></header>
                         <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/b2w.webp" alt="Unitree B2-W" loading="lazy"></div>
@@ -240,10 +262,10 @@
                     </article>
                     <article class="ho-tile" data-set="Bipeds and wheel-legged" tabindex="0" role="button" aria-label="Bipeds and wheel-legged: open gallery">
                         <ul class="ho-items" hidden>
-                            <li data-src="media/practical_experience/p1.webp" data-cap="Limx P1"></li>
+                            <li data-src="media/robots/p1_transparent.png" data-cap="Limx P1"></li>
                             <li data-src="media/practical_experience/ascento.webp" data-cap="Ascento Robot"></li>
                             <li data-src="media/robots/mbsascento.webp" data-cap="Ascento Guard"></li>
-                            <li data-src="media/practical_experience/diablo.webp" data-cap="Diablo Robot"></li>
+                            <li data-src="media/robots/diablo.webp" data-cap="Diablo Robot"></li>
                         </ul>
                         <header class="ho-head"><span class="ho-set">Bipeds and wheel-legged</span><span class="ho-count"><b>01</b> / 04</span></header>
                         <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/p1.webp" alt="Limx P1" loading="lazy"></div>
@@ -261,9 +283,9 @@
                     </article>
                     <article class="ho-tile" data-set="Clearpath UGVs" tabindex="0" role="button" aria-label="Clearpath UGVs: open gallery">
                         <ul class="ho-items" hidden>
-                            <li data-src="media/practical_experience/huskymu.webp" data-cap="Clearpath Husky"></li>
+                            <li data-src="media/robots/husky_mu.webp" data-cap="Clearpath Husky"></li>
                             <li data-src="media/practical_experience/jackal.webp" data-cap="Clearpath Jackal"></li>
-                            <li data-src="media/practical_experience/warthog.drawio.webp" data-cap="Warthog Robot"></li>
+                            <li data-src="media/robots/warthog.webp" data-cap="Warthog Robot"></li>
                         </ul>
                         <header class="ho-head"><span class="ho-set">Clearpath UGVs</span><span class="ho-count"><b>01</b> / 03</span></header>
                         <div class="ho-media"><img class="ho-fallback" src="media/practical_experience/huskymu.webp" alt="Clearpath Husky" loading="lazy"></div>
@@ -280,7 +302,7 @@
                     </article>
                     <article class="ho-tile" data-set="Tracked robots" tabindex="0" role="button" aria-label="Tracked robots: open gallery">
                         <ul class="ho-items" hidden>
-                            <li data-src="media/practical_experience/rovo.drawio.webp" data-cap="MBS ROVO2"></li>
+                            <li data-src="media/robots/rovo.webp" data-cap="MBS ROVO2"></li>
                             <li data-src="media/robots/rovo3.webp" data-cap="MBS ROVO3"></li>
                         </ul>
                         <header class="ho-head"><span class="ho-set">Tracked robots</span><span class="ho-count"><b>01</b> / 02</span></header>
@@ -319,8 +341,8 @@
                     </article>
                     <article class="ho-tile" data-set="Mobile manipulators" tabindex="0" role="button" aria-label="Mobile manipulators: open gallery">
                         <ul class="ho-items" hidden>
-                            <li data-src="media/practical_experience/husky_mmp.drawio.webp" data-cap="Husky xARM"></li>
-                            <li data-src="media/practical_experience/mmp.webp" data-cap="Ridgeback UR5e"></li>
+                            <li data-src="media/robots/hxg.jpg" data-cap="Husky xARM"></li>
+                            <li data-src="media/robots/mmp_ur5e.png" data-cap="Ridgeback UR5e"></li>
                             <li data-src="media/practical_experience/ridgebackxarm.webp" data-cap="Ridgeback xArm"></li>
                             <li data-src="media/practical_experience/hsr.drawio.webp" data-cap="Toyota HSR Robot"></li>
                         <li data-src="media/practical_experience/dingo.webp" data-cap="Clearpath Dingo"></li>
@@ -342,11 +364,11 @@
                     </article>
                     <article class="ho-tile" data-set="Arms" tabindex="0" role="button" aria-label="Arms: open gallery">
                         <ul class="ho-items" hidden>
-                            <li data-src="media/practical_experience/ur5e.webp" data-cap="UR5e Manipulator"></li>
+                            <li data-src="media/robots/ur5e.drawio.png" data-cap="UR5e Manipulator"></li>
                             <li data-src="media/robots/ur10e.jpg" data-cap="Universal Robots UR10e"></li>
-                            <li data-src="media/practical_experience/franka.webp" data-cap="Franka Emika Panda"></li>
-                            <li data-src="media/practical_experience/xarm.webp" data-cap="UFactory xArm"></li>
-                            <li data-src="media/practical_experience/kinova.webp" data-cap="Kinova Gen3"></li>
+                            <li data-src="media/robots/panda.jpg" data-cap="Franka Emika Panda"></li>
+                            <li data-src="media/robots/xarm1.png" data-cap="UFactory xArm"></li>
+                            <li data-src="media/robots/kinova_gen3.png" data-cap="Kinova Gen3"></li>
                             <li data-src="media/gifs/posters/xarm6.webp" data-anim="media/gifs/xarm6.webp" data-cap="xArm6 Fruit Picking"></li>
                             <li data-src="media/gifs/posters/xarm6.2.webp" data-anim="media/gifs/xarm6.2.webp" data-cap="xArm6 ISO Test"></li>
                         </ul>

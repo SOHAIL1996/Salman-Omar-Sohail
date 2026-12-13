@@ -393,7 +393,7 @@ function teardownCarousel() {
 }
 
 if (window.SPA && window.SPA.register) {
-    window.SPA.register('projects.html', { init: initCarousel, teardown: teardownCarousel });
+    window.SPA.register('index.html', { init: initCarousel, teardown: teardownCarousel });
 }
 // Self-init on direct entry (content already present)
 if (document.getElementById('carousel')) initCarousel();

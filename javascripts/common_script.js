@@ -138,7 +138,8 @@ window.addEventListener("spa:navigated", function () {
     const rex = new RegExp(escaped, "gi");
     const probe = new RegExp(escaped, "i"); // non-global: .test() keeps no lastIndex state between nodes
 
-    for (const tn of textNodesUnder(document.body)) {
+    // Collect first: replacing nodes while the TreeWalker is mid-walk ends the walk after the first hit.
+    for (const tn of [...textNodesUnder(document.body)]) {
       const text = tn.nodeValue;
       if (!probe.test(text)) continue;
 
@@ -251,7 +252,7 @@ window.addEventListener("spa:navigated", function () {
     }
 
     // Load navbar
-    fetch("navbar.html?v=6.7")
+    fetch("navbar.html?v=6.8")
       .then((response) => response.text())
       .then((html) => {
         const nav = document.getElementById("navbar");

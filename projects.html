@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/SOHAIL1996/Salman-Omar-Sohail/main/media/profile/sohail.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css_common.css?v=6.7">
+    <link rel="stylesheet" href="css_common.css?v=6.8.2">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="media/logos/logo.webp" />
@@ -32,10 +32,9 @@
 
     <!-- Javascript -->
     <script src="javascripts/theme_toggle.js?v=6.6"></script>
-    <script src="javascripts/common_script.js?v=6.7" defer></script>
-    <script src="javascripts/spa_router.js?v=6.6" defer></script>
-    <script type="module" src="javascripts/model_scripts.js?v=6.6"></script>
-    <script type="text/javascript" src="javascripts/3d_assets_script.js?v=6.6" defer></script>
+    <script src="javascripts/common_script.js?v=6.8" defer></script>
+    <script src="javascripts/spa_router.js?v=6.8" defer></script>
+    <script src="javascripts/projects_grid.js?v=6.8.2" defer></script>
     <script src="javascripts/circuitry_background.js?v=6.6" defer></script>
 </head>
 
@@ -102,468 +101,394 @@
             <!-- Scrolling Section -->
             <div id="scrollingImages"></div>
 
-            <!-- Featured Highlight: replaceable showcase. Add `highlight-feature--compact` to shrink. -->
-            <section class="highlight-feature" aria-label="Featured project highlight">
-                <div class="highlight-media">
-                    <video class="highlight-video" loop muted playsinline preload="none" data-lazy-video
-                        disablepictureinpicture
-                        poster="media/wallpaper/wallpaper.webp">
-                        <source data-src="media/videos/mbs_movo.mp4" type="video/mp4">
-                    </video>
-                </div>
-                <div class="highlight-body">
-                    <p class="highlight-eyebrow">Browser-based · Robot-agnostic</p>
-                    <h3 class="highlight-title">Robot Software Platform</h3>
-                    <p class="highlight-summary">
-                        After almost two years of development, a clean, reliable, browser-based interface
-                        for operating, monitoring, integrating, and extending robotic systems across mobile
-                        robots, quadrupeds, and humanoids. Designed to be platform-agnostic with hooks for
-                        client-specific modules. Footage shown is sped up 8&times; from a local test setup.
-                    </p>
-                    <ul class="highlight-bullets">
-                        <li>ROS 2-based integration</li>
-                        <li>Nav2 navigation (indoor &amp; outdoor)</li>
-                        <li>MoveIt2 manipulation support</li>
-                        <li>SLAM, mapping, localization, costmap viz</li>
-                        <li>Patrol routes, waypoint missions, no-go zones</li>
-                        <li>LLM-based interaction &amp; integration workflows</li>
-                        <li>Live camera streams, audio, 3D model viz</li>
-                        <li>Telemetry: battery, sensors, motors, GPS, network</li>
-                        <li>Remote control, e-stop, release controls</li>
-                        <li>Custom modules for client-specific integrations</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Company Project Section -->
-            <div class="text-spec">
-                <h1 class="section-heading">PROJECT CLOSEUP</h1>
+            <!-- Projects browser: glass filter sidebar + glass cards (javascripts/projects_grid.js) -->
+            <section class="text-spec" id="projects" aria-label="Projects">
+                <h1 class="section-heading">PROJECTS</h1>
                 <hr class="horizontal-line">
-
-                <div id="model-info">
-                    <h2 id="model-title">Mobile Manipulation Platform Ridgeback UR5e</h2>
-                    <div id="model-details"></div>
-                </div>
-
-                <div class="carousel-container">
-                    <div id="carousel">
+                <div class="pg">
+                    <aside class="pg-side" aria-label="Filter projects">
+                        <h4>Search</h4>
+                        <input class="pg-q" type="search" placeholder="ROS2, LiDAR, Go2…" aria-label="Search projects">
+                        <span class="pg-count" aria-live="polite"></span>
+                        <h4>Category</h4>
+                        <button type="button" class="pg-cat" data-filter="all" aria-pressed="true"><span>All</span><small>40</small></button>
+                        <button type="button" class="pg-cat" data-filter="0" aria-pressed="false"><span><i class="fa-solid fa-person" aria-hidden="true"></i> Humanoids &amp; hands</span><small>4</small></button>
+                        <button type="button" class="pg-cat" data-filter="1" aria-pressed="false"><span><i class="fa-solid fa-dog" aria-hidden="true"></i> Legged robots</span><small>9</small></button>
+                        <button type="button" class="pg-cat" data-filter="2" aria-pressed="false"><span><i class="fa-solid fa-hand" aria-hidden="true"></i> Mobile manipulation</span><small>3</small></button>
+                        <button type="button" class="pg-cat" data-filter="3" aria-pressed="false"><span><i class="fa-solid fa-truck-monster" aria-hidden="true"></i> Wheeled &amp; tracked</span><small>9</small></button>
+                        <button type="button" class="pg-cat" data-filter="4" aria-pressed="false"><span><i class="fa-solid fa-robot" aria-hidden="true"></i> Arms</span><small>5</small></button>
+                        <button type="button" class="pg-cat" data-filter="5" aria-pressed="false"><span><i class="fa-solid fa-code" aria-hidden="true"></i> Software &amp; simulation</span><small>4</small></button>
+                        <button type="button" class="pg-cat" data-filter="6" aria-pressed="false"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Academic</span><small>6</small></button>
+                        <h4>Technology</h4>
+                        <div class="pg-techs"><button type="button" class="pg-tf" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tf" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tf" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button><button type="button" class="pg-tf" data-tag="SLAM" aria-pressed="false">SLAM</button><button type="button" class="pg-tf" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tf" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tf" data-tag="Gazebo" aria-pressed="false">Gazebo</button><button type="button" class="pg-tf" data-tag="Teleop" aria-pressed="false">Teleop</button><button type="button" class="pg-tf" data-tag="CAN bus" aria-pressed="false">CAN bus</button><button type="button" class="pg-tf" data-tag="Depth camera" aria-pressed="false">Depth camera</button><button type="button" class="pg-tf" data-tag="Web UI" aria-pressed="false">Web UI</button><button type="button" class="pg-tf" data-tag="LLM" aria-pressed="false">LLM</button><button type="button" class="pg-tf" data-tag="Deep learning" aria-pressed="false">Deep learning</button></div>
+                    </aside>
+                    <div class="pg-grid">
+                        <article class="pg-card pg-card--feat" data-cat="5" data-tags="ROS2|Nav2|MoveIt2|SLAM|GPS|Web UI|LLM" tabindex="0">
+                            <div class="pg-media"><video class="pg-m" muted loop playsinline preload="none" disablepictureinpicture poster="media/wallpaper/wallpaper.webp" data-pg-video="media/videos/mbs_movo.mp4"></video></div>
+                            <div class="pg-body">
+                                <span class="pg-badge">Featured</span>
+                                <p class="pg-eyebrow">Browser-based · Robot-agnostic</p>
+                                <h3>Robot Software Platform</h3>
+                                <p class="pg-desc">After almost two years of development, a clean, reliable, browser-based interface for operating, monitoring, integrating, and extending robotic systems across mobile robots, quadrupeds, and humanoids. Designed to be platform-agnostic with hooks for client-specific modules. Footage shown is sped up 8&times; from a local test setup.</p>
+                                <ul class="pg-bullets"><li>ROS 2-based integration</li><li>Nav2 navigation (indoor &amp; outdoor)</li><li>MoveIt2 manipulation support</li><li>SLAM, mapping, localization, costmap viz</li><li>Patrol routes, waypoint missions, no-go zones</li><li>LLM-based interaction &amp; integration workflows</li><li>Live camera streams, audio, 3D model viz</li><li>Telemetry: battery, sensors, motors, GPS, network</li><li>Remote control, e-stop, release controls</li><li>Custom modules for client-specific integrations</li></ul>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button><button type="button" class="pg-tag" data-tag="SLAM" aria-pressed="false">SLAM</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button><button type="button" class="pg-tag" data-tag="LLM" aria-pressed="false">LLM</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="0" data-tags="ROS2|Nav2|LiDAR|GPS|Teleop|Web UI" tabindex="0">
+                            <div class="pg-media"><video class="pg-m" muted loop playsinline preload="none" disablepictureinpicture poster="media/practical_experience/g1.webp" data-pg-video="media/videos/g1_combined.mp4"></video><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Humanoids &amp; hands</p>
+                                <h3>Unitree G1 Humanoid</h3>
+                                <p class="pg-desc">ROS2 integration for G1 humanoid with live teleoperation from a browser dashboard — real-time 3D digital twin, LiDAR point-cloud viz, Nav2 navigation, GPS waypoints, and joint-level control.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Teleop" aria-pressed="false">Teleop</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="2" data-tags="ROS2|Nav2|MoveIt2|LiDAR|Depth camera" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/mmp.webp" data-pg-clip="media/gifs/mmp.webp" loading="lazy" alt="Dual-Arm Mobile Manipulation Platform"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Mobile manipulation</p>
+                                <h3>Dual-Arm Mobile Manipulation Platform</h3>
+                                <p class="pg-desc">ROS2 Jazzy stack for Clearpath Ridgeback with dual xARM850, Robotiq 2F-140 grippers, and 3-axis rig. MoveIt2 motion planning, Nav2 navigation, Ouster LiDAR, ZED2i integration.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="Depth camera" aria-pressed="false">Depth camera</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="4" data-tags="MoveIt2|Depth camera" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/xarm6.webp" data-pg-clip="media/gifs/xarm6.webp" loading="lazy" alt="Industrial Orchard Packaging"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Arms</p>
+                                <h3>Industrial Orchard Packaging</h3>
+                                <p class="pg-desc">Automated apple packaging with xARM6 and ZED2i depth camera. Color-based orientation detection, compliant control, MoveIt2 planning with Robotiq grippers.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button><button type="button" class="pg-tag" data-tag="Depth camera" aria-pressed="false">Depth camera</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="3" data-tags="ROS2|Nav2|CAN bus|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/robots/rovo3.webp" loading="lazy" alt="ROVO3 Tracked Robot Platform"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Wheeled &amp; tracked</p>
+                                <h3>ROVO3 Tracked Robot Platform</h3>
+                                <p class="pg-desc">ROS2 Jazzy tracked robot with CAN bus (500kbps), IMU fusion odometry, web interface with 3D GLTF viz, VNC streaming, Nav2 integration.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="CAN bus" aria-pressed="false">CAN bus</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="3" data-tags="Nav2|SLAM|LiDAR|GPS|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/jackal.webp" data-pg-clip="media/gifs/jackal.webp" loading="lazy" alt="Outdoor Security Patrol System"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Wheeled &amp; tracked</p>
+                                <h3>Outdoor Security Patrol System</h3>
+                                <p class="pg-desc">GPS-based patrol for Jackal UGV using Nav2, LIO-SAM SLAM with Ouster LiDAR, Steamdeck joystick interface, web dashboard for mission planning.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="SLAM" aria-pressed="false">SLAM</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="1" data-tags="LiDAR" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/husky_waypoint_navi.webp" data-pg-clip="media/gifs/husky_waypoint_navi.webp" loading="lazy" alt="Underground Infrastructure Inspection"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Legged robots</p>
+                                <h3>Underground Infrastructure Inspection</h3>
+                                <p class="pg-desc">Unitree Go2 quadruped for tunnel inspection with LiDAR, thermal camera, gas sensors. 3D mapping pipelines for survey documentation in hazardous environments.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="1" data-tags="" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/a1_viz.webp" data-pg-clip="media/gifs/a1_viz.webp" loading="lazy" alt="Quadruped Low-Level Gait Planning"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Legged robots</p>
+                                <h3>Quadruped Low-Level Gait Planning</h3>
+                                <p class="pg-desc">Unitree A1 gait planning with TOWR optimization framework, CHAMP controllers, real-time visualization tools for terrain navigation.</p>
+                                <div class="pg-tags"></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="3" data-tags="Nav2|LiDAR|GPS|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/husky_vineyard.webp" data-pg-clip="media/gifs/husky_vineyard.webp" loading="lazy" alt="Vineyard 3D Reconstruction"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Wheeled &amp; tracked</p>
+                                <h3>Vineyard 3D Reconstruction</h3>
+                                <p class="pg-desc">Husky A200 with 12+ sensors for precision agriculture. Ouster LiDAR, Fixposition GPS, web interface, Nav2 for systematic field coverage.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="3" data-tags="Nav2|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/robots/retailbot_ai.jpeg" loading="lazy" alt="Retail Service Bot (NDA)"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Wheeled &amp; tracked</p>
+                                <h3>Retail Service Bot (NDA)</h3>
+                                <p class="pg-desc">Autonomous retail robot for customer guidance. Nav2 navigation, multi-sensor perception, web dashboard for fleet management.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="0" data-tags="ROS2|LiDAR|GPS|Teleop|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/h1.webp" data-pg-clip="media/gifs/h1.webp" loading="lazy" alt="Humanoid Logistics Demo"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Humanoids &amp; hands</p>
+                                <h3>Humanoid Logistics Demo</h3>
+                                <p class="pg-desc">Unitree H1/G1 ROS2 drivers with Livox LiDAR, GPS waypoints, Steamdeck teleop, RL locomotion deployment, web dashboards.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Teleop" aria-pressed="false">Teleop</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="2" data-tags="ROS2|MoveIt2" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/robots/hxg.webp" loading="lazy" alt="Robotic Bartender System"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Mobile manipulation</p>
+                                <h3>Robotic Bartender System</h3>
+                                <p class="pg-desc">Husky + xARM for automated beverage preparation. MoveIt2 planning, dispensing algorithms, ROS2 service-based order management.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="0" data-tags="Teleop|Depth camera" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/aloha.webp" data-pg-clip="media/gifs/aloha.webp" loading="lazy" alt="ALOHA Bimanual Teleoperation"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Humanoids &amp; hands</p>
+                                <h3>ALOHA Bimanual Teleoperation</h3>
+                                <p class="pg-desc">ROS1 Noetic 4-arm teleop with Interbotix/Dynamixel, RealSense D405 cameras, master-follower control for imitation learning.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Teleop" aria-pressed="false">Teleop</button><button type="button" class="pg-tag" data-tag="Depth camera" aria-pressed="false">Depth camera</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="0" data-tags="ROS2" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/inspire_hand.webp" data-pg-clip="media/gifs/inspire_hand.webp" loading="lazy" alt="Inspire Dexterous Hand"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Humanoids &amp; hands</p>
+                                <h3>Inspire Dexterous Hand</h3>
+                                <p class="pg-desc">ROS2 Humble drivers for 6-DOF hand. Modbus/RS485 communication, position/force/speed control, calibration procedures.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="1" data-tags="ROS2|LiDAR|GPS|Gazebo|Teleop" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/ascento.webp" data-pg-clip="media/gifs/ascento.webp" loading="lazy" alt="Ascento Bipedal Integration"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Legged robots</p>
+                                <h3>Ascento Bipedal Integration</h3>
+                                <p class="pg-desc">ROS2 Humble firmware for wheeled-bipedal robot. Livox Mid360, Fixposition GPS, Gazebo Fortress sim, Steamdeck teleop.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Gazebo" aria-pressed="false">Gazebo</button><button type="button" class="pg-tag" data-tag="Teleop" aria-pressed="false">Teleop</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="5" data-tags="GPS|Depth camera|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/web_dashboard.webp" data-pg-clip="media/gifs/web_dashboard.webp" loading="lazy" alt="Universal Web Control Interface"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Software &amp; simulation</p>
+                                <h3>Universal Web Control Interface</h3>
+                                <p class="pg-desc">Flask platform for 15+ robots. Three.js 3D viz, virtual joystick, GPS waypoints, rosbag capture, VNC access, Cython optimized.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Depth camera" aria-pressed="false">Depth camera</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="1" data-tags="Nav2|SLAM|Gazebo" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/a1.webp" loading="lazy" alt="Quadruped ROS Ecosystem (QRE)"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Legged robots</p>
+                                <h3>Quadruped ROS Ecosystem (QRE)</h3>
+                                <p class="pg-desc">Unitree A1/Go1/Go2/B1/B2 drivers. CHAMP controllers, LIO-SAM SLAM, Nav2, Open Manipulator, Gazebo sim, online docs.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="SLAM" aria-pressed="false">SLAM</button><button type="button" class="pg-tag" data-tag="Gazebo" aria-pressed="false">Gazebo</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="1" data-tags="ROS2|LiDAR|GPS" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/go2.webp" loading="lazy" alt="Go2 EDU Mobile Platform"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Legged robots</p>
+                                <h3>Go2 EDU Mobile Platform</h3>
+                                <p class="pg-desc">ROS2 Foxy/Humble integration for Unitree Go2. Livox Mid360, GPS waypoint nav, Steamdeck controller, AprilTag detection.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="1" data-tags="ROS2|LiDAR|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/b2w.webp" loading="lazy" alt="B2/B2-W Industrial Quadruped"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Legged robots</p>
+                                <h3>B2/B2-W Industrial Quadruped</h3>
+                                <p class="pg-desc">ROS2 Humble stack for Unitree B2 series. Livox LiDAR, web dashboard, multi-machine ROS setup, industrial inspection applications.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="3" data-tags="Nav2|LiDAR|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/ridgebackxarm.webp" loading="lazy" alt="Ridgeback Omnidirectional Base"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Wheeled &amp; tracked</p>
+                                <h3>Ridgeback Omnidirectional Base</h3>
+                                <p class="pg-desc">Clearpath Ridgeback R100 integration. Nav2 navigation, Ouster LiDAR, mecanum drive control, web interface, URDF modeling.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="3" data-tags="ROS2|MoveIt2" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/dingo.webp" loading="lazy" alt="Dingo Indoor Mobile Robot"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Wheeled &amp; tracked</p>
+                                <h3>Dingo Indoor Mobile Robot</h3>
+                                <p class="pg-desc">Clearpath Dingo D100 with Piper arm integration. ROS2 Jazzy, MoveIt2, indoor navigation, web-based control interface.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="3" data-tags="ROS2|Nav2|LiDAR|GPS|CAN bus|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/hunter.webp" loading="lazy" alt="AgileX Hunter 2.0 Platform"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Wheeled &amp; tracked</p>
+                                <h3>AgileX Hunter 2.0 Platform</h3>
+                                <p class="pg-desc">ROS2 Humble integration for AgileX Hunter. CAN bus driver, Ouster LiDAR, uBlox GPS, Nav2 navigation, web dashboard.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="CAN bus" aria-pressed="false">CAN bus</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="3" data-tags="ROS2|LiDAR|GPS|Web UI" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/huskymu.webp" loading="lazy" alt="Husky A300 Multi-Unit Platform"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Wheeled &amp; tracked</p>
+                                <h3>Husky A300 Multi-Unit Platform</h3>
+                                <p class="pg-desc">Clearpath Husky A300 with advanced sensor suite. ROS2 Jazzy, Fixposition GPS, multi-LiDAR setup, web interface.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="GPS" aria-pressed="false">GPS</button><button type="button" class="pg-tag" data-tag="Web UI" aria-pressed="false">Web UI</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="3" data-tags="Nav2|Gazebo" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/warthog.drawio.webp" loading="lazy" alt="Warthog Heavy-Duty Platform"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Wheeled &amp; tracked</p>
+                                <h3>Warthog Heavy-Duty Platform</h3>
+                                <p class="pg-desc">Clearpath Warthog integration for outdoor heavy-duty applications. Nav2, Gazebo simulation, rugged terrain navigation.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Nav2" aria-pressed="false">Nav2</button><button type="button" class="pg-tag" data-tag="Gazebo" aria-pressed="false">Gazebo</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="2" data-tags="ROS2|MoveIt2" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/ur5e.webp" loading="lazy" alt="UR5e Mobile Manipulation"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Mobile manipulation</p>
+                                <h3>UR5e Mobile Manipulation</h3>
+                                <p class="pg-desc">Universal Robots UR5e on Ridgeback. ROS2 Jazzy driver, MoveIt2, Robotiq gripper, lift mechanism, pan-tilt camera.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="4" data-tags="ROS2" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/robots/go1_om_ortho.webp" loading="lazy" alt="Open Manipulator Integration"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Arms</p>
+                                <h3>Open Manipulator Integration</h3>
+                                <p class="pg-desc">ROBOTIS Open Manipulator on Go1/Go2 quadruped. ROS2 Foxy drivers, Dynamixel control, mobile manipulation demos.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="5" data-tags="ROS2|Gazebo" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/rovo_gazebo.webp" data-pg-clip="media/gifs/rovo_gazebo.webp" loading="lazy" alt="Gazebo Simulation Environments"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Software &amp; simulation</p>
+                                <h3>Gazebo Simulation Environments</h3>
+                                <p class="pg-desc">Gazebo Fortress/Harmonic sims for all platforms. ros2_control integration, sensor plugins, physics tuning, CI/CD testing.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Gazebo" aria-pressed="false">Gazebo</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="5" data-tags="SLAM|LiDAR" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/slam_pointcloud.webp" data-pg-clip="media/gifs/slam_pointcloud.webp" loading="lazy" alt="3D SLAM Pipelines"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Software &amp; simulation</p>
+                                <h3>3D SLAM Pipelines</h3>
+                                <p class="pg-desc">LIO-SAM, FAST-LIO, and slam_toolbox integration. Multi-LiDAR fusion, loop closure, map saving/loading across platforms.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="SLAM" aria-pressed="false">SLAM</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="1" data-tags="ROS2|LiDAR|Gazebo" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/go1.webp" loading="lazy" alt="Go1 EDU Research Platform"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Legged robots</p>
+                                <h3>Go1 EDU Research Platform</h3>
+                                <p class="pg-desc">Unitree Go1 with ROS1/ROS2 bridge. CHAMP gait controller, RSLidar integration, multi-machine setup, Gazebo sim.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="LiDAR" aria-pressed="false">LiDAR</button><button type="button" class="pg-tag" data-tag="Gazebo" aria-pressed="false">Gazebo</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="1" data-tags="ROS2" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/spot.webp" loading="lazy" alt="Boston Dynamics Spot Integration"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Legged robots</p>
+                                <h3>Boston Dynamics Spot Integration</h3>
+                                <p class="pg-desc">ROS2 driver development for Spot robot. SDK integration, autonomous navigation, sensor payload management.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="4" data-tags="ROS2|MoveIt2" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/kinova.webp" loading="lazy" alt="Kinova Gen3 Manipulation"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Arms</p>
+                                <h3>Kinova Gen3 Manipulation</h3>
+                                <p class="pg-desc">Kinova Gen3 arm integration with ROS2. MoveIt2 planning, force-torque sensing, compliant control modes.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="4" data-tags="" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/franka.webp" loading="lazy" alt="Franka Emika Research Arm"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Arms</p>
+                                <h3>Franka Emika Research Arm</h3>
+                                <p class="pg-desc">Franka Panda integration for research. libfranka driver, impedance control, real-time control loops.</p>
+                                <div class="pg-tags"></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="1" data-tags="ROS2|Teleop" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/diablo.webp" loading="lazy" alt="Direct Drive Diablo Platform"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Legged robots</p>
+                                <h3>Direct Drive Diablo Platform</h3>
+                                <p class="pg-desc">Wheeled-legged Diablo robot integration. ROS2 drivers, balance control, teleoperation interface.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="Teleop" aria-pressed="false">Teleop</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="4" data-tags="ROS2|MoveIt2" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/practical_experience/xarm.webp" loading="lazy" alt="xARM Series Integration"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Arms</p>
+                                <h3>xARM Series Integration</h3>
+                                <p class="pg-desc">UFactory xARM5/6/7/850 ROS2 drivers. MoveIt2 configs, gripper control, vision-guided picking applications.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="ROS2" aria-pressed="false">ROS2</button><button type="button" class="pg-tag" data-tag="MoveIt2" aria-pressed="false">MoveIt2</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="6" data-tags="Depth camera" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/b1_gazebo.webp" data-pg-clip="media/gifs/b1_gazebo.webp" loading="lazy" alt="Property-Based Testing: Formalized Robotic Testing For Standard Compliance"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Academic</p>
+                                <h3>Property-Based Testing: Formalized Robotic Testing For Standard Compliance</h3>
+                                <p class="pg-desc">R&D that automates robotic standards validation through simulated testing, verifying compliance, identifying missing functionalities and software bugs in heterogeneous robots.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Depth camera" aria-pressed="false">Depth camera</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="6" data-tags="Deep learning" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/projects/fnirs.webp" loading="lazy" alt="Functional Near-Infrared Spectroscopy (fNIRS) Tap Detection"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Academic</p>
+                                <h3>Functional Near-Infrared Spectroscopy (fNIRS) Tap Detection</h3>
+                                <p class="pg-desc">Functional near-infrared spectroscopy (fNIRS) detected finger taps from brain with a 92% test accuracy using a Deep Neural Network.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Deep learning" aria-pressed="false">Deep learning</button></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="6" data-tags="" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/projects/iwm.jpg" loading="lazy" alt="Intelligent Winding Machine As A Flexible Manufacturing System"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Academic</p>
+                                <h3>Intelligent Winding Machine As A Flexible Manufacturing System</h3>
+                                <p class="pg-desc">Design and fabrication of an automated wireless coil-winding machine for stator coils of 70cc motorcycles.</p>
+                                <div class="pg-tags"></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="6" data-tags="" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/gifs/posters/hsr.webp" data-pg-clip="media/gifs/hsr.webp" loading="lazy" alt="Toyota Human Support Robot Testing Framework"><span class="pg-clip"><i class="fa-solid fa-play" aria-hidden="true"></i> clip</span></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Academic</p>
+                                <h3>Toyota Human Support Robot Testing Framework</h3>
+                                <p class="pg-desc">Research and development of automated property-based testing for the Toyota HSR robot’s perception, manipulation, and navigation stacks.</p>
+                                <div class="pg-tags"></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="6" data-tags="" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/projects/summitxl.webp" loading="lazy" alt="Osmosis Fault-Tolerant System"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Academic</p>
+                                <h3>Osmosis Fault-Tolerant System</h3>
+                                <p class="pg-desc">Implementation of a fault-tolerant manager that detects errors within the <a href="https://robotnik.eu/products/mobile-robots/summit-xl-en-2/" target="_blank" rel="noopener">Summit XL robot</a> and executes the recovery process during a mission around an airport.</p>
+                                <div class="pg-tags"></div>
+                            </div>
+                        </article>
+                        <article class="pg-card" data-cat="6" data-tags="Deep learning" tabindex="0">
+                            <div class="pg-media"><img class="pg-m" src="media/projects/neural_networks.webp" loading="lazy" alt="Deep-Learning &amp; Natural Language Processing"></div>
+                            <div class="pg-body">
+                                <p class="pg-eyebrow">Academic</p>
+                                <h3>Deep-Learning &amp; Natural Language Processing</h3>
+                                <p class="pg-desc">Development of entity detectors, image classifiers, text-extractors, text-summarizers, chatbots, form-fillers, text-preprocessors and more.</p>
+                                <div class="pg-tags"><button type="button" class="pg-tag" data-tag="Deep learning" aria-pressed="false">Deep learning</button></div>
+                            </div>
+                        </article>
                     </div>
-                    <!-- Navigation Buttons -->
-                    <button onclick="navigateCarousel('prev')" class="carousel-nav-btn prev">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button onclick="navigateCarousel('next')" class="carousel-nav-btn next">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
                 </div>
-
-                <h1 class="section-heading">INDUSTRIAL PROJECT HIGHLIGHTS</h1>
-                <hr class="horizontal-line">
-                <br>
-                <div class="project-grid">
-
-                    <!-- Row 1 -->
-                    <article class="project-card">
-                        <div class="project-card-media">
-                            <video loop muted playsinline preload="none" data-lazy-video
-                                disablepictureinpicture poster="media/practical_experience/g1.webp">
-                                <source data-src="media/videos/g1_combined.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Unitree G1 Humanoid</h3>
-                            <p class="project-card-desc">ROS2 integration for G1 humanoid with live teleoperation
-                            from a browser dashboard — real-time 3D digital twin, LiDAR point-cloud viz, Nav2
-                            navigation, GPS waypoints, and joint-level control.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media">
-                            <video loop muted playsinline preload="none" data-lazy-video
-                                disablepictureinpicture poster="media/wallpaper/wallpaper.webp">
-                                <source data-src="media/videos/mbs_movo.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Robot Software Platform</h3>
-                            <p class="project-card-desc">Browser-based, robot-agnostic control suite — ROS 2, Nav2,
-                            MoveIt2, SLAM, patrol routes, no-go zones, LLM workflows, telemetry, and e-stop. Footage sped up 8&times;.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/mmp.webp" data-anim="media/gifs/mmp.webp" loading="lazy" alt="Dual-Arm Mobile Manipulation Platform"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Dual-Arm Mobile Manipulation Platform</h3>
-                            <p class="project-card-desc">ROS2 Jazzy stack for Clearpath Ridgeback with dual xARM850, Robotiq 2F-140 grippers,
-                            and 3-axis rig. MoveIt2 motion planning, Nav2 navigation, Ouster LiDAR, ZED2i integration.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/xarm6.webp" data-anim="media/gifs/xarm6.webp" loading="lazy" alt="Industrial Orchard Packaging"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Industrial Orchard Packaging</h3>
-                            <p class="project-card-desc">Automated apple packaging with xARM6 and ZED2i depth camera. Color-based orientation
-                            detection, compliant control, MoveIt2 planning with Robotiq grippers.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 2 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/robots/rovo3.webp" loading="lazy" alt="ROVO3 Tracked Robot Platform"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">ROVO3 Tracked Robot Platform</h3>
-                            <p class="project-card-desc">ROS2 Jazzy tracked robot with CAN bus (500kbps), IMU fusion odometry, web interface
-                            with 3D GLTF viz, VNC streaming, Nav2 integration.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/jackal.webp" data-anim="media/gifs/jackal.webp" loading="lazy" alt="Outdoor Security Patrol System"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Outdoor Security Patrol System</h3>
-                            <p class="project-card-desc">GPS-based patrol for Jackal UGV using Nav2, LIO-SAM SLAM with Ouster LiDAR,
-                            Steamdeck joystick interface, web dashboard for mission planning.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 3 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/husky_waypoint_navi.webp" data-anim="media/gifs/husky_waypoint_navi.webp" loading="lazy" alt="Underground Infrastructure Inspection"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Underground Infrastructure Inspection</h3>
-                            <p class="project-card-desc">Unitree Go2 quadruped for tunnel inspection with LiDAR, thermal camera, gas sensors.
-                            3D mapping pipelines for survey documentation in hazardous environments.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/a1_viz.webp" data-anim="media/gifs/a1_viz.webp" loading="lazy" alt="Quadruped Low-Level Gait Planning"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Quadruped Low-Level Gait Planning</h3>
-                            <p class="project-card-desc">Unitree A1 gait planning with TOWR optimization framework, CHAMP controllers,
-                            real-time visualization tools for terrain navigation.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 4 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/husky_vineyard.webp" data-anim="media/gifs/husky_vineyard.webp" loading="lazy" alt="Vineyard 3D Reconstruction"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Vineyard 3D Reconstruction</h3>
-                            <p class="project-card-desc">Husky A200 with 12+ sensors for precision agriculture. Ouster LiDAR, Fixposition GPS,
-                            web interface, Nav2 for systematic field coverage.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/robots/retailbot_ai.jpeg" loading="lazy" alt="Retail Service Bot (NDA)"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Retail Service Bot (NDA)</h3>
-                            <p class="project-card-desc">Autonomous retail robot for customer guidance. Nav2 navigation, multi-sensor
-                            perception, web dashboard for fleet management.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 5 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/h1.webp" data-anim="media/gifs/h1.webp" loading="lazy" alt="Humanoid Logistics Demo"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Humanoid Logistics Demo</h3>
-                            <p class="project-card-desc">Unitree H1/G1 ROS2 drivers with Livox LiDAR, GPS waypoints, Steamdeck teleop,
-                            RL locomotion deployment, web dashboards.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/robots/hxg.webp" loading="lazy" alt="Robotic Bartender System"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Robotic Bartender System</h3>
-                            <p class="project-card-desc">Husky + xARM for automated beverage preparation. MoveIt2 planning,
-                            dispensing algorithms, ROS2 service-based order management.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 6 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/aloha.webp" data-anim="media/gifs/aloha.webp" loading="lazy" alt="ALOHA Bimanual Teleoperation"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">ALOHA Bimanual Teleoperation</h3>
-                            <p class="project-card-desc">ROS1 Noetic 4-arm teleop with Interbotix/Dynamixel, RealSense D405 cameras,
-                            master-follower control for imitation learning.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/inspire_hand.webp" data-anim="media/gifs/inspire_hand.webp" loading="lazy" alt="Inspire Dexterous Hand"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Inspire Dexterous Hand</h3>
-                            <p class="project-card-desc">ROS2 Humble drivers for 6-DOF hand. Modbus/RS485 communication,
-                            position/force/speed control, calibration procedures.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 7 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/ascento.webp" data-anim="media/gifs/ascento.webp" loading="lazy" alt="Ascento Bipedal Integration"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Ascento Bipedal Integration</h3>
-                            <p class="project-card-desc">ROS2 Humble firmware for wheeled-bipedal robot. Livox Mid360, Fixposition GPS,
-                            Gazebo Fortress sim, Steamdeck teleop.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/web_dashboard.webp" data-anim="media/gifs/web_dashboard.webp" loading="lazy" alt="Universal Web Control Interface"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Universal Web Control Interface</h3>
-                            <p class="project-card-desc">Flask platform for 15+ robots. Three.js 3D viz, virtual joystick, GPS waypoints,
-                            rosbag capture, VNC access, Cython optimized.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 8 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/a1.webp" loading="lazy" alt="Quadruped ROS Ecosystem (QRE)"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Quadruped ROS Ecosystem (QRE)</h3>
-                            <p class="project-card-desc">Unitree A1/Go1/Go2/B1/B2 drivers. CHAMP controllers, LIO-SAM SLAM,
-                            Nav2, Open Manipulator, Gazebo sim, online docs.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/go2.webp" loading="lazy" alt="Go2 EDU Mobile Platform"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Go2 EDU Mobile Platform</h3>
-                            <p class="project-card-desc">ROS2 Foxy/Humble integration for Unitree Go2. Livox Mid360, GPS waypoint nav,
-                            Steamdeck controller, AprilTag detection.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 9 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/b2w.webp" loading="lazy" alt="B2/B2-W Industrial Quadruped"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">B2/B2-W Industrial Quadruped</h3>
-                            <p class="project-card-desc">ROS2 Humble stack for Unitree B2 series. Livox LiDAR, web dashboard,
-                            multi-machine ROS setup, industrial inspection applications.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/ridgebackxarm.webp" loading="lazy" alt="Ridgeback Omnidirectional Base"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Ridgeback Omnidirectional Base</h3>
-                            <p class="project-card-desc">Clearpath Ridgeback R100 integration. Nav2 navigation, Ouster LiDAR,
-                            mecanum drive control, web interface, URDF modeling.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 10 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/dingo.webp" loading="lazy" alt="Dingo Indoor Mobile Robot"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Dingo Indoor Mobile Robot</h3>
-                            <p class="project-card-desc">Clearpath Dingo D100 with Piper arm integration. ROS2 Jazzy, MoveIt2,
-                            indoor navigation, web-based control interface.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/hunter.webp" loading="lazy" alt="AgileX Hunter 2.0 Platform"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">AgileX Hunter 2.0 Platform</h3>
-                            <p class="project-card-desc">ROS2 Humble integration for AgileX Hunter. CAN bus driver, Ouster LiDAR,
-                            uBlox GPS, Nav2 navigation, web dashboard.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 11 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/huskymu.webp" loading="lazy" alt="Husky A300 Multi-Unit Platform"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Husky A300 Multi-Unit Platform</h3>
-                            <p class="project-card-desc">Clearpath Husky A300 with advanced sensor suite. ROS2 Jazzy,
-                            Fixposition GPS, multi-LiDAR setup, web interface.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/warthog.drawio.webp" loading="lazy" alt="Warthog Heavy-Duty Platform"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Warthog Heavy-Duty Platform</h3>
-                            <p class="project-card-desc">Clearpath Warthog integration for outdoor heavy-duty applications.
-                            Nav2, Gazebo simulation, rugged terrain navigation.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 12 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/ur5e.webp" loading="lazy" alt="UR5e Mobile Manipulation"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">UR5e Mobile Manipulation</h3>
-                            <p class="project-card-desc">Universal Robots UR5e on Ridgeback. ROS2 Jazzy driver, MoveIt2,
-                            Robotiq gripper, lift mechanism, pan-tilt camera.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/robots/go1_om_ortho.webp" loading="lazy" alt="Open Manipulator Integration"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Open Manipulator Integration</h3>
-                            <p class="project-card-desc">ROBOTIS Open Manipulator on Go1/Go2 quadruped. ROS2 Foxy drivers,
-                            Dynamixel control, mobile manipulation demos.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 13 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/rovo_gazebo.webp" data-anim="media/gifs/rovo_gazebo.webp" loading="lazy" alt="Gazebo Simulation Environments"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Gazebo Simulation Environments</h3>
-                            <p class="project-card-desc">Gazebo Fortress/Harmonic sims for all platforms. ros2_control integration,
-                            sensor plugins, physics tuning, CI/CD testing.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/slam_pointcloud.webp" data-anim="media/gifs/slam_pointcloud.webp" loading="lazy" alt="3D SLAM Pipelines"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">3D SLAM Pipelines</h3>
-                            <p class="project-card-desc">LIO-SAM, FAST-LIO, and slam_toolbox integration. Multi-LiDAR fusion,
-                            loop closure, map saving/loading across platforms.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 14 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/go1.webp" loading="lazy" alt="Go1 EDU Research Platform"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Go1 EDU Research Platform</h3>
-                            <p class="project-card-desc">Unitree Go1 with ROS1/ROS2 bridge. CHAMP gait controller,
-                            RSLidar integration, multi-machine setup, Gazebo sim.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/spot.webp" loading="lazy" alt="Boston Dynamics Spot Integration"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Boston Dynamics Spot Integration</h3>
-                            <p class="project-card-desc">ROS2 driver development for Spot robot. SDK integration,
-                            autonomous navigation, sensor payload management.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 15 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/kinova.webp" loading="lazy" alt="Kinova Gen3 Manipulation"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Kinova Gen3 Manipulation</h3>
-                            <p class="project-card-desc">Kinova Gen3 arm integration with ROS2. MoveIt2 planning,
-                            force-torque sensing, compliant control modes.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/franka.webp" loading="lazy" alt="Franka Emika Research Arm"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Franka Emika Research Arm</h3>
-                            <p class="project-card-desc">Franka Panda integration for research. libfranka driver,
-                            impedance control, real-time control loops.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 16 -->
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/diablo.webp" loading="lazy" alt="Direct Drive Diablo Platform"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">Direct Drive Diablo Platform</h3>
-                            <p class="project-card-desc">Wheeled-legged Diablo robot integration. ROS2 drivers,
-                            balance control, teleoperation interface.</p>
-                        </div>
-                    </article>
-
-                    <!-- Row 17 -->  
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/practical_experience/xarm.webp" loading="lazy" alt="xARM Series Integration"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">xARM Series Integration</h3>
-                            <p class="project-card-desc">UFactory xARM5/6/7/850 ROS2 drivers. MoveIt2 configs,
-                            gripper control, vision-guided picking applications.</p>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-            <br>
-            <!-- Academic Project Section -->
-            <br>
-            <div class="text-spec">
-                <h1 class="section-heading">ACADEMIC PROJECT HIGHLIGHTS</h1>
-                <hr class="horizontal-line">
-                <br>
-                <div class="project-grid">
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/b1_gazebo.webp" data-anim="media/gifs/b1_gazebo.webp" loading="lazy" alt="PROPERTY-BASED TESTING: FORMALIZED ROBOTIC TESTING FOR STANDARD COMPLIANCE"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">PROPERTY-BASED TESTING: FORMALIZED ROBOTIC TESTING FOR STANDARD COMPLIANCE</h3>
-                            <p class="project-card-desc">R&D that automates robotic standards validation through simulated testing, verifying
-                            compliance, identifying missing functionalities and software bugs in heterogeneous robots.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/projects/fnirs.webp" loading="lazy" alt="FUNCTIONAL NEAR-INFRARED SPECTROSCOPY (FNIRS) TAP DETECTION"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">FUNCTIONAL NEAR-INFRARED SPECTROSCOPY (FNIRS) TAP DETECTION</h3>
-                            <p class="project-card-desc">Functional near-infrared spectroscopy (fNIRS) detected finger taps from brain
-                            with a 92% test accuracy using a Deep Neural Network.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/projects/iwm.jpg" loading="lazy" alt="INTELLIGENT WINDING MACHINE AS A FLEXIBLE MANUFACTURING SYSTEM"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">INTELLIGENT WINDING MACHINE AS A FLEXIBLE MANUFACTURING SYSTEM</h3>
-                            <p class="project-card-desc">Design and fabrication of an automated wireless coil-winding machine for
-                            stator coils of 70cc motorcycles.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/gifs/posters/hsr.webp" data-anim="media/gifs/hsr.webp" loading="lazy" alt="TOYOTA HUMAN SUPPORT ROBOT TESTING FRAMEWORK"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">TOYOTA HUMAN SUPPORT ROBOT TESTING FRAMEWORK</h3>
-                            <p class="project-card-desc">Research and development of automated property-based testing for the Toyota
-                            HSR robot’s perception, manipulation, and navigation stacks.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/projects/summitxl.webp" loading="lazy" alt="OSMOSIS FAULT-TOLERANT SYSTEM"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">OSMOSIS FAULT-TOLERANT SYSTEM</h3>
-                            <p class="project-card-desc">Implementation of a fault-tolerant manager that detects errors within the
-                            <a href="https://robotnik.eu/products/mobile-robots/summit-xl-en-2/" target="_blank" rel="noopener">Summit XL robot</a>
-                            and executes the recovery process during a mission around an airport.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-media"><img src="media/projects/neural_networks.webp" loading="lazy" alt="DEEP-LEARNING & NATURAL LANGUAGE PROCESSING"></div>
-                        <div class="project-card-body">
-                            <h3 class="project-card-title">DEEP-LEARNING & NATURAL LANGUAGE PROCESSING</h3>
-                            <p class="project-card-desc">Development of entity detectors, image classifiers, text-extractors,
-                            text-summarizers, chatbots, form-fillers, text-preprocessors and more.</p>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
+                <div class="pg-modal" hidden></div>
+            </section>
             <br>
             <div class="text-spec">
 
